@@ -11,7 +11,7 @@ In Claude Code:
 /plugin install makemancer@makemancer-marketplace
 ```
 
-In Claude, add it from Customize, then Plugins, and press **Connect** on its Connectors tab.
+In Claude, open **Plugins**, choose **Add**, then **Add marketplace**, add `makemancer/makemancer-marketplace`, then add Makemancer and press **Finish setup** to sign in. If the marketplace cannot be added, upload the plugin ZIP from https://makemancer.com/connect#claude under **Plugins**, **Add**, **Upload plugin**.
 
 In OpenClaw, install the plugin from ClawHub for the skills, then add the server and sign in (a plugin's own MCP entry cannot sign in with OAuth):
 

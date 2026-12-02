@@ -31,7 +31,7 @@ These entries describe Makemancer workflow guides, not the user's reference medi
 
 Makemancer tools such as `list_models` and `generate_image` appear only after the server is connected. If none are available, the plugin is installed but not connected yet. Say so, give the user these steps, and ask them to send the request again once they are signed in:
 
-1. In Claude, open Customize, then Plugins, then Makemancer.
+1. In Claude, open **Plugins** in the sidebar, then Makemancer.
 2. Open its **Connectors** tab and press **Connect** next to Makemancer.
 3. If an "Add custom connector" dialog opens, keep the detected options and press **Add**.
 4. Sign in to Makemancer, or create an account, on the page that opens.
