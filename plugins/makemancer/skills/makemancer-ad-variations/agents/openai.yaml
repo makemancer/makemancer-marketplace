@@ -1,5 +1,5 @@
 interface:
-  display_name: "Makemancer — Ad Variations"
+  display_name: "Makemancer — Video Ad Variations"
   short_description: "Make a numbered set of video ad variations"
   default_prompt: "Use $makemancer-ad-variations to turn my product shot into five 9:16 ad variations with different hooks."
 dependencies:

@@ -1,7 +1,7 @@
 {
   "$comment": "OpenAI directory overlay. pack-openai.mjs merges it with brand.json (display name, short description, prompts, URLs) and writes mcp.json for the ChatGPT endpoint. review.test_cases is copied from the backend repo's scripts/review/openai-review.json; review.demo_recording_url points at the walkthrough on our R2 media domain; reviewer credentials are entered in the portal.",
   "name": "makemancer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "keywords": [
     "ai image generator",
     "image editing",

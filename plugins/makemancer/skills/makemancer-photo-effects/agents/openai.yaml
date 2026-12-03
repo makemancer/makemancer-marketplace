@@ -1,0 +1,13 @@
+interface:
+  display_name: "Makemancer — Photo Effect Video"
+  short_description: "Turn your photo into a short effect video"
+  default_prompt: "Use $makemancer-photo-effects for this."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "makemancer"
+      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      transport: "streamable_http"
+      url: "https://makemancer.com/api/mcp/chatgpt"
+policy:
+  allow_implicit_invocation: true

@@ -1,6 +1,6 @@
 interface:
-  display_name: "Makemancer — Generate Video"
-  short_description: "Generate or edit one video clip with smart routing"
+  display_name: "Makemancer — Text & Image to Video"
+  short_description: "Video clips and short scenes up to 30 seconds"
   default_prompt: "Use $makemancer-generate-video to turn this brief and my references into a polished video clip."
 dependencies:
   tools:

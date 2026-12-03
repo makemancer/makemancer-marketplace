@@ -1,0 +1,13 @@
+interface:
+  display_name: "Makemancer — Graphics Behind the Person"
+  short_description: "Titles and logos behind the person in a video"
+  default_prompt: "Use $makemancer-depth-graphics for this."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "makemancer"
+      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      transport: "streamable_http"
+      url: "https://makemancer.com/api/mcp/chatgpt"
+policy:
+  allow_implicit_invocation: true

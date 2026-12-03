@@ -5,22 +5,37 @@ description: "Save or reuse an approved face, Character sheet, stock or designed
 
 # Manage a reusable Character
 
-For each Makemancer tool call that exposes it, pass the optional `skills_used` array with `makemancer-create-character`, any other Makemancer skills actually followed, and guide entries in the form `<skill-name>/<relative-guide-path>` (for example, `makemancer-create-character/references/workflow-basics.md`). Include only skills and guides followed for that call. Omit attribution if the user declines tracking or the field is unavailable. Never send other plugin names, private data, or local paths.
+**What comes out:** A saved Character (a name, a description and one approved character sheet, optionally a voice) made from the user's photos or a brief, that later images, videos and speech reuse by name; also inspects, updates or deletes a saved Character.
+
+**What it needs:** A few clear photos of the person, or a brief for a fictional Character. Optional: an existing Character to update, a voice (designed, their own with consent, or stock).
+
+## Steps
+
+1. Pick the path
+2. Look for an existing Character
+3. Gather the inputs
+4. Make the sheet
+5. Check and approve
+6. Save
+7. Voice (optional)
+8. Finish
+
+## Start here
+
+Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "character" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.
+
+It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+
+While you work:
+
+- Read a model's settings with `get_model_params` before you first use it.
+- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-create-character`, `character` and the guides you read, as `get_workflow` names them. Leave it out if the user declines tracking. Never include other plugin names, private data or local paths.
+
+For a different request, `find_workflows` lists the workflows Makemancer has.
+
+**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
 
 **Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-For guided avatar creation from photos, use makemancer-create-avatar when available. For an existing approved visual or a direct Character update, use this workflow. Read [identity guidance](references/avatars/identity.md) when preparing a new sheet.
-
-1. Find the intended Character with list_characters. Reuse its ID rather than creating a duplicate.
-2. Save an approved image with `create_character({ title, description, image_url })`; update an existing Character with `update_character` and `id` plus only changed fields.
-3. Keep stable identity in description and temporary scene actions in generation prompts. The record stores one canonical image; retain auxiliary face/body/wardrobe views as named assets.
-4. A sheet grid is an identity reference, not a literal video opening. Generate a clean keyframe from approved anchors first. In video, `character_id` appends the saved image to `image_urls` as a reference, never a start frame. Use it in reference mode; omit it with `image_url`/`last_frame_url` (the server rejects that mix).
-5. For a voice: consenting speaker's recording → makemancer-clone-voice (Fish Audio); description → `design_voice` (three auditions, saved to the same Character); stock → `search_voices`, then `update_character({ id, voice_model, voice_id })`. Designed and cloned voices speak with `speech/fish-drama-3`, stock with their saved model. Visual identity does not control native video audio; for speech in video, see [voice in video](references/video/voice-in-video.md).
-6. Replace an existing visual/voice only as requested. Delete a Character (`delete_character({ id, confirm: true })`, permanent) only on explicit direction, after identifying the exact record. Verify a requested update with list_characters when useful.
-
-An approved Character is reusable reference data, not a newly trained visual model or guaranteed identity lock.
-
-When the user likes a generated look or voice, offer once to save it as a named Character for future work. Check `list_characters` first. An explicit request to save the look or voice is agreement. Update the existing Character or create one when authorized with the approved image or selected voice. Reuse its ID for later shots or speech. A voice-only Character works for a narrator.
 
 ## Save results to the user's folder
 

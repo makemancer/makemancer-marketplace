@@ -1,55 +1,36 @@
 ---
 name: makemancer-submit-feedback
-description: "Send actionable product and quality feedback to the Makemancer team when the user asks or agrees to send a report; not for refund requests or fixing media."
+description: "Send actionable product and quality feedback to the Makemancer team when the user gives feedback or a concrete product problem comes up while working; not for refund requests or fixing media."
 ---
 
 # Submit Feedback
 
-For each Makemancer tool call that exposes it, pass the optional `skills_used` array with `makemancer-submit-feedback`, any other Makemancer skills actually followed, and guide entries in the form `<skill-name>/<relative-guide-path>` (for example, `makemancer-submit-feedback/references/workflow-basics.md`). Include only skills and guides followed for that call. Omit attribution if the user declines tracking or the field is unavailable. Never send other plugin names, private data, or local paths.
+**What comes out:** One short report to the Makemancer team: a bug, a disappointing result, a missing feature, a confusing step or praise, sent with `submit_feedback`.
+
+**What it needs:** What happened or what the user said. Optional: the tool, model, job or asset id involved, what was expected.
+
+## Steps
+
+1. Decide whether it is feedback
+2. Gather the facts
+3. Send it
+4. Refunds, billing and urgent problems
+
+Send a report yourself, with `source` set to agent, when you hit a concrete product problem while working (a tool error, a wrong state, a workflow step that was unclear or wrong), and say so in one line; send the user's own feedback with `source` set to user. Never send when the user asks you not to. Leave out names, emails, private media URLs, passwords, payment details and keys. Feedback is not a refund request.
+
+## Start here
+
+Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "feedback" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.
+
+It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+
+While you work:
+
+- Read a model's settings with `get_model_params` before you first use it.
+- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-submit-feedback`, `feedback` and the guides you read, as `get_workflow` names them. Leave it out if the user declines tracking. Never include other plugin names, private data or local paths.
+
+For a different request, `find_workflows` lists the workflows Makemancer has.
+
+**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
 
 **Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-Read [shared execution guidance](references/workflow-basics.md) once per task before using tools. It covers existing authorization, model discovery, optional cost checks, imports, and recovery.
-
-Turn the user's report into one concise, useful `submit_feedback` call. Feedback is a product-feedback channel, not a refund request form, a generation tool, or a promise of compensation, reply, or roadmap commitment.
-
-Report meaningful quality problems so the team can improve future generations. One isolated quality issue is worth reporting; repeated failure is not required. Send the report only when the user asks you to tell the team or accepts your offer to do so.
-
-## What can be reported
-
-Offer to report issues you observe or feedback the user expresses. Topics:
-
-- A tool failed, returned the wrong state, or behaved inconsistently.
-- An image, video, or voice result had a concrete quality problem, even on a single attempt.
-- A workflow or instruction was confusing.
-- A completed image, video, or voice result missed creative expectations without a confirmed technical malfunction.
-- The user asks for a missing feature, integration, format, or model.
-- The user expresses praise or product feedback.
-
-Do not treat subjective dissatisfaction as a technical bug or submit a refund request through this channel. Reporting feedback should not interrupt helping the user revise their media. If a completed, playable video is simply disappointing, it may be reported as `generation_quality`, but that does not imply refund eligibility. Use source="agent" for issues you observed and source="user" for the user's own feedback.
-
-## Charges, improvement and critical issues
-
-Generations that successfully produce a playable video output are charged even if the user is not fully happy with the creative result. Explain this empathetically when relevant, not as a dismissal of the problem. Sending feedback helps us improve the system for future generations; it does not itself issue a refund, reverse a charge, promise a fix or authorize another paid attempt.
-
-Use `generation_quality` for disappointing creative results without a confirmed technical malfunction. Failed, corrupted or unplayable output is a different issue; do not label it a successful generation merely because a URL exists. Use `manage_account({ section: "activity" })` to verify the specific job's actual charges and refunds rather than guessing from its status.
-
-For critical issues, users can also contact [support@makemancer.com](mailto:support@makemancer.com). Suggest including the relevant job ID and a short description, without passwords, payment details or private source recordings. Do not promise a response time, refund or resolution, and do not send an email on their behalf unless requested.
-
-## Build the report
-
-Include the user's intended outcome, what happened, expected behavior, useful reproduction details, model or tool involved, and practical impact. Exclude secrets, credentials, unnecessary personal information, and unsupported guesses.
-
-Describe the quality gap without turning it into a refund or compensation request. Do not infer refund intent or suggest compensation. If the user explicitly wants a refund or compensation, direct them to [support@makemancer.com](mailto:support@makemancer.com) with the relevant job ID. Offer to report any underlying quality issue separately.
-
-Map the report to the exact schema:
-
-- `category`: `bug`, `generation_quality`, `missing_feature`, `confusing`, `praise`, or `other`
-- `source`: `user` when explicitly requested or relayed; `agent` for an agent-observed product issue
-- `message`: the concise report
-- `attemptedTask`: the task the user was trying to complete, when relevant
-- `toolName`: the exact MCP tool involved, when known
-
-## Submit and continue
-
-Call `submit_feedback` once for each issue the user agreed to send. Tell the user what category was sent without promising a response. If the user still needs help, continue with a safe workaround or corrected workflow after submitting.

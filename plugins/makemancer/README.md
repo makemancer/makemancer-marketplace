@@ -55,6 +55,19 @@ When the agent calls a Makemancer tool, it sends the request to the Makemancer s
 - `makemancer-render-html`
 - `makemancer-budget-projects`
 - `makemancer-clone-voice`
+- `makemancer-adapt-ad`
+- `makemancer-talking-head-reel`
+- `makemancer-captions`
+- `makemancer-product-video`
+- `makemancer-restyle-video`
+- `makemancer-motion-transfer`
+- `makemancer-photo-effects`
+- `makemancer-static-ads`
+- `makemancer-thumbnail`
+- `makemancer-talking-head-effects`
+- `makemancer-depth-graphics`
+- `makemancer-faceless-video`
+- `makemancer-brand-kit`
 
 ## Support
 

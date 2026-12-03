@@ -2,7 +2,7 @@
   "id": "makemancer",
   "name": "Makemancer",
   "description": "Generate and edit images, video clips, voiceovers, music and sound effects from chat, with product photoshoots and smart model routing.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "configSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -36,6 +36,19 @@
     "skills/makemancer-create-reels",
     "skills/makemancer-render-html",
     "skills/makemancer-budget-projects",
-    "skills/makemancer-clone-voice"
+    "skills/makemancer-clone-voice",
+    "skills/makemancer-adapt-ad",
+    "skills/makemancer-talking-head-reel",
+    "skills/makemancer-captions",
+    "skills/makemancer-product-video",
+    "skills/makemancer-restyle-video",
+    "skills/makemancer-motion-transfer",
+    "skills/makemancer-photo-effects",
+    "skills/makemancer-static-ads",
+    "skills/makemancer-thumbnail",
+    "skills/makemancer-talking-head-effects",
+    "skills/makemancer-depth-graphics",
+    "skills/makemancer-faceless-video",
+    "skills/makemancer-brand-kit"
   ]
 }

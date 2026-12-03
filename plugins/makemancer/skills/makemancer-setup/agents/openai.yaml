@@ -1,5 +1,5 @@
 interface:
-  display_name: "Makemancer Setup"
+  display_name: "Makemancer — Getting Started"
   short_description: "Guided first run: your first on-brand video"
   default_prompt: "Use $makemancer-setup to show me what Makemancer can do and walk me through my first video."
 dependencies:

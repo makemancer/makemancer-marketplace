@@ -1,5 +1,5 @@
 interface:
-  display_name: "Makemancer: Generate Sound Effects"
+  display_name: "Makemancer — Sound Effects"
   short_description: "Create Foley, ambience, loops, and sound effects"
   default_prompt: "Use $makemancer-generate-sound-effects to create a polished sound effect for this request."
 dependencies:
