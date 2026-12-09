@@ -21,6 +21,8 @@ description: "Generate, animate, extend, reframe, or transform a video of up to 
 8. Check
 9. Finish
 
+One story is a film, not a pile of clips: from the third clip of the same story (the same Character or reference images, beat after beat), stop making separate clips and switch to the `film` workflow. Save the plan with `create_film_project`, attach each clip already made to its shot with `update_film_project` `add_take` so none is rendered again, make the remaining shots with `render_film_shots`, and export the cut with `assemble_film`, which is free.
+
 ## Start here
 
 Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "video-clip" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.
