@@ -21,6 +21,35 @@ description: "Create a scripted creator-style UGC product ad with Makemancer. Us
 8. Check each clip
 9. Finish
 
+## Route by delivery requirements
+
+After reading the workflow, check native capabilities with `list_models` and `get_model_params` before choosing steps. Check the available inputs, language, duration, sound and required precision. **Prefer one model in one pass** when it can reliably meet the whole brief. Skip redundant frame, speech and editing steps, even if listed above. This can preserve natural motion and save credits.
+
+- For one presenter with matching mouth movements, consider HeyGen Avatar 4 (`video/heygen-avatar-4`) with an approved image, or HeyGen Avatar 6 (`video/heygen-avatar-6`) with both an image and finished audio. Count any paid preparation in the full quote.
+- For a short line in a well-supported language, consider Seedance 2.5 or Kling 4.0 Omni with native speech if supported in the chosen mode.
+- A large, fixed title on an approved opening frame can stay in a single video render if it will remain legible and stable. Check the result throughout.
+
+**Split only when a hard requirement exceeds what one model can reliably deliver.** Lock the approved audio and timeline first (a timed shot list for silent work). Add only the controls needed, then check the finished video.
+
+| Unmet requirement | How to produce and check it |
+| --- | --- |
+| A count (1 → 2 → 3), price table, chart or state changes on each spoken beat | Map each word timestamp to a value or state. Render timed graphics or cut between approved shots and verify every transition. |
+| Verbatim dialogue, especially long scripts or less common languages | Record or synthesize the lines separately. Check every word, name and pause. Use the approved recording to drive the speaker and verify mouth movements. |
+| Unchanged product shape, packaging or fine print | Protect the original product pixels. Animate the background or camera and compare the label with the reference. |
+| Exact text, prices, numbers or logos that could drift | Typeset approved copy or overlay the original logo. Check every character wherever it appears. |
+
+Where available, use `generate_speech` for approved lines and `lip_sync_video` to match mouth movements. Use `render_html_image` and `overlay_images` for fixed overlays, `render_html_video` for timed graphics, and `add_subtitles` for spoken captions.
+
+If a required capability or asset is missing, pause and explain what is needed. For planning-only requests, deliver just the agreed plan or boards. For motion transfer or recasting, keep the driving video. If it cannot be imported or the correct model is blocked, stop before spending on any substitute.
+
+## Quote the entire job before spending credits
+
+For **two or more chargeable steps**, including repeated uses of the same model, call `estimate_generation(steps=[...])` once for the complete plan **before the first charge**. Count paid imports, previews, speech, shots and edits. Use the steps array on its own, in execution order, with up to 20 entries. Give each an `id`, an `operation` or `model` and the actual `params` for that step. Include the requested duration, quality and inputs. Use a supported upper bound for unknown lengths and label the assumption. Never pass invented media URLs.
+
+- Show one short list with each step's credits, any `freeVideoApplied` deduction (at most once, on the first eligible clip), any first-purchase locks and the returned `totalCredits`, `balance` and `shortfall`. This is a read-only estimate. Never subtract a discount twice.
+- Stop if `anyLocked`, a step has `unlocked` set to false, `canAfford` is false or the shortfall is positive. Explain the affected step and use the returned unlock or top-up action. A true `requiresFirstPurchase` alone describes a model rule and can also appear on an unlocked account.
+- **Wait for the user to confirm the full quote explicitly**, even in Auto mode. Keep each required review card. Recheck after a top-up or a change in inputs and obtain renewed approval for a changed plan or higher total. If a complete quote is unavailable, the connection lacks batch estimates or the plan exceeds 20 steps, pause and explain the missing price or limit. Never start a partial run or shrink the request without consent.
+
 ## Start here
 
 Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "ugc-ad" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.

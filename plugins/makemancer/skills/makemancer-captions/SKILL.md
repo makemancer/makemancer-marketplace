@@ -18,6 +18,20 @@ description: "Add captions or subtitles to a video with speech with Makemancer: 
 5. Check the finished file
 6. Finish
 
+## Match the spoken language
+
+Both `transcribe` and `add_subtitles` support multilingual automatic detection. When the source language is known, pass `language_code` explicitly, for example `de`, `tr`, `ja` or `es`. Otherwise omit it. Use the language of the speech, even if the user writes in another language. A font setting alone cannot select the recognition language.
+
+For a transcript or custom captions, use `transcribe` and align cues to each word's start and end timestamps in seconds. Check names, pauses and the first and last cues against the recording. For burned-in captions alone, use the built-in word alignment directly and avoid a second paid transcription. If the connected tool lacks a required language hint, pause before spending.
+
+## Quote the entire job before spending credits
+
+For **two or more chargeable steps**, including repeated uses of the same model, call `estimate_generation(steps=[...])` once for the complete plan **before the first charge**. Count paid imports, previews, speech, shots and edits. Use the steps array on its own, in execution order, with up to 20 entries. Give each an `id`, an `operation` or `model` and the actual `params` for that step. Include the requested duration, quality and inputs. Use a supported upper bound for unknown lengths and label the assumption. Never pass invented media URLs.
+
+- Show one short list with each step's credits, any `freeVideoApplied` deduction (at most once, on the first eligible clip), any first-purchase locks and the returned `totalCredits`, `balance` and `shortfall`. This is a read-only estimate. Never subtract a discount twice.
+- Stop if `anyLocked`, a step has `unlocked` set to false, `canAfford` is false or the shortfall is positive. Explain the affected step and use the returned unlock or top-up action. A true `requiresFirstPurchase` alone describes a model rule and can also appear on an unlocked account.
+- **Wait for the user to confirm the full quote explicitly**, even in Auto mode. Keep each required review card. Recheck after a top-up or a change in inputs and obtain renewed approval for a changed plan or higher total. If a complete quote is unavailable, the connection lacks batch estimates or the plan exceeds 20 steps, pause and explain the missing price or limit. Never start a partial run or shrink the request without consent.
+
 ## Start here
 
 Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "captions" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.

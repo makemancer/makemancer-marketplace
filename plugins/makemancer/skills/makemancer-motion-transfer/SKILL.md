@@ -19,6 +19,24 @@ description: "Make the subject of an image do the same dance, gesture, performan
 6. Check
 7. Deliver
 
+## Keep the original reference
+
+For a TikTok, Reel or other social post, first call `estimate_generation(operation="media_import", params={ url })` to read the original duration and import cost. A `max_duration` of 30 rejects longer originals. Never use that limit to request a cut. Include the full-source import quote in the plan before spending.
+
+- If the source exceeds the requested segment but is at most 600 seconds (10 minutes), confirm the range if unclear. After approval of the complete quote, call `upload_asset(url, start_seconds, trim_duration_seconds)` once with named fields. For example, to use seconds 12–27 of a 90-second post, set `start_seconds` to 12 and `trim_duration_seconds` to 15. For a 15–30 second reference, keep the requested start and length within the source and model limits. The import includes this cut. Do not add a separate trimming job.
+- Keep the whole source when the task needs it and it fits. If it exceeds 600 seconds, stop, show the original duration and credits, and obtain explicit approval for a higher source limit or request a shorter file. If the duration is unknown or the connection lacks social trimming, stop and request a ready-cut file or direct clip URL. Social trim fields apply only to social links.
+- Verify that the imported file is a playable video of the agreed duration. For motion transfer or a character swap, the reference is mandatory. If import fails, a long source awaits confirmation, a model is locked or credits are short, stop. Offer a corrected link, a shorter cut or the returned unlock or top-up action. **Never drop the reference or silently substitute ordinary image-to-video generation.** Resume the original task only after the blocker clears.
+
+For `motion-transfer`, use `generate_video` only with a motion-control model and the driving clip in its required reference field (for example, one entry in `video_urls`). For `video-swap`, pass the imported direct URL as `video_url` to `swap_video_characters` and keep its preview and render approval. Preserve the returned `intent_id` wherever accepted and the actual `skills_used` subject to the tracking preference.
+
+## Quote the entire job before spending credits
+
+For **two or more chargeable steps**, including repeated uses of the same model, call `estimate_generation(steps=[...])` once for the complete plan **before the first charge**. Count paid imports, previews, speech, shots and edits. Use the steps array on its own, in execution order, with up to 20 entries. Give each an `id`, an `operation` or `model` and the actual `params` for that step. Include the requested duration, quality and inputs. Use a supported upper bound for unknown lengths and label the assumption. Never pass invented media URLs.
+
+- Show one short list with each step's credits, any `freeVideoApplied` deduction (at most once, on the first eligible clip), any first-purchase locks and the returned `totalCredits`, `balance` and `shortfall`. This is a read-only estimate. Never subtract a discount twice.
+- Stop if `anyLocked`, a step has `unlocked` set to false, `canAfford` is false or the shortfall is positive. Explain the affected step and use the returned unlock or top-up action. A true `requiresFirstPurchase` alone describes a model rule and can also appear on an unlocked account.
+- **Wait for the user to confirm the full quote explicitly**, even in Auto mode. Keep each required review card. Recheck after a top-up or a change in inputs and obtain renewed approval for a changed plan or higher total. If a complete quote is unavailable, the connection lacks batch estimates or the plan exceeds 20 steps, pause and explain the missing price or limit. Never start a partial run or shrink the request without consent.
+
 ## Start here
 
 Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "motion-transfer" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.

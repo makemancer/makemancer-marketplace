@@ -19,7 +19,15 @@ description: "Render an exact HTML/CSS layout to a PNG, or make a motion-graphic
 6. Check
 7. Finish
 
-**Routing boundary:** Never send a single flat photorealistic photo or 3D illustration to `generate_html_video` to animate internal mechanical parts, limbs, faces, or physical real-world motion — HTML/CSS cannot invent new 3D geometry or natural physical motion inside a flat picture. When a request combines animating a still image with exact on-screen text or a logo, generate the moving base footage with `generate_video` first, then layer the exact text or logo as a transparent overlay using `render_html_image` and `overlay_images` (or composite the finished AI video clip inside HTML motion graphics).
+**Routing boundary:** Never send a single flat photorealistic photo or 3D illustration to `generate_html_video` to animate internal mechanical parts, limbs, faces, or physical real-world motion — HTML/CSS cannot invent new 3D geometry or natural physical motion inside a flat picture. Check `list_models` and `get_model_params` first. Prefer one `generate_video` call if it can reliably preserve the approved title on the opening frame. Only if required text or a logo would drift, make the moving base footage and composite an exact layer with `render_html_image` and `overlay_images` or timed graphics.
+
+## Quote the entire job before spending credits
+
+For **two or more chargeable steps**, including repeated uses of the same model, call `estimate_generation(steps=[...])` once for the complete plan **before the first charge**. Count paid imports, previews, speech, shots and edits. Use the steps array on its own, in execution order, with up to 20 entries. Give each an `id`, an `operation` or `model` and the actual `params` for that step. Include the requested duration, quality and inputs. Use a supported upper bound for unknown lengths and label the assumption. Never pass invented media URLs.
+
+- Show one short list with each step's credits, any `freeVideoApplied` deduction (at most once, on the first eligible clip), any first-purchase locks and the returned `totalCredits`, `balance` and `shortfall`. This is a read-only estimate. Never subtract a discount twice.
+- Stop if `anyLocked`, a step has `unlocked` set to false, `canAfford` is false or the shortfall is positive. Explain the affected step and use the returned unlock or top-up action. A true `requiresFirstPurchase` alone describes a model rule and can also appear on an unlocked account.
+- **Wait for the user to confirm the full quote explicitly**, even in Auto mode. Keep each required review card. Recheck after a top-up or a change in inputs and obtain renewed approval for a changed plan or higher total. If a complete quote is unavailable, the connection lacks batch estimates or the plan exceeds 20 steps, pause and explain the missing price or limit. Never start a partial run or shrink the request without consent.
 
 ## Start here
 
