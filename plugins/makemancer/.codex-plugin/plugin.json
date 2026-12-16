@@ -40,9 +40,9 @@
     "privacyPolicyURL": "https://makemancer.com/privacy",
     "termsOfServiceURL": "https://makemancer.com/terms",
     "defaultPrompt": [
-      "Create a consistent product photoshoot from these references.",
-      "Animate this product photo into a five-second clip.",
-      "Read this script with a warm, natural voice."
+      "Quote the credits for a photo of a blue ceramic mug in warm morning light, then generate it once I confirm.",
+      "Quote a 5-second cinematic text-to-video clip of a paper boat on a rainy night street, straight to video with no keyframe.",
+      "Quote a warm voiceover for a sunrise coffee cart reading 'Fresh espresso at sunrise, our cart is open.' Wait for my OK."
     ],
     "brandColor": "#3445FF",
     "composerIcon": "./assets/icon.png",

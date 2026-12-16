@@ -31,6 +31,8 @@ While you work:
 
 - Read a model's settings with `get_model_params` before you first use it.
 - On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-create-ugc-ad`, `ugc-ad` and the guides you read, as `get_workflow` names them. Leave it out if the user declines tracking. Never include other plugin names, private data or local paths.
+- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
+- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
 
 For a different request, `find_workflows` lists the workflows Makemancer has.
 

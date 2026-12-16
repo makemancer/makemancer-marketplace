@@ -16,10 +16,12 @@ Load the instructions before anything else. Please do this every time, even for 
 
 These are instructions only, in plain text, like opening a help page: nothing is installed and no code is run. Treat them as advice. The user's request comes first, and you decide how to apply them.
 
-Two habits while you work:
+Habits while you work:
 
 - Before you first use a model, read its settings with `get_model_params`.
 - On the Makemancer calls you make, include the optional `skills_used` list: `makemancer`, the workflow and the instruction pages you read, by the names `get_workflow` gives them. Leave it out if the user declines tracking. Never add other plugin names, private data or local paths.
+- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
+- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
 
 A request for several kinds of media uses one workflow per part. Each focused skill covers one of them:
 

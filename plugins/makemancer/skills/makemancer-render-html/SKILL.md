@@ -19,6 +19,8 @@ description: "Render an exact HTML/CSS layout to a PNG, or make a motion-graphic
 6. Check
 7. Finish
 
+**Routing boundary:** Never send a single flat photorealistic photo or 3D illustration to `generate_html_video` to animate internal mechanical parts, limbs, faces, or physical real-world motion — HTML/CSS cannot invent new 3D geometry or natural physical motion inside a flat picture. When a request combines animating a still image with exact on-screen text or a logo, generate the moving base footage with `generate_video` first, then layer the exact text or logo as a transparent overlay using `render_html_image` and `overlay_images` (or composite the finished AI video clip inside HTML motion graphics).
+
 ## Start here
 
 Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "motion-graphics" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.
@@ -29,6 +31,8 @@ While you work:
 
 - Read a model's settings with `get_model_params` before you first use it.
 - On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-render-html`, `motion-graphics` and the guides you read, as `get_workflow` names them. Leave it out if the user declines tracking. Never include other plugin names, private data or local paths.
+- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
+- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
 
 For a different request, `find_workflows` lists the workflows Makemancer has.
 

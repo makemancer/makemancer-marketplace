@@ -1,13 +1,13 @@
 ---
 name: makemancer-setup
-description: "Guided first run for Makemancer: introduce what it can do, ask what the user wants to make, collect their photos, logo or brand references, then walk them to a preview image, a first video, a designed voice, a saved Character or brand theme, and Studio. Use when the user runs plugin setup, has just installed or connected Makemancer, or asks to get started or for a tour. For a specific media request, use the matching outcome skill instead."
+description: "Guided first run for Makemancer: open with one short message offering 3 zero-asset first-creation choices (a 5-second video clip, an image, or a natural voiceover), quote live credits before generating, and optionally set up reusable photos, Characters, voices, or brand themes only after the user picks a direction. Use when the user runs plugin setup, has just installed or connected Makemancer, or asks to get started or for a tour. For a specific media request, use the matching outcome skill instead."
 ---
 
 # Set up Makemancer
 
-**What comes out:** A short guided first run that ends in a first 5-second video: what Makemancer makes, the user's photos, product or brand turned into reusable anchors, one approved preview image, the video, an optional designed voice, and ideas for what to make next.
+**What comes out:** A short guided first run tailored to the user's chosen first creation (a 5-second text-to-video clip, a generated image, or a natural voiceover), with optional follow-up setup for reusable photos, Characters, voices, or brand themes only after they pick a direction.
 
-**What it needs:** Nothing. Optional: photos of themselves, a product photo, a logo or brand website, an idea of what to make.
+**What it needs:** Nothing required to start. Ask for photos, a logo, or brand references only after the user chooses a task that actually needs them.
 
 ## Steps
 
@@ -19,6 +19,8 @@ description: "Guided first run for Makemancer: introduce what it can do, ask wha
 6. What they have not set up yet
 7. Finish
 
+**First-turn order and override:** You may still call `get_workflow` with `{ "name": "getting-started" }` below as reference, but for a new user who has not stated a specific goal yet, this rule overrides any workflow step that asks for photos, Characters, or brand references up front: (1) open with one short message offering 3 simple, zero-asset first-creation choices — (a) a 5-second text-to-video clip, (b) a generated image, or (c) a natural voiceover — without asking for uploads, Characters, or brand assets yet; (2) only after the user picks a choice or states a concrete goal, ask for any materials that specific task actually needs, quote the live credit cost with `estimate_generation`, and wait for explicit confirmation before generating.
+
 ## Start here
 
 Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "getting-started" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.
@@ -29,6 +31,8 @@ While you work:
 
 - Read a model's settings with `get_model_params` before you first use it.
 - On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-setup`, `getting-started` and the guides you read, as `get_workflow` names them. Leave it out if the user declines tracking. Never include other plugin names, private data or local paths.
+- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
+- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
 
 For a different request, `find_workflows` lists the workflows Makemancer has.
 

@@ -20,6 +20,8 @@ description: "Make static image ads for Meta, Instagram or display with Makemanc
 7. Check each ad
 8. Deliver
 
+**When HTML rendering is unavailable:** When `render_html_image` is available on the connected server, use it for pixel-exact copy layout as the workflow describes. When `render_html_image` is not in the tool list, do not promise or attempt HTML rendering — instead generate the ads directly with `generate_image` using a strong text-rendering model (`image/gpt-image-2` or `image/nano-banana-pro`) in the requested aspect ratio, and inspect every word for exact spelling and readability before delivering.
+
 ## Start here
 
 Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "static-ads" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.
@@ -30,6 +32,8 @@ While you work:
 
 - Read a model's settings with `get_model_params` before you first use it.
 - On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-static-ads`, `static-ads` and the guides you read, as `get_workflow` names them. Leave it out if the user declines tracking. Never include other plugin names, private data or local paths.
+- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
+- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
 
 For a different request, `find_workflows` lists the workflows Makemancer has.
 

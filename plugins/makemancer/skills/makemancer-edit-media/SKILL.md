@@ -19,6 +19,8 @@ description: "Edit existing video or audio with Makemancer without regenerating 
 6. Check
 7. Finish
 
+**Lip sync pre-check & split pricing:** Before spending credits on `generate_speech` or submitting `lip_sync_video`, call `estimate_generation` with `operation: "lip_sync"` (and `get_credits_balance` if needed) to verify account unlock status and quote credits. Treat `access.requiresFirstPurchase` as static model metadata only — it stays `true` even for unlocked paying customers, so never block a user solely because `requiresFirstPurchase` is `true`. Treat the account as locked only when the tool returns `FIRST_PURCHASE_REQUIRED`, an explicit blocked/restricted result, or `access.unlocked === false`; when locked, stop before generating speech or lip sync, state the unlock condition, and relay only links explicitly returned to the model (such as `accountUrl`). When unlocked with a normal quote, report any shortfall if `canAfford` is `false` (and relay any returned link), or proceed normally when `canAfford` is `true`. Because a single `lip_sync` estimate does not include speech synthesis, when new voiceover audio is needed, explain that speech and lip sync are billed separately, quote `generate_speech` (`operation: "speech"`) and `lip_sync` (clearly marked as an assumption or upper bound until audio duration is known) separately, wait for confirmation to generate the speech, and re-quote `lip_sync` with the actual generated audio before calling `lip_sync_video`.
+
 ## Start here
 
 Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "edit-video" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.
@@ -29,6 +31,8 @@ While you work:
 
 - Read a model's settings with `get_model_params` before you first use it.
 - On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-edit-media`, `edit-video` and the guides you read, as `get_workflow` names them. Leave it out if the user declines tracking. Never include other plugin names, private data or local paths.
+- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
+- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
 
 For a different request, `find_workflows` lists the workflows Makemancer has.
 

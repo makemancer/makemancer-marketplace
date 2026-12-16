@@ -19,6 +19,8 @@ description: "Make a YouTube thumbnail or a cover for a Reel, Short or TikTok wi
 6. Check it small
 7. Deliver
 
+**When HTML rendering is unavailable:** When `render_html_image` is available on the connected server, use it for exact headline typography as the workflow describes. When `render_html_image` is not in the tool list, do not promise or attempt HTML rendering — instead generate the thumbnail directly with `generate_image` using a strong text-rendering model (`image/gpt-image-2` or `image/nano-banana-pro`) at `16:9` (YouTube) or `9:16` (Reel/Short/TikTok) with the headline built into the image prompt, and inspect it at small size for spelling and legibility before delivering.
+
 ## Start here
 
 Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "thumbnail" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.
@@ -29,6 +31,8 @@ While you work:
 
 - Read a model's settings with `get_model_params` before you first use it.
 - On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-thumbnail`, `thumbnail` and the guides you read, as `get_workflow` names them. Leave it out if the user declines tracking. Never include other plugin names, private data or local paths.
+- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
+- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
 
 For a different request, `find_workflows` lists the workflows Makemancer has.
 
