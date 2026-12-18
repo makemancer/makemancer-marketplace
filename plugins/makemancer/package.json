@@ -1,6 +1,6 @@
 {
   "name": "@makemancer/plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Makemancer plugin for OpenClaw, Hermes, Grok, Cursor, Claude, Codex and compatible agents",
   "type": "module",
   "license": "Apache-2.0",

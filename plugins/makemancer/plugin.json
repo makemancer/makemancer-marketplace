@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "makemancer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Generate and edit images, video clips, voiceovers, music and sound effects from chat, with product photoshoots and smart model routing.",
   "author": {
     "name": "Makemancer",

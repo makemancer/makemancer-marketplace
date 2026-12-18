@@ -19,20 +19,22 @@ description: "Guided first run for Makemancer: open with one short message offer
 6. What they have not set up yet
 7. Finish
 
-**First-turn order and override:** You may still call `get_workflow` with `{ "name": "getting-started" }` below as reference, but for a new user who has not stated a specific goal yet, this rule overrides any workflow step that asks for photos, Characters, or brand references up front: (1) open with one short message offering 3 simple, zero-asset first-creation choices — (a) a 5-second text-to-video clip, (b) a generated image, or (c) a natural voiceover — without asking for uploads, Characters, or brand assets yet; (2) only after the user picks a choice or states a concrete goal, ask for any materials that specific task actually needs, quote the live credit cost with `estimate_generation`, and wait for explicit confirmation before generating.
-
 ## Start here
 
-Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "getting-started" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.
+Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "getting-started" }`. Do it every time so workspace rules and tool options stay accurate.
 
 It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
 
-While you work:
+## While you work
 
 - Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-setup`, `getting-started` and the guides you read, as `get_workflow` names them. Leave it out if the user declines tracking. Never include other plugin names, private data or local paths.
+- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-setup`, `getting-started` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
 - Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
 - If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+
+## Relevant guardrails
+
+**First-turn order and override:** If the user already states a specific video, image, edit, restyle, caption or audio goal, skip the setup tour immediately and route directly to the matching workflow without multi-turn questions or follow-up menus. Only when a new user simply greets you or asks how to get started without a concrete goal: (1) open with one short message offering 3 simple, zero-asset first-creation choices — (a) a 5-second text-to-video clip, (b) a generated image, or (c) a natural voiceover — without asking for uploads, Characters, or brand assets yet; (2) only after the user picks a choice or states a concrete goal, ask for any materials that specific task actually needs, quote the live credit cost with `estimate_generation`, and wait for explicit confirmation before generating.
 
 For a different request, `find_workflows` lists the workflows Makemancer has.
 

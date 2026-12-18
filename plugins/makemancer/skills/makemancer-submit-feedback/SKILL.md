@@ -16,20 +16,22 @@ description: "Send actionable product and quality feedback to the Makemancer tea
 3. Send it
 4. Refunds, billing and urgent problems
 
-Send a report yourself, with `source` set to agent, when you hit a concrete product problem while working (a tool error, a wrong state, a workflow step that was unclear or wrong), and say so in one line; send the user's own feedback with `source` set to user. Never send when the user asks you not to. Leave out names, emails, private media URLs, passwords, payment details and keys. Feedback is not a refund request.
-
 ## Start here
 
-Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "feedback" }`. Do it every time, even for a small or familiar request: model settings and limits are easy to get wrong from memory.
+Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "feedback" }`. Do it every time so workspace rules and tool options stay accurate.
 
 It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
 
-While you work:
+## While you work
 
 - Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-submit-feedback`, `feedback` and the guides you read, as `get_workflow` names them. Leave it out if the user declines tracking. Never include other plugin names, private data or local paths.
+- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-submit-feedback`, `feedback` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
 - Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
 - If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+
+## Relevant guardrails
+
+Send a report yourself, with `source` set to agent, when you hit a concrete product problem while working (a tool error, a wrong state, a workflow step that was unclear or wrong), and say so in one line; send the user's own feedback with `source` set to user. Never send when the user asks you not to. Leave out names, emails, private media URLs, passwords, payment details and keys. Feedback is not a refund request.
 
 For a different request, `find_workflows` lists the workflows Makemancer has.
 
