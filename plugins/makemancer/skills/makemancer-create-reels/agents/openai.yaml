@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Shorts & Reels from Long Videos"
-  short_description: "Cut long videos into Shorts, Reels and TikToks"
-  default_prompt: "Use $makemancer-create-reels to find strong standalone moments in my video and make social clips in my requested format, with captions when appropriate."
+  display_name: "Highlights and Reels"
+  short_description: "Cut standalone social clips from longer recordings"
+  default_prompt: "Use $makemancer-create-reels to find three self-contained moments in this interview and frame them vertically."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer transcription, media editing, and assets"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

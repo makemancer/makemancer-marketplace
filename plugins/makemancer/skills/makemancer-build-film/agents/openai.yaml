@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Short Films"
-  short_description: "Films over 30 seconds with consistent characters"
-  default_prompt: "Use $makemancer-build-film to produce this film from planning through an assembled first cut."
+  display_name: "Film Production"
+  short_description: "Direct multiple shots and assemble a final cut"
+  default_prompt: "Use $makemancer-build-film to storyboard my script, then let me choose takes for the final cut."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

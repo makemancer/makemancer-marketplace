@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Faceless Narrated Video"
-  short_description: "Narrated explainers in a drawn look"
-  default_prompt: "Use $makemancer-faceless-video for this."
+  display_name: "Faceless Videos"
+  short_description: "Illustrate a story or explainer around narration"
+  default_prompt: "Use $makemancer-faceless-video to explain this idea with a voiceover and simple whiteboard drawings."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Adapt a Reference Ad"
-  short_description: "Remake a reference ad for your own product"
-  default_prompt: "Use $makemancer-adapt-ad for this."
+  display_name: "Adapt a Reference Ad"
+  short_description: "Rework a reference video around your product"
+  default_prompt: "Use $makemancer-adapt-ad to map the beats of this reference and draft a version for my product."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

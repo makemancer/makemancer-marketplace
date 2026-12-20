@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Songs & Music"
-  short_description: "Make songs, jingles and background music"
-  default_prompt: "Use $makemancer-generate-music to compose a polished music track for this request."
+  display_name: "Songs and Scores"
+  short_description: "Compose a track or revise part of a song"
+  default_prompt: "Use $makemancer-generate-music to write a bright instrumental that fits my 30-second intro."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

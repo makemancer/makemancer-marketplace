@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Voice Cloning"
-  short_description: "Record, clone and reuse your own voice"
-  default_prompt: "Use $makemancer-clone-voice to create and audition my consented voice clone."
+  display_name: "Voice Cloning"
+  short_description: "Record and audition a private voice for speech or singing"
+  default_prompt: "Use $makemancer-clone-voice to guide me through recording my voice and auditioning a short line."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

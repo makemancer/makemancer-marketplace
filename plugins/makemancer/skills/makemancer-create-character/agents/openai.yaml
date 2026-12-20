@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Create Character"
-  short_description: "Save a character's face and voice for reuse"
-  default_prompt: "Use $makemancer-create-character to create and save a consistent character from my brief and references."
+  display_name: "Character Library"
+  short_description: "Save a face or narrator and reuse it across scenes"
+  default_prompt: "Use $makemancer-create-character to save this approved face and voice together for my next episode."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

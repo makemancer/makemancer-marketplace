@@ -1,50 +1,36 @@
 ---
 name: makemancer-product-video
-description: "Make a product video with Makemancer from the user's product photo: the product spins, turns, floats or is revealed, with a camera move or a light or liquid effect. Use for listings, ads and social posts."
+description: "Use \"spin my product\" for a listing, ad or social reveal from a product photo. Orbit the camera, float the item or add light sweeps and liquid effects. For a creator-led demo use create-ugc-ad."
 ---
 
 # Product Video
 
-**What comes out:** A short wordless product clip of 6 to 8 seconds made from one product photo, showing one camera move or one effect, such as a spin, a push-in or a sweep of light.
+**What comes out:** A crisp 5-to-8-second wordless product clip built from one real product photo, showcasing a single focused camera path or visual effect—such as a smooth spin, push-in, floating reveal, light sweep or liquid motion.
 
-**What it needs:** A photo of the real product. Optional: which moves, vertical or wide, and whether it should have sound.
+**What it needs:** A clear photo of the actual product. Optional extras include preferred camera moves or effects, vertical or widescreen orientation and whether to include ambient sound.
 
 ## Steps
 
-1. Get the product photo and write the product sentence
-2. Choose the moves
-3. Make the start frame
-4. Animate
-5. Check each clip
-6. Deliver
+1. Collect the photo and write the product sentence
+2. Select the moves
+3. Build the start frame
+4. Animate the moves
+5. Review each rendered clip
+6. Deliver the results
 
 ## Start here
 
-Identify the final deliverable, required source/frame checks, and hard constraints (duration, ratio, language, audio boundaries) from the conversation. Infer ordinary defaults; ask at most one combined question only if a missing detail materially changes the result or credit estimate.
+Start by loading the complete product-video workflow via `get_workflow` with `{"name":"product-video"}`. Run this lookup every session—even for a single turntable spin—because start-frame staging, label preservation, camera-move presets and motion-model selection are easy to misremember.
 
-Then call Makemancer's `get_workflow` tool once with `{ "name": "product-video", "outcome_goal": "<concise non-sensitive deliverable brief>", "outcome_media": "video" }` (add `"output_languages": ["<iso-639-1>"]` when speech or on-screen text is involved), and keep the returned `intent_id` on calls that accept it through final assembly. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only).
+The returned document outlines Makemancer's proven route across the steps above: locking exact product geometry and print details in a clean opening still, pairing the right video model to smooth reveals or liquid effects and auditing every clip for warping before delivery. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+Keep two working habits steady throughout:
 
-## While you work
+- Read `get_model_params` before calling any image or video model for the first time so you follow its exact controls and prompting guidance.
+- Pass the optional `skills_used` array on Makemancer calls with `makemancer-product-video`, `product-video` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-product-video`, `product-video` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+When the user wants a creator-led spoken demo, hook variations or a multi-shot spot instead, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed image and video tools after checking `get_model_params`.
 
-For a different request, `find_workflows` lists the workflows Makemancer has.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim a product clip was rendered when no tool actually ran.
 
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
-
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading product photos or checking jobs.

@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — AI Media Studio"
-  short_description: "Make any video, image, voice or music"
-  default_prompt: "Use $makemancer to choose and run the right Makemancer workflow for my request."
+  display_name: "Makemancer Studio"
+  short_description: "Find saved work, check credits or plan a mixed media project"
+  default_prompt: "Use $makemancer to find my saved brand assets and plan a launch video with matching stills."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

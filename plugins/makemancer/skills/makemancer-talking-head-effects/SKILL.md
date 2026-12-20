@@ -1,51 +1,37 @@
 ---
 name: makemancer-talking-head-effects
-description: "Add timed graphics to the user's own talking-head clip with Makemancer: key words behind the head, kinetic words, freeze-frame name tags and number callouts. Use when the user wants their reel to look edited."
+description: "Use \"make my talking-head reel pop\" for timed keywords behind the speaker, kinetic text, freeze-frame name tags or number callouts on an existing clip. For subtitles alone use captions."
 ---
 
 # Talking-Head Effects
 
-**What comes out:** The user's own talking-head video, up to about 90 seconds, with graphics timed to the speech (key words behind the speaker's head, words popping in as spoken, freeze-frame name tags, number callouts) and the footage and sound untouched underneath.
+**What comes out:** A finished cut of the speaker's recorded clip (up to roughly 90 seconds) enhanced with speech-timed graphic accents—keywords layered behind the speaker's head, animated kinetic phrases popping in on cue, freeze-frame lower-third name tags or bold metric callouts—while keeping the underlying footage and original audio intact.
 
-**What it needs:** The video of one speaker. Optional: which effect, the words or numbers to show, a colour or font, where in the clip.
+**What it needs:** A recorded clip featuring one speaker. Optional extras include preferred accent styles, exact emphasis phrases or figures, brand palette or typefaces and specific timestamps to highlight.
 
 ## Steps
 
-1. Get the video and read it
-2. Pick the effect and the moments
-3. Show the plan
-4. Make the cut-out (`text-behind` and `freeze-frame` only)
-5. Build the render
-6. Check every moment
-7. Finish
+1. Inspect the recorded performance
+2. Mark words and effect cues
+3. Approve timed placements
+4. Extract a matte for overlapping layers
+5. Composite the graphics
+6. Review the accents
+7. Hand over the finished clip
 
 ## Start here
 
-Identify the final deliverable, required source/frame checks, and hard constraints (duration, ratio, language, audio boundaries) from the conversation. Infer ordinary defaults; ask at most one combined question only if a missing detail materially changes the result or credit estimate.
+Start by loading the complete effects guide via `get_workflow` with `{"name":"talking-head-effects"}`. Run this lookup every session—even for a brief callout pass—because transcript timing alignment, foreground matte extraction for behind-head text, hand and hair edge checks and Video Box compositing parameters are easy to misremember.
 
-Then call Makemancer's `get_workflow` tool once with `{ "name": "talking-head-effects", "outcome_goal": "<concise non-sensitive deliverable brief>", "outcome_media": "video" }` (add `"output_languages": ["<iso-639-1>"]` when speech or on-screen text is involved), and keep the returned `intent_id` on calls that accept it through final assembly. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only).
+The returned document outlines Makemancer's proven route across the steps above: transcribing speech to lock exact cue timestamps, presenting the planned callout moments for sign-off, pulling a clean subject matte when graphics pass behind the presenter and inspecting every transition before delivery. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+Follow two working habits throughout:
 
-## While you work
+- Check `get_model_params` before invoking any segmentation or supporting media model for the first time so you follow its exact controls and prompting guidance.
+- Pass the optional `skills_used` array on Makemancer calls with `makemancer-talking-head-effects`, `talking-head-effects` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-talking-head-effects`, `talking-head-effects` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+When the user wants plain subtitles, multi-layer promo titles across cuts or a brand-new AI presenter reel instead, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed transcription, background-removal and Video Box tools after checking `get_model_params`.
 
-For a different request, `find_workflows` lists the workflows Makemancer has.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never substitute unrelated tools or claim an accented clip was rendered when no tool actually ran.
 
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
-
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading speaker clips or checking jobs.

@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Thumbnails & Reel Covers"
-  short_description: "Make a video thumbnail or reel cover"
-  default_prompt: "Use $makemancer-thumbnail for this."
+  display_name: "Video Thumbnails"
+  short_description: "Design a readable cover for YouTube or short video"
+  default_prompt: "Use $makemancer-thumbnail to pair my strongest frame with a short headline for a YouTube cover."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

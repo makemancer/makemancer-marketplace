@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Photo Effect Video"
-  short_description: "Turn your photo into a short effect video"
-  default_prompt: "Use $makemancer-photo-effects for this."
+  display_name: "Portrait Video Effects"
+  short_description: "Animate a portrait with seasonal and filter effects"
+  default_prompt: "Use $makemancer-photo-effects to turn my portrait into a short winter greeting with falling snow."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Restyle or Relight a Video"
-  short_description: "Relight your video or turn it into animation"
-  default_prompt: "Use $makemancer-restyle-video for this."
+  display_name: "Video Restyling"
+  short_description: "Change the lighting or visual style of existing footage"
+  default_prompt: "Use $makemancer-restyle-video to give my street scene a nighttime look while keeping its movement and sound."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

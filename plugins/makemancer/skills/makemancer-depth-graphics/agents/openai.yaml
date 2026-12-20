@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Graphics Behind the Person"
-  short_description: "Titles and logos behind the person in a video"
-  default_prompt: "Use $makemancer-depth-graphics for this."
+  display_name: "Graphics Behind the Subject"
+  short_description: "Layer text and logos behind people in a moving shot"
+  default_prompt: "Use $makemancer-depth-graphics to place the event title behind the dancer as she crosses the frame."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

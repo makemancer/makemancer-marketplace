@@ -1,0 +1,13 @@
+interface:
+  display_name: "Music Videos"
+  short_description: "Cut new visuals to the beat of a finished track"
+  default_prompt: "Use $makemancer-music-video to storyboard a performance around my song’s first verse and chorus."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "makemancer"
+      description: "Media production and project workflows in Makemancer"
+      transport: "streamable_http"
+      url: "https://makemancer.com/api/mcp/chatgpt"
+policy:
+  allow_implicit_invocation: true

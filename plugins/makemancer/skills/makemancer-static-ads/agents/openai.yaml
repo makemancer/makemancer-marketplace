@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Static Image Ads"
-  short_description: "Make or resize static image ads"
-  default_prompt: "Use $makemancer-static-ads for this."
+  display_name: "Static Ad Design"
+  short_description: "Make image ads and adapt copy for each placement"
+  default_prompt: "Use $makemancer-static-ads to create two headline options for an Instagram image ad using this product shot."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

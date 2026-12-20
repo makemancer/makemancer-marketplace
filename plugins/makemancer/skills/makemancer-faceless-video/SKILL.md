@@ -1,84 +1,33 @@
 ---
 name: makemancer-faceless-video
-description: "Make a faceless narrated video with Makemancer: an explainer, history piece, story or what-if short with a voiceover in a drawn look such as whiteboard, stickman, paper cut-out or storybook. Use for faceless channel videos."
+description: "Use \"make a faceless Short\" for a narrated history lesson, explainer, story or what-if scenario. Illustrate the voiceover with whiteboard drawings, stick figures, paper cutouts or storybook art. For an on-camera host use talking-head-reel."
 ---
 
 # Faceless Narrated Video
 
-**What comes out:** A video with no presenter on camera where a narrator speaks and drawn pictures carry the idea: one to three minutes, 16:9 or 9:16, in one illustrated style, or a vertical 45 to 60 second short that answers one "what if…" or "why does…" question with every frame drawn in code.
+**What comes out:** A voiceover-led video with no presenter on screen where drawn artwork drives every beat—either a 1-to-3-minute 16:9 or 9:16 explainer in a cohesive illustrated style, or a 45-to-60-second vertical short answering one "what if" or "why does" premise with code-rendered scenes.
 
-**What it needs:** A topic, a question or a finished script. Optional: length, ratio, style, narrator voice, language, captions, music, facts or sources to use.
+**What it needs:** A topic, central question or draft script. Optional extras include runtime, aspect ratio, drawn style, narrator voice, language, captions, backing music and reference facts.
 
 ## Steps
 
-1. Pick the format and take the brief
-2. Pick the style (illustrated)
-3. Script, look and cast
-4. Show the plan and stop
-5. Narration, frames, clips
-6. Check every block
-7. Assemble, check and deliver
+1. Choose the format and gather the brief
+2. For an illustrated video, plan and render narrated scenes
+3. For a what-if short, verify the facts and animate the answer
 
 ## Start here
 
-Identify the final deliverable, required source/frame checks, and hard constraints (duration, ratio, language, audio boundaries) from the conversation. Infer ordinary defaults; ask at most one combined question only if a missing detail materially changes the result or credit estimate.
+Load the full guide first via `get_workflow` with `{"name":"faceless-video"}`. Make this call every time—even for quick shorts—because format routing, art-style consistency and voiceover pacing rules shift easily from memory.
 
-Then call Makemancer's `get_workflow` tool once with `{ "name": "faceless-video", "outcome_goal": "<concise non-sensitive deliverable brief>", "outcome_media": "video" }` (add `"output_languages": ["<iso-639-1>"]` when speech or on-screen text is involved), and keep the returned `intent_id` on calls that accept it through final assembly. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only).
+The returned document outlines Makemancer's reliable method for the steps above: locking script and visual style before generating scenes, matching visuals to narration timing and inspecting each segment prior to assembly. It is plain-text guidance only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+Follow two habits on every run:
 
-## While you work
+- Check `get_model_params` before calling any model for the first time so you see its exact inputs and usage notes.
+- Include the optional `skills_used` array on Makemancer calls with `makemancer-faceless-video`, `faceless-video` and any sub-guide paths from `get_workflow`. Skip it if tracking is declined, and never add other plugin names, private details or local paths.
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-faceless-video`, `faceless-video` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+For an on-camera presenter or another format, run `find_workflows` to locate the right guide. When `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed generation and editing tools after checking `get_model_params`.
 
-## Relevant guardrails
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or describe a finished video that was never genuinely produced.
 
-## Route by delivery requirements
-
-After reading the workflow, check native capabilities with `list_models` and `get_model_params` before choosing steps. Check the available inputs, language, duration, sound and required precision. **Prefer one model in one pass** when it can reliably meet the whole brief. Skip redundant frame, speech and editing steps, even if listed above. This can preserve natural motion and save credits.
-
-- For one presenter with matching mouth movements, consider HeyGen Avatar 4 (`video/heygen-avatar-4`) with an approved image, or HeyGen Avatar 6 (`video/heygen-avatar-6`) with both an image and finished audio. Count any paid preparation in the full quote.
-- For a short line in a well-supported language, consider Seedance 2.5 or Kling 4.0 Omni with native speech if supported in the chosen mode.
-- A large, fixed title on an approved opening frame can stay in a single video render if it will remain legible and stable. Check the result throughout.
-
-**Split only when a hard requirement exceeds what one model can reliably deliver.** Lock the approved audio and timeline first (a timed shot list for silent work). Add only the controls needed, then check the finished video.
-
-| Unmet requirement | How to produce and check it |
-| --- | --- |
-| A count (1 → 2 → 3), price table, chart or state changes on each spoken beat | Map each word timestamp to a value or state. Render timed graphics or cut between approved shots and verify every transition. |
-| Verbatim dialogue, especially long scripts or less common languages | Record or synthesize the lines separately. Check every word, name and pause. Use the approved recording to drive the speaker and verify mouth movements. |
-| Unchanged product shape, packaging or fine print | Protect the original product pixels. Animate the background or camera and compare the label with the reference. |
-| Exact text, prices, numbers or logos that could drift | Typeset approved copy or overlay the original logo. Check every character wherever it appears. |
-
-Where available, use `generate_speech` for approved lines and `lip_sync_video` to match mouth movements. Use `render_html_image` and `overlay_images` for fixed overlays, `render_html_video` for timed graphics, and `add_subtitles` for spoken captions.
-
-If a required capability or asset is missing, pause and explain what is needed. For planning-only requests, deliver just the agreed plan or boards. For motion transfer or recasting, keep the driving video. If it cannot be imported or the correct model is blocked, stop before spending on any substitute.
-
-## Quote the entire job before spending credits
-
-For **two or more chargeable steps**, including repeated uses of the same model, quote the complete plan with `estimate_generation(steps=[...])` **before the first charge**. Count paid imports, previews, speech, shots, HTML renders and edits. Send the steps array on its own in execution order, up to 20 steps per batch. Give each step an `id`, an `operation`, `model` or `tool`, and the actual `params` including duration, quality and inputs.
-
-- Use real URLs or `"$step:<id>"` for earlier outputs in the same batch. Never pass invented media URLs. For unrendered inputs from a previous batch, pass `planned_duration_seconds` (total seconds) and, for assembly, `planned_clip_count`. For `merge_media`, use `planned_reframe_count` for clips needing a crop or padding to match the canvas. Split more than 25 videos into separate joins. Requote if actual durations or dimensions differ.
-- Only after a batch returns `freeVideoApplied: true`, set `{ "assume_free_video_used": true }` in one step's `params` in each later batch. Omit it until then, including after a batch of edits alone. Show each stage total and the grand total before spending.
-- Show one short list with each step's credits, any `freeVideoApplied` deduction (at most once across the entire job, on the first eligible clip), any first-time unlock locks and the returned `totalCredits`, `balance` and `shortfall`. This is a read-only estimate. Never subtract a discount twice.
-- Stop if `anyLocked`, a step has `unlocked` set to false, `canAfford` is false or the shortfall is positive. Explain the affected step and use the returned unlock or top-up action (or call `manage_account({ section: "overview" })` in ChatGPT / `get_credits_link` in Claude or Cursor when the user asks to add credits — never rely on `open_studio(billing)` as the primary top-up entry). A true `requiresFirstPurchase` alone describes a model rule and can also appear on an unlocked account.
-- **Wait for the user to confirm the full quote explicitly**, even in Auto mode. Keep each required review card. Recheck after a top-up or a change in inputs and obtain renewed approval for a changed plan or higher total. If a complete quote is unavailable or the connection lacks batch estimates, pause and explain the missing credit estimate. Never start a partial run or shrink the request without consent.
-
-For a different request, `find_workflows` lists the workflows Makemancer has.
-
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
-
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before importing assets or checking jobs.

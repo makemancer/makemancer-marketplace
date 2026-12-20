@@ -1,0 +1,13 @@
+interface:
+  display_name: "3D Models from Photos"
+  short_description: "Build a downloadable mesh from reference views"
+  default_prompt: "Use $makemancer-create-3d-model to turn these product views into a textured GLB for Blender."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "makemancer"
+      description: "Media production and project workflows in Makemancer"
+      transport: "streamable_http"
+      url: "https://makemancer.com/api/mcp/chatgpt"
+policy:
+  allow_implicit_invocation: true

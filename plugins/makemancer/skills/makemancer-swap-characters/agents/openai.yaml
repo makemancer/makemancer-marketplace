@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Swap People in a Video"
-  short_description: "Swap people in an existing video with your Characters"
-  default_prompt: "Use $makemancer-swap-characters to put my Character into this video in place of the person on screen."
+  display_name: "Video Character and Object Swaps"
+  short_description: "Recast people or replace a prop in existing footage"
+  default_prompt: "Use $makemancer-swap-characters to preview me in the lead role while keeping the original cuts and audio."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Product Video"
-  short_description: "Spin, reveal or animate your product"
-  default_prompt: "Use $makemancer-product-video for this."
+  display_name: "Product Videos"
+  short_description: "Animate product photos into spins and reveals"
+  default_prompt: "Use $makemancer-product-video to orbit this bottle and reveal the label with a sweep of light."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

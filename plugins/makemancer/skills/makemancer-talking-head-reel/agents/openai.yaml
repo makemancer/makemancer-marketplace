@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Talking-Head Reel"
-  short_description: "Make a talking-head reel from a topic or script"
-  default_prompt: "Use $makemancer-talking-head-reel for this."
+  display_name: "Presenter Reels"
+  short_description: "Turn a single idea into a short on-camera story"
+  default_prompt: "Use $makemancer-talking-head-reel to turn my notes into a presenter script with two cutaways."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

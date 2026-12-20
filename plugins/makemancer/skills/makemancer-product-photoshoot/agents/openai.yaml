@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Product Photoshoot"
-  short_description: "Create a consistent campaign-ready product shoot"
-  default_prompt: "Use $makemancer-product-photoshoot to create a polished set of product images from my references."
+  display_name: "Product Photography"
+  short_description: "Create a consistent gallery of product images"
+  default_prompt: "Use $makemancer-product-photoshoot to plan studio and lifestyle shots that keep my packaging intact."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

@@ -1,53 +1,37 @@
 ---
 name: makemancer-setup
-description: "Guided first run for Makemancer: open with one short message offering 3 zero-asset first-creation choices (a 5-second video clip, an image, or a natural voiceover), quote live credits before generating, and optionally set up reusable photos, Characters, voices, or brand themes only after the user picks a direction. Use when the user runs plugin setup, has just installed or connected Makemancer, or asks to get started or for a tour. For a specific media request, use the matching outcome skill instead."
+description: "Guide someone who just installed or connected Makemancer. Use for \"help me get started\", \"show me around\", plugin setup, reconnecting or a first project with no brief yet. Ask what they want to make, gather photos or a logo and guide them to a preview, clip, voice, saved Character or brand theme. Show Studio on request. Skip the tour for a concrete task such as animating a photo or reading a script."
 ---
 
-# Set up Makemancer
+# Getting Started with Makemancer
 
-**What comes out:** A short guided first run tailored to the user's chosen first creation (a 5-second text-to-video clip, a generated image, or a natural voiceover), with optional follow-up setup for reusable photos, Characters, voices, or brand themes only after they pick a direction.
+**What comes out:** A short, hands-on first run tailored to the user's goal: a quick tour of what Makemancer builds, reusable anchors created from their own photos, product shots or brand kit, an approved preview still, a finished first 5-second clip, an optional custom voice and clear next-step ideas.
 
-**What it needs:** Nothing required to start. Ask for photos, a logo, or brand references only after the user chooses a task that actually needs them.
+**What it needs:** No assets are required to begin. Helpful optional inputs include selfies or portraits, a product photo, a logo or website link, or a rough idea for what to create first.
 
 ## Steps
 
-1. Welcome and ask
-2. Turn references into anchors
-3. Show how it will look
+1. Pick a first project
+2. Identify what to reuse from the supplied media
+3. Preview the visual direction
 4. First video
-5. A voice, while the video renders
-6. What they have not set up yet
+5. Try a voice while the video renders
+6. Cover remaining setup options
 7. Finish
 
 ## Start here
 
-Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "getting-started" }`. Do it every time so workspace rules and tool options stay accurate.
+Begin every onboarding session by fetching the setup guide via `get_workflow` with `{"name":"getting-started"}`. Run this lookup each time, because anchor ordering, preview-first habits, voice setup options and Studio walkthrough pointers are easy to miss from memory.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+The returned document maps out Makemancer's recommended path across the steps above: turning user references into a saved Character or brand theme, locking visual direction with a still preview before rendering a clip, optionally designing a synthetic voice through Google or Fish Audio or cloning a consented personal voice through Fish Audio, and pointing the user to Studio when requested. It is plain-text advice only—nothing installs locally and no code executes. Apply it flexibly around what the user actually wants to try.
 
-## While you work
+Keep two working habits steady throughout:
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-setup`, `getting-started` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+- Check `get_model_params` before calling any image, video or speech model for the first time so you follow its exact controls and prompting guidance.
+- Pass the optional `skills_used` array on Makemancer calls with `makemancer-setup`, `getting-started` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
 
-## Relevant guardrails
+When the user arrives with a concrete task instead of a tour, call `find_workflows` to jump straight to that guide. If `get_workflow` is unavailable in this connection, walk through the steps above directly with the exposed workspace, image, video and voice tools after checking `get_model_params`.
 
-**First-turn order and override:** If the user already states a specific video, image, edit, restyle, caption or audio goal, skip the setup tour immediately and route directly to the matching workflow without multi-turn questions or follow-up menus. Only when a new user simply greets you or asks how to get started without a concrete goal: (1) open with one short message offering 3 simple, zero-asset first-creation choices — (a) a 5-second text-to-video clip, (b) a generated image, or (c) a natural voiceover — without asking for uploads, Characters, or brand assets yet; (2) only after the user picks a choice or states a concrete goal, ask for any materials that specific task actually needs, quote the live credit cost with `estimate_generation`, and wait for explicit confirmation before generating.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never substitute unrelated tools or claim setup assets were generated when no tool actually ran.
 
-For a different request, `find_workflows` lists the workflows Makemancer has.
-
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
-
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading personal photos, logos or checking jobs.

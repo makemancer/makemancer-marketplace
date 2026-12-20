@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Brand Kit"
-  short_description: "Import brand colours, fonts and logo"
-  default_prompt: "Use $makemancer-brand-kit for this."
+  display_name: "Brand Kit"
+  short_description: "Save logos, colors and fonts from a site or files"
+  default_prompt: "Use $makemancer-brand-kit to build a reusable theme from our website and the attached logo."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

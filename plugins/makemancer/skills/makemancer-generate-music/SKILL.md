@@ -1,50 +1,36 @@
 ---
 name: makemancer-generate-music
-description: "Compose songs, instrumentals, scores, beds, jingles and stings with Makemancer, extend or cover a track, or replace the lyrics of one section of a generated song. Use for music, not speech or sound effects."
+description: "Use \"write a song\" for lyrics, vocals, a jingle, instrumental or timed score. Follow a style reference, remix a track, split stems or revise a verse. For visuals set to an existing song use music-video."
 ---
 
 # Generate Music
 
-**What comes out:** Music as permanent audio files, two takes per request, from a short sting to a full-length vocal song: a score, background bed, jingle, theme, instrumental, or a song with the user's lyrics or lyrics the model writes. Also extensions, covers and new lyrics for one section of a generated song.
+**What comes out:** A finished music track delivered as a permanent audio file—spanning three-second brand stings to full vocal songs, background beds, jingles, themes and instrumentals via Lyria, Mureka, ElevenLabs Music or MiniMax Music—along with remixes, section lyric edits, stem separations, fresh backing or vocals and authorized Mureka singing clones.
 
-**What it needs:** What the music is for, or its style. Optional: length, lyrics, vocals or instrumental, the video it goes under, the generated song to extend, cover or change.
+**What it needs:** The musical mood, genre or intended use. Optional extras include target duration, custom lyrics, vocal or instrumental direction, reference audio or imagery for style matching, a video it must underscore, an authorized singing Character or an existing track to alter.
 
 ## Steps
 
-1. Take the brief
-2. New music, or a change to a track
-3. Write the prompt
+1. Collect the brief
+2. Fresh composition, or editing an existing track
+3. Craft the prompt
 4. Generate
-5. Check
-6. Finish
+5. Review the track
+6. Deliver
 
 ## Start here
 
-Identify the final deliverable, required source/frame checks, and hard constraints (duration, ratio, language, audio boundaries) from the conversation. Infer ordinary defaults; ask at most one combined question only if a missing detail materially changes the result or credit estimate.
+Start by loading the full music guide via `get_workflow` with `{"name":"music"}`. Run this call every session—even for a short backing cue—because model routing across Lyria, Mureka, ElevenLabs Music and MiniMax Music, stem tools and singing-voice rules shift easily from memory.
 
-Then call Makemancer's `get_workflow` tool once with `{ "name": "music", "outcome_goal": "<concise non-sensitive deliverable brief>", "outcome_media": "<music|video>" }` (add `"output_languages": ["<iso-639-1>"]` when speech or on-screen text is involved), and keep the returned `intent_id` on calls that accept it through final assembly. Set `"outcome_media"` to the user's final deliverable media (`"music"` for standalone output, or `"video"` when this step prepares assets/narration for a finished video). If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only).
+The returned workflow details Makemancer's reliable path through the steps above: deciding between fresh composition and track edits, structuring genre and lyric prompts, handling singing-voice consent cleanly and checking mix balance before handoff. It is plain-text guidance only—nothing installs locally and no code executes. Treat it as practical direction while keeping the user's brief first.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+Maintain two working habits throughout:
 
-## While you work
+- Inspect `get_model_params` before calling any music model for the first time so you see its exact controls and directing tips.
+- Include the optional `skills_used` array on Makemancer calls with `makemancer-generate-music`, `music` and any sub-guide paths from `get_workflow`. Omit it when tracking is declined, and never send other plugin names, private details or local paths.
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-generate-music`, `music` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+For visuals timed to a track or another audio job, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed music tools after checking `get_model_params`.
 
-For a different request, `find_workflows` lists the workflows Makemancer has.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim a music track was generated when no tool actually ran.
 
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
-
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading reference audio or checking jobs.

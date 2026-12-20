@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "makemancer",
   "version": "0.1.2",
-  "description": "Generate and edit images, video clips, voiceovers, music and sound effects from chat, with product photoshoots and smart model routing.",
+  "description": "Create images, films and 3D models in chat. Dub dialogue, compose a soundtrack, edit footage and save a repeatable workflow.",
   "author": {
     "name": "Makemancer",
     "email": "support@makemancer.com",
@@ -31,6 +31,106 @@
         "makemancer": {
           "trust": "untrusted"
         }
+      }
+    },
+    "com.openai": {
+      "interface": {
+        "displayName": "Makemancer",
+        "shortDescription": "Images, video, voice & music",
+        "longDescription": "Turn a brief into a product gallery, an illustrated story or a film. Build a 3D model from several angles, design a narrator, compose music or dub footage into another language. Keep approved takes, reuse your assets and save repeatable workflows for future projects.",
+        "developerName": "Xi Gu",
+        "category": "Creativity",
+        "capabilities": [
+          "Generate and edit images",
+          "Product photoshoots",
+          "Generate videos from text or images",
+          "Animate photos",
+          "Talking photos and lip sync",
+          "Voiceovers and text to speech",
+          "Music generation",
+          "Sound effects",
+          "Upscale images and video",
+          "Remove backgrounds",
+          "Build downloadable 3D models from product views",
+          "Dub finished footage into another language",
+          "Cut a music video to a master recording",
+          "Revise and export a Video Box composition",
+          "Save a reusable production workflow"
+        ],
+        "websiteURL": "https://makemancer.com",
+        "supportURL": "https://makemancer.com/help",
+        "privacyPolicyURL": "https://makemancer.com/privacy",
+        "termsOfServiceURL": "https://makemancer.com/terms",
+        "defaultPrompt": [
+          "Create an 8-second cinematic clip of a lantern boat gliding across a misty mountain lake at dawn",
+          "Produce a 10-second vertical ad for a sparkling citrus soda can with warm narration",
+          "Compose an upbeat acoustic pop track with vocals celebrating a weekend road trip"
+        ],
+        "brandColor": "#3445FF",
+        "brandColorDark": "#3445FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/makemancer-setup/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Generate a product photo from a text prompt",
+              "prompt": "Use Makemancer to create a square product photo of a white ceramic coffee mug on a marble counter in soft morning light.",
+              "tools_triggered": "generate_image, check_job",
+              "expected_behavior": "Calls generate_image once with the prompt and a 1:1 aspect ratio. The Makemancer card shows the credits held and updates itself until the image is ready (check_job is used if the model checks the status), then shows the image with a download link. No other generation tools are called."
+            },
+            {
+              "description": "Remove the background of an attached photo",
+              "prompt": "Use Makemancer to remove the background from the attached product photo and give me a transparent PNG.",
+              "file_attachment_urls": [
+                "https://makemancer.com/site/media/perfume-travertine.webp"
+              ],
+              "tools_triggered": "import_chatgpt_media, remove_background, check_job",
+              "expected_behavior": "Imports the attachment with import_chatgpt_media and passes the stored file to remove_background. The card shows the credits charged and updates itself until the transparent PNG is ready, with a download link. It does not ask the user for a public link."
+            },
+            {
+              "description": "Animate a photo into a short video after checking the cost",
+              "prompt": "Use Makemancer to animate the attached photo into a five-second clip with a slow camera push-in. Tell me the cost before you start.",
+              "file_attachment_urls": [
+                "https://makemancer.com/site/media/perfume-travertine.webp"
+              ],
+              "tools_triggered": "import_chatgpt_media, estimate_generation, generate_video, check_job",
+              "expected_behavior": "Imports the attachment and prepares a 5-second image-to-video request with the photo as the start frame (it may call list_models or estimate_generation first). The review account renders videos in Review mode, so generate_video returns a review card with the model, settings and cost; nothing renders or is charged until the reviewer selects Generate (verify the current estimate against the live card before approval). The card then updates itself and plays the clip, typically within 1-5 minutes."
+            },
+            {
+              "description": "Generate a voiceover from a script line",
+              "prompt": "Use Makemancer to read this line in a warm, natural voice: \"Fresh coffee, every morning.\"",
+              "tools_triggered": "generate_speech, check_job",
+              "expected_behavior": "Calls generate_speech with the exact words of the line; the speech model may prefix a short delivery tag such as [warm, natural]. The card shows the credits charged and plays the audio with a download link. The words themselves are not rewritten."
+            },
+            {
+              "description": "Check the credit balance and recent charges",
+              "prompt": "How many Makemancer credits do I have left, and what did my last generation cost?",
+              "tools_triggered": "manage_account",
+              "expected_behavior": "Calls manage_account (overview or activity), which is read-only, and reports the balance and the latest generation's model, status and credits charged or refunded. It does not generate media, charge the account or open checkout."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Plain writing request with no media",
+              "prompt": "Write a four-line poem about autumn leaves."
+            },
+            {
+              "description": "Unrelated factual question",
+              "prompt": "What time is it in Tokyo right now, and what's the weather like there?"
+            },
+            {
+              "description": "Question about how image generation works, not a request to generate",
+              "prompt": "Explain in simple terms how AI image generators turn a text prompt into a picture."
+            }
+          ]
+        },
+        "demo_recording_url": "https://media.makemancer.com/review/makemancer-chatgpt-review-f383b7358b1e.mp4"
+      },
+      "publication": {
+        "release_notes": "Adds newer video models, exact titles and logos on finished clips, and fuller search terms."
       }
     }
   }

@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Sound Effects"
-  short_description: "Create Foley, ambience, loops, and sound effects"
-  default_prompt: "Use $makemancer-generate-sound-effects to create a polished sound effect for this request."
+  display_name: "Sound Effects and Foley"
+  short_description: "Create spot effects, seamless ambience and UI sounds"
+  default_prompt: "Use $makemancer-generate-sound-effects to time soft footsteps and a door click to this scene."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

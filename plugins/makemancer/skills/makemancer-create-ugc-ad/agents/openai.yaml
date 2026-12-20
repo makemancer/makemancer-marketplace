@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — UGC Video Ads"
-  short_description: "Make a UGC video ad for your product"
-  default_prompt: "Use $makemancer-create-ugc-ad to make a convincing UGC product ad from my product and creator references."
+  display_name: "Creator Ads"
+  short_description: "Script and shoot a creator-led product demonstration"
+  default_prompt: "Use $makemancer-create-ugc-ad to plan a vertical unboxing ad with a short spoken demo."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

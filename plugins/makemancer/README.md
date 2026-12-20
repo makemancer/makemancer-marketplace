@@ -1,6 +1,6 @@
 # Makemancer
 
-Makemancer generates and edits images, video clips, voiceovers, music and sound effects from your chat, with product photoshoots and automatic model routing.
+Makemancer creates images, films, music, voiceovers and 3D models. Translate dialogue, revise a composition or save your own production workflow.
 
 ## Install
 
@@ -35,39 +35,43 @@ When the agent calls a Makemancer tool, it sends the request to the Makemancer s
 ## Skills
 
 - `makemancer`
-- `makemancer-setup`
-- `makemancer-generate-image`
-- `makemancer-generate-video`
-- `makemancer-generate-voiceover`
-- `makemancer-generate-music`
-- `makemancer-generate-sound-effects`
-- `makemancer-product-photoshoot`
-- `makemancer-submit-feedback`
-- `makemancer-swap-characters`
-- `makemancer-plan-video`
-- `makemancer-build-film`
-- `makemancer-create-ugc-ad`
 - `makemancer-ad-variations`
+- `makemancer-adapt-ad`
+- `makemancer-brand-kit`
+- `makemancer-budget-projects`
+- `makemancer-build-film`
+- `makemancer-captions`
+- `makemancer-clone-voice`
+- `makemancer-create-3d-model`
 - `makemancer-create-avatar`
 - `makemancer-create-character`
-- `makemancer-edit-media`
 - `makemancer-create-reels`
-- `makemancer-render-html`
-- `makemancer-budget-projects`
-- `makemancer-clone-voice`
-- `makemancer-adapt-ad`
-- `makemancer-talking-head-reel`
-- `makemancer-captions`
-- `makemancer-product-video`
-- `makemancer-restyle-video`
-- `makemancer-motion-transfer`
-- `makemancer-photo-effects`
-- `makemancer-static-ads`
-- `makemancer-thumbnail`
-- `makemancer-talking-head-effects`
+- `makemancer-create-ugc-ad`
 - `makemancer-depth-graphics`
+- `makemancer-dub-video`
+- `makemancer-edit-media`
 - `makemancer-faceless-video`
-- `makemancer-brand-kit`
+- `makemancer-generate-image`
+- `makemancer-generate-music`
+- `makemancer-generate-sound-effects`
+- `makemancer-generate-video`
+- `makemancer-generate-voiceover`
+- `makemancer-motion-transfer`
+- `makemancer-music-video`
+- `makemancer-photo-effects`
+- `makemancer-plan-video`
+- `makemancer-product-photoshoot`
+- `makemancer-product-video`
+- `makemancer-render-html`
+- `makemancer-restyle-video`
+- `makemancer-setup`
+- `makemancer-static-ads`
+- `makemancer-submit-feedback`
+- `makemancer-swap-characters`
+- `makemancer-talking-head-effects`
+- `makemancer-talking-head-reel`
+- `makemancer-thumbnail`
+- `makemancer-video-box`
 
 ## Support
 

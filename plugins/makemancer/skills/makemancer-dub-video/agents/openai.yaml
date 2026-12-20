@@ -1,0 +1,13 @@
+interface:
+  display_name: "Video Dubbing"
+  short_description: "Translate dialogue and fit it to the original scenes"
+  default_prompt: "Use $makemancer-dub-video to dub this demo into Spanish and keep the product names unchanged."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "makemancer"
+      description: "Media production and project workflows in Makemancer"
+      transport: "streamable_http"
+      url: "https://makemancer.com/api/mcp/chatgpt"
+policy:
+  allow_implicit_invocation: true

@@ -1,52 +1,40 @@
 ---
 name: makemancer-create-character
-description: "Save or reuse an approved face, Character sheet, stock or designed voice, or voice-only narrator in Characters. Use to create, inspect or update a named Character and reuse its identity or voice across shots and projects."
+description: "Use \"save this face\", \"reuse our narrator\" or \"change her voice\" to find, inspect or update a named Character. Keep an approved sheet, face or voice alone consistent across projects. For a new likeness use create-avatar."
 ---
 
-# Manage a reusable Character
+# Manage a Reusable Character
 
-**What comes out:** A saved Character (a name, a description and one approved character sheet, optionally a voice) made from the user's photos or a brief, that later images, videos and speech reuse by name; also inspects, updates or deletes a saved Character.
+**What comes out:** A saved Character record—holding a name, concise description, one approved character sheet and an optional voice (stock, text-designed through Google or Fish Audio, or an authorized personal clone)—so future stills, videos and narration recall the same identity by name; also handles inspecting, updating, deleting and voice-only narrator entries.
 
-**What it needs:** A few clear photos of the person, or a brief for a fictional Character. Optional: an existing Character to update, a voice (designed, their own with consent, or stock).
+**What it needs:** Several clear photos of the subject, an approved reference portrait, or a brief for an original Character. Optional extras include an existing Character to inspect or update, or a voice choice (stock, text-designed or authorized personal clone).
 
 ## Steps
 
-1. Pick the path
-2. Look for an existing Character
-3. Gather the inputs
-4. Make the sheet
-5. Check and approve
-6. Save
-7. Voice (optional)
-8. Finish
+1. Choose the route
+2. Check existing Characters
+3. Collect references or brief
+4. Produce the character sheet
+5. Review likeness and get sign-off
+6. Save the Character
+7. Attach a voice (optional)
+8. Hand over
 
 ## Start here
 
-Identify the final deliverable, required source/frame checks, and hard constraints (duration, ratio, language, audio boundaries) from the conversation. Infer ordinary defaults; ask at most one combined question only if a missing detail materially changes the result or credit estimate.
+Start by loading the full Character guide via `get_workflow` with `{"name":"character"}`. Run this lookup every time—even for routine updates—because turnaround specs, likeness verification and voice-attachment rules shift easily when recalled from memory.
 
-Then call Makemancer's `get_workflow` tool once with `{ "name": "character", "outcome_goal": "<concise non-sensitive deliverable brief>", "outcome_media": "<image|video>" }` (add `"output_languages": ["<iso-639-1>"]` when speech or on-screen text is involved), and keep the returned `intent_id` on calls that accept it through final assembly. Set `"outcome_media"` to the user's final deliverable media (`"image"` for standalone output, or `"video"` when this step prepares assets/narration for a finished video). If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only).
+The returned guide maps Makemancer's proven route through the steps above: choosing the right image model for a clean sheet, checking likeness consistency before saving and pairing or swapping voices cleanly. It is plain-text instruction only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+Keep two habits in place as you work:
 
-## While you work
+- Call `get_model_params` before using any image or voice model for the first time so you follow its exact controls and prompting tips.
+- Include the optional `skills_used` array on Makemancer calls with `makemancer-create-character`, `character` and any sub-guide paths from `get_workflow`. Skip it if tracking is declined, and never include other plugin names, private details or local paths.
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-create-character`, `character` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+When the user only wants to save, inspect, edit or remove an existing Character, the workflow includes a shorter direct management path for that.
 
-For a different request, `find_workflows` lists the workflows Makemancer has.
+If the request pivots to another deliverable, call `find_workflows` to pick the matching guide. When `get_workflow` is absent from the active connection, carry out the steps above directly with the exposed Character and generation tools after inspecting `get_model_params`.
 
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim a Character or sheet was created when no tool actually ran.
 
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading photos or checking jobs.

@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Video Editing"
-  short_description: "Trim, reframe, caption and edit video"
-  default_prompt: "Use $makemancer-edit-media to edit my existing footage or recording (cuts, framing, captions, audio, or an intro/outro) and deliver the finished result."
+  display_name: "Video and Audio Editor"
+  short_description: "Trim, reframe and mix footage you already have"
+  default_prompt: "Use $makemancer-edit-media to trim the pauses in this recording and mix the music below my voice."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

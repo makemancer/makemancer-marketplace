@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Plan Video"
-  short_description: "Plan a script, shot list and storyboard"
-  default_prompt: "Use $makemancer-plan-video to turn this idea into an approved script, shot list, and storyboard."
+  display_name: "Video Planning"
+  short_description: "Map a story into shots and preview the sequence"
+  default_prompt: "Use $makemancer-plan-video to turn my outline into a shot list and storyboard for review."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

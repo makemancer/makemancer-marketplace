@@ -1,49 +1,37 @@
 ---
 name: makemancer-brand-kit
-description: "Set up a Makemancer brand theme from the user's website or files: colours, fonts and logo, so later images and videos match the brand. Use when the user wants to set up or import their brand."
+description: "Use \"import my brand\" or \"match our website\" to save a brand theme with logo files, fonts and colors for future images and videos. For a logo overlay on one clip, use edit-media."
 ---
 
 # Brand Kit
 
-**What comes out:** A saved brand theme read from the brand's own website (colours, fonts, logo, tone, tagline, audience and product images), which later ads, images and videos use to stay on brand.
+**What comes out:** A saved brand theme built from the company's website or files—palette hex values, typography, transparent logos, tone, tagline, audience and product photos—so future stills, ads and clips stay on brand.
 
-**What it needs:** The brand's domain, or its name. Optional: the logo file, font files, brand guidelines, product photos, screenshots when the site cannot be read.
+**What it needs:** The brand's domain or business name. Optional extras include logo files, font files, brand guidelines, product shots or screenshots if automated access fails.
 
 ## Steps
 
-1. Which brand
-2. Read the site
-3. Collect
-4. Save the files to the library
-5. Show the kit for approval
-6. Save
-7. Hand over
+1. Identify the brand
+2. Inspect the official site
+3. Gather approved materials
+4. Store source assets
+5. Confirm colours and logos
+6. Write the theme
+7. Explain how to reuse it
 
 ## Start here
 
-Before anything else, call Makemancer's `get_workflow` tool once with `{ "name": "brand-kit" }`. Do it every time so workspace rules and tool options stay accurate.
+Start by loading the full guide via `get_workflow` with `{"name":"brand-kit"}` before taking any other step. Run this lookup every time, even if setting up a kit feels familiar, because theme schema fields, asset checks and storage rules change easily when guessed from memory.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+The returned workflow details Makemancer's recommended sequence for the steps above: gathering clean original assets, checking logo transparency, structuring theme fields and confirming details before saving. It is plain-text documentation only—nothing installs locally and no code executes. Use it as practical guidance while keeping the user's preferences first.
 
-## While you work
+Maintain two habits across your calls:
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-brand-kit`, `brand-kit` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+- Read `get_model_params` before using any generation or cleanup model for the first time so you follow its exact options and guidance.
+- Attach the optional `skills_used` list on Makemancer calls with `makemancer-brand-kit`, `brand-kit` and any sub-guide paths from `get_workflow`. Leave tracking out when declined, and never pass other plugin names, sensitive data or local paths.
 
-For a different request, `find_workflows` lists the workflows Makemancer has.
+Should the task shift into creating an ad or editing footage, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in the active connection, perform the steps above directly through the exposed theme and asset tools after checking `get_model_params`.
 
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or fabricate a saved kit or media result that was not genuinely created.
 
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading files or checking jobs.

@@ -1,50 +1,36 @@
 ---
 name: makemancer-clone-voice
-description: "Guide recording, private upload, cloning, testing, and reuse of a consented personal voice with Fish Audio. Use when someone asks to clone their voice, save it on a Character, or replace or audition a clone. Not for inventing a new voice from a description; use makemancer-generate-voiceover."
+description: "Use \"clone my voice\" to record or privately upload an authorized sample for Fish Audio speech cloning or Mureka solo singing vocals, audition the clone, save it on a Character or replace an earlier voice. For a synthetic voice from a description, use generate-voiceover."
 ---
 
-# Clone your voice
+# Clone Your Voice
 
-**What comes out:** A private clone of the user's own voice, or of a speaker who gave explicit permission, saved on a Character and tested with a short audition, ready to speak any later script.
+**What comes out:** A private voice clone of the user—or another speaker who gave explicit authorization—enrolled via Fish Audio for narration and dialogue or via Mureka for solo singing vocals, saved onto a Character, verified with a short audition and ready for future scripts or songs.
 
-**What it needs:** The speaker's consent. Optional: an existing recording (about 1 to 2 minutes of clean solo speech), its language, the Character it belongs on.
+**What it needs:** Clear permission from the speaker. The interactive voice recorder card can capture a fresh take directly, or the user can supply a clean solo sample matching the Fish Audio or Mureka limits listed in the workflow and schema.
 
 ## Steps
 
-1. Whose voice, and where it goes
-2. No recording yet
-3. A recording file
-4. Audition
-5. Check
-6. Finish
+1. Confirm speaker rights and target Character
+2. No recording yet: open the voice card
+3. Submit a recording file
+4. Run a brief audition
+5. Review the audition
+6. Deliver and reuse
 
 ## Start here
 
-Identify the final deliverable, required source/frame checks, and hard constraints (duration, ratio, language, audio boundaries) from the conversation. Infer ordinary defaults; ask at most one combined question only if a missing detail materially changes the result or credit estimate.
+Open the complete procedure first via `get_workflow` with `{"name":"voice-clone"}`. Make this call every time—even when updating an existing Character—because consent statements, private upload rules and Fish Audio or Mureka sample limits must not be guessed from memory.
 
-Then call Makemancer's `get_workflow` tool once with `{ "name": "voice-clone", "outcome_goal": "<concise non-sensitive deliverable brief>", "outcome_media": "<voice|video>" }` (add `"output_languages": ["<iso-639-1>"]` when speech or on-screen text is involved), and keep the returned `intent_id` on calls that accept it through final assembly. Set `"outcome_media"` to the user's final deliverable media (`"voice"` for standalone output, or `"video"` when this step prepares assets/narration for a finished video). If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only).
+What comes back is Makemancer's recommended sequence for the steps above: handling consent properly, capturing or privately uploading clean audio, auditioning the cloned voice and saving it onto a Character. It is plain-text guidance only—nothing installs locally and no code executes. Use it as practical advice with the user's preferences leading.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+Maintain two habits throughout:
 
-## While you work
+- Check `get_model_params` before calling a speech or singing model for the first time so you follow its exact controls and directing tips.
+- Include the optional `skills_used` list on Makemancer calls with `makemancer-clone-voice`, `voice-clone` and any sub-guide paths from `get_workflow`. Leave it out if tracking is declined, and never include other plugin names, private details or local paths.
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-clone-voice`, `voice-clone` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+For another request—such as designing a synthetic voice or composing a track—call `find_workflows` to locate the right guide. If `get_workflow` is absent in this connection, complete the steps above directly through the exposed voice tools after checking `get_model_params`.
 
-For a different request, `find_workflows` lists the workflows Makemancer has.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim a voice was cloned when no tool actually ran.
 
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
-
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading samples or checking jobs.

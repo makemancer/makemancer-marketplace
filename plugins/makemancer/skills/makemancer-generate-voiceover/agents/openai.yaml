@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Voiceover & Text to Speech"
-  short_description: "Voiceovers and text to speech in any voice"
-  default_prompt: "Use $makemancer-generate-voiceover to choose or design a voice and perform this script."
+  display_name: "Voiceovers and Dialogue"
+  short_description: "Cast a voice, direct a read and fine-tune pronunciation"
+  default_prompt: "Use $makemancer-generate-voiceover to audition two warm narrators reading the opening lines of my script."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

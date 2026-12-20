@@ -1,7 +1,7 @@
 {
   "name": "makemancer",
   "version": "0.1.2",
-  "description": "Generate and edit images, video clips, voiceovers, music and sound effects from chat, with product photoshoots and smart model routing.",
+  "description": "Create images, films and 3D models in chat. Dub dialogue, compose a soundtrack, edit footage and save a repeatable workflow.",
   "author": {
     "name": "Makemancer",
     "email": "support@makemancer.com",
@@ -29,7 +29,7 @@
   "interface": {
     "displayName": "Makemancer",
     "shortDescription": "Images, video, voice & music",
-    "longDescription": "Generate and edit images, video clips, voiceovers, music and sound effects from chat, with product photoshoots and smart model routing.",
+    "longDescription": "Create images, films and 3D models in chat. Dub dialogue, compose a soundtrack, edit footage and save a repeatable workflow.",
     "developerName": "Makemancer",
     "category": "Creativity",
     "capabilities": [
@@ -40,9 +40,9 @@
     "privacyPolicyURL": "https://makemancer.com/privacy",
     "termsOfServiceURL": "https://makemancer.com/terms",
     "defaultPrompt": [
-      "Quote the credits for a photo of a blue ceramic mug in warm morning light, then generate it once I confirm.",
-      "Quote a 5-second cinematic text-to-video clip of a paper boat on a rainy night street, straight to video with no keyframe.",
-      "Quote a warm voiceover for a sunrise coffee cart reading 'Fresh espresso at sunrise, our cart is open.' Wait for my OK."
+      "Create an 8-second cinematic clip of a lantern boat gliding across a misty mountain lake at dawn",
+      "Produce a 10-second vertical ad for a sparkling citrus soda can with warm narration",
+      "Compose an upbeat acoustic pop track with vocals celebrating a weekend road trip"
     ],
     "brandColor": "#3445FF",
     "composerIcon": "./assets/icon.png",

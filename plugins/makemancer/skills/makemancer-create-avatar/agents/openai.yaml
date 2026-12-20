@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — AI Avatar"
-  short_description: "Create a consistent AI avatar of you"
-  default_prompt: "Use $makemancer-create-avatar to turn my photos into an approved character sheet and save my reusable avatar."
+  display_name: "Avatar Creator"
+  short_description: "Design a recurring presenter from photos or a brief"
+  default_prompt: "Use $makemancer-create-avatar to draft a character sheet from my photos before we choose a voice."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer image, Character and voice tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

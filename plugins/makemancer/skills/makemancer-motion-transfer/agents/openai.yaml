@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Motion Transfer"
-  short_description: "Copy a video's dance or move onto your subject"
-  default_prompt: "Use $makemancer-motion-transfer for this."
+  display_name: "Motion Transfer"
+  short_description: "Animate a subject using movement from another clip"
+  default_prompt: "Use $makemancer-motion-transfer to make the character in my image follow the dance in this clip."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

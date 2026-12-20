@@ -1,51 +1,37 @@
 ---
 name: makemancer-depth-graphics
-description: "Put titles, logos and graphics behind the person in the user's own video with Makemancer: the person is cut out and the graphics sit between the layers, timed to the speech. Use for promos, ads and edits with cuts and movement."
+description: "Use \"put my logo behind me\" for titles, promos or graphics between a moving subject and the background of existing footage. Time layers to speech and follow cuts. For a simple watermark on top use edit-media."
 ---
 
 # Graphics Behind the Person
 
-**What comes out:** The user's own video, up to 300 seconds with any number of shots, with the person cut out so titles, logos and cards sit behind them and the lines that must read sit in front, timed to the speech, with the footage and sound untouched.
+**What comes out:** The user's original footage—up to 300 seconds across single or multi-cut edits—with the moving subject matted cleanly so big titles, logos and graphic cards sit behind them while key readable callouts appear in front, timed to speech with source video and sound left intact.
 
-**What it needs:** The video with a person in it. Optional: the words, logos and colours to show, a style, which moments.
+**What it needs:** A source video showing a visible person. Optional extras include exact titles, logos, brand colors, visual aesthetic and the spoken moments where graphics should land.
 
 ## Steps
 
-1. Get the video and read it
-2. Plan the graphics
-3. Show the plan
-4. Make the cut-out and fit it
-5. Build the render
-6. Check the result
-7. Finish
+1. Inspect the foreground
+2. Block the layers
+3. Confirm the placements
+4. Align the matte
+5. Composite the sequence
+6. Inspect moving edges
+7. Deliver the master
 
 ## Start here
 
-Identify the final deliverable, required source/frame checks, and hard constraints (duration, ratio, language, audio boundaries) from the conversation. Infer ordinary defaults; ask at most one combined question only if a missing detail materially changes the result or credit estimate.
+Open the complete guide first by calling `get_workflow` with `{"name":"depth-graphics"}`. Run that lookup every session—even for a brief promo—because subject matting alignment, layer ordering and occlusion checks across cuts are easy to slip up on from memory.
 
-Then call Makemancer's `get_workflow` tool once with `{ "name": "depth-graphics", "outcome_goal": "<concise non-sensitive deliverable brief>", "outcome_media": "video" }` (add `"output_languages": ["<iso-639-1>"]` when speech or on-screen text is involved), and keep the returned `intent_id` on calls that accept it through final assembly. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only).
+The returned document explains Makemancer's proven route through the steps above: planning foreground versus background layers, aligning the subject matte to the source timeline, compositing motion graphics accurately and inspecting moving edges before handoff. It is plain-text guidance only—nothing installs locally and no code executes. Treat it as practical direction while prioritizing the user's brief.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+Keep two working habits throughout:
 
-## While you work
+- Read `get_model_params` before using any model for the first time so you follow its exact parameters and usage guidance.
+- Include the optional `skills_used` list on Makemancer calls with `makemancer-depth-graphics`, `depth-graphics` and any sub-guide paths from `get_workflow`. Omit it when tracking is declined, and never add other plugin names, private details or local paths.
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-depth-graphics`, `depth-graphics` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+When the user asks for a different graphic treatment or edit, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed matting and compositing tools after reading `get_model_params`.
 
-For a different request, `find_workflows` lists the workflows Makemancer has.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim a composited clip was delivered when no tool actually ran.
 
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
-
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before importing clips or checking jobs.

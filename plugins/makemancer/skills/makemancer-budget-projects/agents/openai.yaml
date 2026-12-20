@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Budget Projects"
-  short_description: "Track spend per client or job and show each project's cost"
-  default_prompt: "Use $makemancer-budget-projects to track the cost of this work in a budget project."
+  display_name: "Project Budgets"
+  short_description: "Group jobs by client and review their credit totals"
+  default_prompt: "Use $makemancer-budget-projects to group this campaign’s jobs and show me the total for my client."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

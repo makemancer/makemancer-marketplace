@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Captions & Subtitles"
-  short_description: "Add styled or animated captions to a video"
-  default_prompt: "Use $makemancer-captions for this."
+  display_name: "Video Captions"
+  short_description: "Time and style subtitles for spoken footage"
+  default_prompt: "Use $makemancer-captions to add readable subtitles that highlight each word as I speak."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

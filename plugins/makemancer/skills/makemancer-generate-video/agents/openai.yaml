@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Text & Image to Video"
-  short_description: "Video clips and short scenes up to 30 seconds"
-  default_prompt: "Use $makemancer-generate-video to turn this brief and my references into a polished video clip."
+  display_name: "Video Clips"
+  short_description: "Animate a still, extend footage or direct a single scene"
+  default_prompt: "Use $makemancer-generate-video to animate this street photo with a slow push toward the café."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

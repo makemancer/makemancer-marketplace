@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Getting Started"
-  short_description: "Guided first run: your first on-brand video"
-  default_prompt: "Use $makemancer-setup to show me what Makemancer can do and walk me through my first video."
+  display_name: "Get Started with Makemancer"
+  short_description: "Connect your workspace and try a first creative project"
+  default_prompt: "Use $makemancer-setup to walk me through making a first preview with my own photo."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer image, video, voice, Character and theme tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

@@ -1,51 +1,37 @@
 ---
 name: makemancer-restyle-video
-description: "Restyle or relight the user's own video with Makemancer: a new lighting look or time of day, or turned into animation, claymation, anime, pixel art or another drawn look, with the motion and sound kept. Use when the user wants their video's look changed."
+description: "Use \"make this clip look like anime\", \"turn day into night\" or \"relight my footage\" to change the look of a video or finished MV. Preserve motion and sound through claymation, pixel art or illustrated treatments. For trims alone use edit-media."
 ---
 
 # Restyle or Relight a Video
 
-**What comes out:** The user's own video, same length with the motion, camera, framing and sound kept, either relit in a named lighting look (golden hour, neon, low key and a dozen more) or redrawn in a named visual style (knitted yarn, clay, toy 3D, hand-drawn 2D, watercolour, pixel art, paper cutout, anime).
+**What comes out:** The user's recorded footage (including a finished music video) at its original runtime, retaining source movement, camera framing and audio, either relit in a target mood (such as golden hour, neon, Rembrandt, low-key or dozens of studio lighting presets) or re-rendered in a chosen visual medium (anime, claymation, knitted yarn, toy 3D, watercolor, pixel art, hand-drawn 2D or paper cutout).
 
-**What it needs:** One video of 3 to 30 seconds (longer is done in parts). Optional: the lighting look or visual style, by name or in their own words, and for a style, reference images of their own characters or products to carry into the result.
+**What it needs:** A source video spanning 3 to 30 seconds (longer clips are handled in segments). Optional extras include the desired lighting treatment or art direction—named or described freely—plus reference images of products or characters to preserve across stylized shots.
 
 ## Steps
 
-1. Get the source and read it
-2. Pick the look and make the look frame
-3. Plan and go-ahead
-4. The edit call
-5. Put the source sound back
-6. Check against the source
-7. Deliver
+1. Inspect the source footage
+2. Select the look
+3. Share the plan and confirm
+4. Run the edit pass
+5. Reattach the original soundtrack
+6. Inspect against the original
+7. Deliver the finished cut
 
 ## Start here
 
-Identify the final deliverable, required source/frame checks, and hard constraints (duration, ratio, language, audio boundaries) from the conversation. Infer ordinary defaults; ask at most one combined question only if a missing detail materially changes the result or credit estimate.
+Begin every session by fetching the full restyling guide via `get_workflow` with `{"name":"restyle-video"}`. Make this call even on familiar jobs, since duration boundaries, reference-image limits, style-transfer presets and soundtrack restoration steps drift easily when recalled from memory.
 
-Then call Makemancer's `get_workflow` tool once with `{ "name": "restyle-video", "outcome_goal": "<concise non-sensitive deliverable brief>", "outcome_media": "video" }` (add `"output_languages": ["<iso-639-1>"]` when speech or on-screen text is involved), and keep the returned `intent_id` on calls that accept it through final assembly. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only).
+The returned document outlines Makemancer's proven path across the steps above: verifying a still frame before transforming motion, choosing the right relighting or video-style model, putting the untouched soundtrack back and auditing motion fidelity against the original footage. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's creative brief first.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+Keep two working habits steady throughout:
 
-## While you work
+- Check `get_model_params` before invoking any image or video model for the first time so you follow its exact controls and prompting guidance.
+- Pass the optional `skills_used` array on Makemancer calls with `makemancer-restyle-video`, `restyle-video` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-restyle-video`, `restyle-video` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+When the user asks for fresh visuals built to a song, simple trims or speech dubbing instead, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed image, video and audio tools after checking `get_model_params`.
 
-For a different request, `find_workflows` lists the workflows Makemancer has.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim a restyled cut was rendered when no tool actually ran.
 
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
-
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading source footage or checking jobs.

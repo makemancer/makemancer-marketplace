@@ -1,12 +1,12 @@
 interface:
-  display_name: "Makemancer — Motion Graphics"
-  short_description: "Motion graphics, animated titles and HTML renders"
-  default_prompt: "Use $makemancer-render-html to render my explicit HTML, CSS, or HyperFrames composition as an image or video."
+  display_name: "HTML and Motion Graphics"
+  short_description: "Render precise layouts, animated type and title cards"
+  default_prompt: "Use $makemancer-render-html to render this HTML and CSS as a PNG at the exact dimensions in the file."
 dependencies:
   tools:
     - type: "mcp"
       value: "makemancer"
-      description: "Makemancer media, asset, Character, Film, and feedback tools"
+      description: "Media production and project workflows in Makemancer"
       transport: "streamable_http"
       url: "https://makemancer.com/api/mcp/chatgpt"
 policy:

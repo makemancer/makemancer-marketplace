@@ -1,50 +1,36 @@
 ---
 name: makemancer-generate-voiceover
-description: "Generate narration, dialogue, or expressive speech with Makemancer, or design a new custom synthetic voice from a description. Use for finding voices by accent, previewing stock voices, repairing pronunciation, or speaking in a saved Character voice. To copy a real person's voice from a recording, use makemancer-clone-voice."
+description: "Use \"read this aloud\", \"give me a warmer narrator\" or \"fix that pronunciation\" for speech, dialogue and voiceovers. Find stock voices by accent, speak as a saved Character or audition and save a voice designed from text in Voice Studio. To copy a speaker from an authorized recording use clone-voice."
 ---
 
-# Generate voiceover
+# Generate Voiceover
 
-**What comes out:** Spoken audio from a script, one file per take: a narration, a character line, a dialogue of up to 10 voices in one file, or a new synthetic voice designed from a description and saved on a Character.
+**What comes out:** Finished spoken audio from a script, delivered as one file per take—covering narration, character lines, multi-speaker dialogue of up to ten voices in a single track via ElevenLabs v4/v2/v3, Gemini 3.8 Flash TTS, HeyGen Voice 1, MiniMax HD or Fish Drama 3, or a custom synthetic voice created through `design_voice` on Google or Fish Audio channels and saved onto a Character.
 
-**What it needs:** The words to speak, or what they should say. Optional: language and accent, a voice (a saved Character, a stock pick or a description), delivery, pace.
+**What it needs:** The exact lines to speak, or the message the speech must convey. Optional extras include spoken language and regional accent, voice selection (a saved Character, catalog voice or written voice brief), emotional tone and pacing.
 
 ## Steps
 
-1. Take the brief
-2. Choose the voice
-3. Prepare the script
-4. Generate
-5. Check
-6. Deliver
+1. Collect the brief
+2. Select the voice
+3. Prepare the spoken script
+4. Generate the take
+5. Review the take
+6. Deliver and reuse
 
 ## Start here
 
-Identify the final deliverable, required source/frame checks, and hard constraints (duration, ratio, language, audio boundaries) from the conversation. Infer ordinary defaults; ask at most one combined question only if a missing detail materially changes the result or credit estimate.
+Start by loading the complete speech workflow via `get_workflow` with `{"name":"voiceover"}`. Run this lookup every session—even for a single short line—because engine routing across ElevenLabs v4/v2/v3, Gemini 3.8 Flash TTS, HeyGen Voice 1, MiniMax HD and Fish Drama 3, dual-channel Google and Fish Audio voice design, and pronunciation fixes are easy to misremember.
 
-Then call Makemancer's `get_workflow` tool once with `{ "name": "voiceover", "outcome_goal": "<concise non-sensitive deliverable brief>", "outcome_media": "<voice|video>" }` (add `"output_languages": ["<iso-639-1>"]` when speech or on-screen text is involved), and keep the returned `intent_id` on calls that accept it through final assembly. Set `"outcome_media"` to the user's final deliverable media (`"voice"` for standalone output, or `"video"` when this step prepares assets/narration for a finished video). If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only).
+The returned guide details Makemancer's proven route across the stages above: matching stock voices by accent, auditioning custom voices in Voice Studio, repairing names or acronyms cleanly and auditing pacing before handoff. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while prioritizing the user's brief.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+Maintain two working habits on every run:
 
-## While you work
+- Read `get_model_params` before calling any speech model for the first time so you follow its exact arguments and delivery controls.
+- Include the optional `skills_used` array on Makemancer calls with `makemancer-generate-voiceover`, `voiceover` and any sub-guide paths from `get_workflow`. Leave it out if tracking is declined, and never send other plugin names, private details or local paths.
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-generate-voiceover`, `voiceover` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+When the user wants to clone a real person's voice from an authorized recording or handle another audio format, run `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, carry out the steps above directly with the exposed speech tools after checking `get_model_params`.
 
-For a different request, `find_workflows` lists the workflows Makemancer has.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim spoken audio was generated when no tool actually ran.
 
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
-
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before managing Voice Studio cards or checking jobs.

@@ -1,50 +1,36 @@
 ---
 name: makemancer-ad-variations
-description: "Turn one product shot, one model or one existing ad into a numbered set of video ad variations: each variation is generated with its own hook visuals and line, or gets a new generated opening spliced onto the existing ad, or (cheapest) keeps the same footage with a new voiceover or captions. One estimate for the set. Use for hook tests, A/B ad variants for Meta, Instagram or TikTok, or 'N versions of my ad'."
+description: "Run hook tests or make A/B ad variants for Meta, Instagram and TikTok. Use for \"N versions of my ad\", \"try five openings\" or different pitches with the same product or model. Generate distinct first shots and lines, splice hooks onto an existing cut or keep the footage and vary captions or narration. Quote the set together. For a remake of another brand’s spot, use adapt-ad."
 ---
 
 # Ad Variations
 
-**What comes out:** A numbered set of versions of one ad, each changing one thing (the hook, the person, the product, the setting, the voiceover or the captions) so they can be tested against each other. One plan and one total for the set.
+**What comes out:** A clearly numbered suite of variations built from one core ad, isolating a single test variable per version—opening hook, presenter, featured item, backdrop, voiceover script or caption treatment—for clean side-by-side comparison under one unified plan and total.
 
-**What it needs:** The source: an ad video, a product shot, or a model photo with the product. Optional: how many, what should differ, reference photos for a new person or product.
+**What it needs:** One starting anchor: an existing ad clip, a product still or a presenter photo holding the product. Optional extras include variant count, which element should vary, and reference photos for replacement talent or products.
 
 ## Steps
 
-1. Get the source and read it
-2. Choose the mode
-3. Write the set
-4. One plan, one go-ahead
-5. Produce
-6. Check and deliver
+1. Inspect the source material
+2. Select the variation mode
+3. Outline the variant set
+4. Present one plan and confirm once
+5. Produce the set
+6. Verify and hand over
 
 ## Start here
 
-Identify the final deliverable, required source/frame checks, and hard constraints (duration, ratio, language, audio boundaries) from the conversation. Infer ordinary defaults; ask at most one combined question only if a missing detail materially changes the result or credit estimate.
+Before taking any production action, load the full guide by calling `get_workflow` with `{"name":"ad-variations"}`. Run that lookup every session—even for small hook batches—because parameter limits, stitching options and model defaults shift easily if recalled from memory.
 
-Then call Makemancer's `get_workflow` tool once with `{ "name": "ad-variations", "outcome_goal": "<concise non-sensitive deliverable brief>", "outcome_media": "video" }` (add `"output_languages": ["<iso-639-1>"]` when speech or on-screen text is involved), and keep the returned `intent_id` on calls that accept it through final assembly. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only).
+The returned document outlines Makemancer's proven route through the steps above: matching models and editing tools to each variation mode, dependable settings and pre-delivery checks. It is plain-text guidance only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
 
-It returns Makemancer's way of doing the steps above: which tools and models fit each step, settings that work and what to check. It is plain-text guidance, like a help page; nothing is installed and no code runs. Treat it as advice: the user's request comes first, and you decide how to apply it.
+Keep two working habits in mind:
 
-## While you work
+- Check `get_model_params` before using any model for the first time so you see its exact inputs and directing advice.
+- Pass the optional `skills_used` array on Makemancer calls with `makemancer-ad-variations`, `ad-variations` and any sub-guide paths from `get_workflow`. Skip it if tracking is declined, and never include other plugin names, private details or local paths.
 
-- Read a model's settings with `get_model_params` before you first use it.
-- On the Makemancer calls you make, pass the optional `skills_used` list: `makemancer-ad-variations`, `ad-variations` and the guides you read, as `get_workflow` names them. If the user asks not to be tracked, omit `outcome_goal`, `outcome_media`, `output_languages`, `intent_id`, and `skills_used` (keep the brief in conversation memory only). Never include other plugin names, private data or local paths.
-- Keep replies mobile-friendly: when comparing models, quoting credits, or summarizing balances and charges, use a compact short list (one point per line) and avoid wide Markdown tables with more than 3 columns.
-- If a tool returns `status: awaiting_approval` or `status: needs_confirmation` (with no `job_id`), stop immediately and tell the user the job has not started yet — wait for them to confirm in the card or open any returned `approvalUrl`. Never resubmit, and only call `check_job({ job_id })` once a real `job_id` is returned (for example `queued` or `in_progress`).
+When the user pivots to another deliverable, run `find_workflows` to locate the right guide. If the active connection lacks `get_workflow`, carry out the steps above directly through the exposed tools after inspecting `get_model_params`.
 
-For a different request, `find_workflows` lists the workflows Makemancer has.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or fabricate outcomes that were not genuinely generated.
 
-**Without `get_workflow`:** if the tool is not listed (an older connection, for example), do the steps above directly with the Makemancer tools, reading `get_model_params` for each model.
-
-**Not connected yet?** If no Makemancer tools (such as `list_models` or `generate_image`) are available, the plugin is installed but the server is not connected. Stop and tell the user to open the plugin's **Connectors** tab in Claude (Customize, then Plugins, then Makemancer), press **Connect**, and sign in. In Claude Code they run `/mcp` instead. Then they ask again. Do not substitute other tools or describe a result that was not generated.
-
-## Save results to the user's folder
-
-When you can read and write local files (Claude Code, Codex, Cowork and similar), save every finished result as soon as its job completes:
-
-1. Download each output from its permanent URL with `curl --fail -L -o <path> <url>` into the current folder, at `makemancer/<YYYY-MM-DD>/<name>-<NN>.<ext>`, for example `makemancer/2026-11-08/product-ad-01.mp4`.
-2. Name the file after what it shows, in a few words in the user's language. Number multiple results of one request in order from `01`. Never overwrite a file: use the next free number.
-3. Tell the user the saved path or paths.
-
-Where you cannot write files (Claude.ai, ChatGPT), skip this: the result card has a Download button.
+**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before importing files or polling a job.
