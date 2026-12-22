@@ -1,6 +1,6 @@
 ---
 name: makemancer-photo-effects
-description: "Use \"put me in a snow globe\" or \"add northern lights\" for a short preset effect video from a portrait, including holiday and New Year filters. For custom camera movement use generate-video."
+description: "Use Makemancer for a short video effect from a photo, like “put me in a snow globe” or “add northern lights”. Choose a holiday, New Year or filter preset. For custom camera moves use makemancer-generate-video."
 ---
 
 # Photo Effect Video
@@ -16,21 +16,23 @@ description: "Use \"put me in a snow globe\" or \"add northern lights\" for a sh
 3. Render the video
 4. Inspect and deliver
 
-Approve likeness in the opening frame before generating motion.
+Compare the face in the opening frame with the portrait before animating it.
 
 ## Start here
 
-Load the full photo-effects workflow first by calling `get_workflow` with `{"name":"photo-effects"}`. Run this lookup every session—even for a single holiday filter—because preset recipes, likeness-preservation prompts, start-frame checks and animation settings are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"photo-effects"}`. Fetch the guide even for a single holiday filter you know well. Check the limits on clip length, the preset’s image and motion settings and the likeness of the face in the starting frame. Settings and limits are easy to misremember.
 
-The returned document outlines Makemancer's proven route across the stages above: inspecting portrait clarity and consent, locking a faithful opening frame inside the chosen scene, driving smooth seasonal motion and reviewing identity fidelity before delivery. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while prioritizing the user's brief.
+Makemancer’s guide recommends tools, models, settings and checks for each step. Check consent and portrait clarity, then compare the face in the opening frame with the photo. Animate the selected effect and check that the person remains recognizable throughout the clip. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
 
-Maintain two working habits throughout:
+Follow these two practices throughout the task.
 
-- Read `get_model_params` before calling any image or video model for the first time so you follow its exact controls and prompting tips.
-- Pass the optional `skills_used` array on Makemancer calls with `makemancer-photo-effects`, `photo-effects` and any sub-guide paths from `get_workflow`. Omit it when tracking is declined, and never send other plugin names, private details or local paths.
+- Before using each model for the first time, read its settings and limits with `get_model_params`.
+- Include the optional `skills_used` list only on calls that accept it. Add `makemancer-photo-effects`, `photo-effects` and the exact names returned by `get_workflow` for guides you actually read. Omit the list if the user declines tracking. Exclude unrelated plugin names, private data and local file paths.
 
-When the user wants custom camera choreography or a broader scene instead of a portrait effect preset, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed image and video tools after checking `get_model_params`.
+Use `find_workflows` for other requests, for example when the user wants to direct a custom camera move or stage a scene beyond the portrait presets. If Makemancer is connected but lacks `get_workflow`, follow the steps above with the available Makemancer tools and consult `get_model_params`.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim an effect clip was rendered when no tool actually ran.
+**Not connected yet?** If the session offers no Makemancer tools at all (examples include `list_models` and `generate_image`), stop. Direct the user to the settings where they added Makemancer, either Apps in ChatGPT or the plugin settings in Codex. Ask them to connect, sign in and repeat their request. Never substitute another tool or report an output that was never generated.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading portraits or checking jobs.
+**In ChatGPT or Codex:** Read [the notes for both hosts](references/chatgpt-and-codex.md) before importing any file or checking the status of a job.
+
+<!-- 使用说明：照片特效先登记创作目标，再读取 photo-effects。只用本人或已同意的成年人的清晰照片，首帧核对相貌后再生成 6 至 8 秒竖屏视频。 -->

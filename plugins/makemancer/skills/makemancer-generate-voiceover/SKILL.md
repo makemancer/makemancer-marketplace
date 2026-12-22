@@ -1,11 +1,11 @@
 ---
 name: makemancer-generate-voiceover
-description: "Use \"read this aloud\", \"give me a warmer narrator\" or \"fix that pronunciation\" for speech, dialogue and voiceovers. Find stock voices by accent, speak as a saved Character or audition and save a voice designed from text in Voice Studio. To copy a speaker from an authorized recording use clone-voice."
+description: "Use Makemancer for speech, dialogue and narration such as “read this aloud”, “give me a warmer narrator” or “fix that pronunciation”. Find stock voices by accent, use a saved Character or audition and save a voice designed from text in Voice Studio. To clone a recording with the speaker’s consent, use makemancer-clone-voice."
 ---
 
 # Generate Voiceover
 
-**What comes out:** Finished spoken audio from a script, delivered as one file per take—covering narration, character lines, multi-speaker dialogue of up to ten voices in a single track via ElevenLabs v4/v2/v3, Gemini 3.8 Flash TTS, HeyGen Voice 1, MiniMax HD or Fish Drama 3, or a custom synthetic voice created through `design_voice` on Google or Fish Audio channels and saved onto a Character.
+**What comes out:** Each take produces one audio file, whether it contains narration, a character line or a conversation. For example, ElevenLabs v4 can combine up to ten distinct voices in one dialogue file. For other engines, verify dialogue support and speaker limits before casting. Voice Studio can also create a synthetic voice from a description with `design_voice` on Google or Fish Audio and save the chosen voice on a Character.
 
 **What it needs:** The exact lines to speak, or the message the speech must convey. Optional extras include spoken language and regional accent, voice selection (a saved Character, catalog voice or written voice brief), emotional tone and pacing.
 
@@ -20,17 +20,19 @@ description: "Use \"read this aloud\", \"give me a warmer narrator\" or \"fix th
 
 ## Start here
 
-Start by loading the complete speech workflow via `get_workflow` with `{"name":"voiceover"}`. Run this lookup every session—even for a single short line—because engine routing across ElevenLabs v4/v2/v3, Gemini 3.8 Flash TTS, HeyGen Voice 1, MiniMax HD and Fish Drama 3, dual-channel Google and Fish Audio voice design, and pronunciation fixes are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"voiceover"}`. Fetch the guide even for a single familiar line. Speech engines differ in their pacing controls, pronunciation options and speaker limits. Consult the current settings before preparing dialogue so you can cast each part with a compatible voice.
 
-The returned guide details Makemancer's proven route across the stages above: matching stock voices by accent, auditioning custom voices in Voice Studio, repairing names or acronyms cleanly and auditing pacing before handoff. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while prioritizing the user's brief.
+Makemancer’s guide recommends tools, models, settings and checks for each step. Match the accent to a stock voice or audition a new one in Voice Studio. Check names, acronyms and pacing before handing over the take. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
 
-Maintain two working habits on every run:
+Follow these two practices throughout the task.
 
-- Read `get_model_params` before calling any speech model for the first time so you follow its exact arguments and delivery controls.
-- Include the optional `skills_used` array on Makemancer calls with `makemancer-generate-voiceover`, `voiceover` and any sub-guide paths from `get_workflow`. Leave it out if tracking is declined, and never send other plugin names, private details or local paths.
+- Before using each model for the first time, read its settings and limits with `get_model_params`.
+- Include the optional `skills_used` list only on calls that accept it. Add `makemancer-generate-voiceover`, `voiceover` and the exact names returned by `get_workflow` for guides you actually read. Omit the list if the user declines tracking. Exclude unrelated plugin names, private data and local file paths.
 
-When the user wants to clone a real person's voice from an authorized recording or handle another audio format, run `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, carry out the steps above directly with the exposed speech tools after checking `get_model_params`.
+Use `find_workflows` for other requests, for example when the user wants to clone a voice with the speaker’s consent or work with a different audio format. If Makemancer is connected but lacks `get_workflow`, follow the steps above with the available Makemancer tools and consult `get_model_params`.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim spoken audio was generated when no tool actually ran.
+**Not connected yet?** If the session offers no Makemancer tools at all (examples include `list_models` and `generate_image`), stop. Direct the user to the settings where they added Makemancer, either Apps in ChatGPT or the plugin settings in Codex. Ask them to connect, sign in and repeat their request. Never substitute another tool or report an output that was never generated.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before managing Voice Studio cards or checking jobs.
+**In ChatGPT or Codex:** Read [the notes for both hosts](references/chatgpt-and-codex.md) before importing a file, handling a Voice Studio card or checking job status.
+
+<!-- 使用说明：配音先登记创作目标，再读取 voiceover。选好声音再准备台词，生成后检查读音和节奏。经本人授权的录音克隆另走 voice-clone。 -->

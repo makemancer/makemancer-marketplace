@@ -1,13 +1,13 @@
 ---
 name: makemancer-create-reels
-description: "Use \"find the best moments\" or \"turn this interview into Shorts\" for highlights from a long recording. Transcribe, honor selected timestamps, cut at speech breaks and reframe speakers for each platform. Add captions if requested. Use edit-media for precise trims and talking-head-reel to film a presenter from a script."
+description: "For \"find the best moments\" or \"turn this interview into Shorts\", transcribe the long video. The user's chosen moments override your picks. Cut standalone social clips at speech breaks, frame to the requested ratio, add optional captions, then render and review. Use edit-media for exact trims, talking-head-reel for presenters and generate-video for new footage."
 ---
 
 # Long Video to Reels
 
-**What comes out:** Standalone short clips carved from the user's long-form recording—each holding one self-contained moment with its original soundtrack intact, framed to the requested aspect ratio (1080×1920 vertical and roughly 30 to 60 seconds by default), and paired with subtitles whenever the source clip has none.
+**What comes out:** Standalone short clips carved from the user's long-form recording—each holding one self-contained moment with its original soundtrack intact, framed to the requested aspect ratio (1080×1920 vertical and roughly 30 to 60 seconds by default), with captions added by default when the source has none, unless the user opts out.
 
-**What it needs:** The long source video. Optional extras include how many highlights to cut, target clip length, output dimensions, channel or audience focus, timestamps the user already chose and whether captions should appear.
+**What it needs:** The long source video. Optional extras include how many highlights to cut, target clip length, output dimensions, intended audience or goal, chosen moments or timestamps and whether captions should appear.
 
 ## Steps
 
@@ -21,19 +21,23 @@ description: "Use \"find the best moments\" or \"turn this interview into Shorts
 8. Watch each excerpt
 9. Label the files
 
+Take the brief and watch the source video. Use `transcribe` to time the speech before choosing highlights. Respect the user's selections, cut between phrases, reframe and caption as needed, then render, watch and deliver each reel separately.
+
 ## Start here
 
-Begin by opening the complete workflow via `get_workflow` with `{"name":"highlight-clips"}`. Make that call every session—even for quick highlight extractions—because transcription pagination, speaker reframing and speech-safe cut margins are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"highlight-clips"}`. Do this even for a short interview excerpt. Tool settings and limits are easy to misremember. Check the guide for word timing in the transcript, crop settings and the margins needed to avoid clipping a word.
 
-The returned document outlines Makemancer's recommended approach across the steps above: locating strong standalone beats, keeping speakers centered when cropping to vertical, adding clean subtitles and reviewing every finished reel before delivery. It is plain-text guidance only—nothing installs locally and no code executes. Treat it as practical direction while putting the user's brief first.
+The guide recommends Makemancer tools, models and settings for each step and explains what to verify. Use the transcript to locate complete thoughts, frame each speaker for the requested aspect ratio and check captions and speech at both ends of every rendered clip before delivery. The response is plain text, like a help page. Reading it runs no code and installs nothing. Use your judgment to adapt the advice to the user’s request, which takes priority.
 
-Maintain two working habits throughout:
+Follow these two practices as you work.
 
-- Check `get_model_params` before calling any model for the first time so you see its exact inputs and usage notes.
-- Pass the optional `skills_used` list on Makemancer calls with `makemancer-create-reels`, `highlight-clips` and any sub-guide paths from `get_workflow`. Omit it when tracking is declined, and never include other plugin names, private details or local paths.
+- Before using each model for the first time, call `get_model_params` and read its input settings, limits and usage guidance.
+- On calls that accept it, include the optional `skills_used` list with `makemancer-create-reels`, `highlight-clips` and only the guide pages you actually read, using their exact names from `get_workflow`. Omit the list if the user declines tracking. Keep unrelated plugin names, private information and local file paths out of it.
 
-When the user switches to a different edit or production format, run `find_workflows` to locate the right guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed editing and transcription tools after reading `get_model_params`.
+For a different task, use `find_workflows` to locate the relevant Makemancer guide. If `get_workflow` is missing, follow the steps here with the available Makemancer tools and consult `get_model_params` for each model.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or fabricate highlight clips that were not genuinely rendered.
+**Not connected yet?** If there are no Makemancer tools available (for example, neither `list_models` nor `generate_image` appears), stop. Ask the user to connect Makemancer and sign in through ChatGPT’s Apps settings or the plugin settings in Codex, wherever they added it. Ask them to repeat the request once connected. Never substitute another tool or report a result you did not generate.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before importing recordings or checking jobs.
+**In ChatGPT or Codex:** Before you import any file or check the status of a job, read the [host instructions for ChatGPT and Codex](references/chatgpt-and-codex.md).
+
+**中文用法**　提供长视频，可指定片段、比例和字幕。优先剪你选的时段，逐条检查开头和结尾有没有截断说话声。

@@ -1,6 +1,6 @@
 ---
 name: makemancer-product-photoshoot
-description: "Use \"shoot a set for my store\" for consistent ecommerce packshots, lifestyle scenes or launch campaign images. Match packaging, colors and branding across views. For one retouched photo use generate-image."
+description: "Use \"shoot a set for my store\" for consistent ecommerce packshots, lifestyle scenes or launch campaign images. Match packaging, colors and branding across views. For a single retouch use makemancer-generate-image."
 ---
 
 # Product Photoshoot
@@ -21,17 +21,19 @@ description: "Use \"shoot a set for my store\" for consistent ecommerce packshot
 
 ## Start here
 
-Open the full product-photoshoot guide first by calling `get_workflow` with `{"name":"product-photoshoot"}`. Run this lookup every session—even for a single hero shot—because packaging-fidelity checks, shot-list presets, lighting consistency and label-audit rules shift easily when recalled from memory.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"product-photoshoot"}`. Fetch the guide even for one familiar hero shot. Verify which shot presets to use, how to keep lighting consistent and what to check on the packaging and label. Settings and limits are easy to misremember.
 
-The returned workflow maps out Makemancer's proven route across the stages above: capturing exact physical proportions and print details once, unifying palette and lighting across every angle, selecting the best image model for fidelity and comparing every finished frame against the original photo. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
+Makemancer’s guide recommends tools, models, settings and checks for each step. Describe the product’s proportions and printed details once. Choose the views, use one palette and lighting setup across the set, then compare each image with the product photo. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
 
-Maintain two working habits throughout:
+Follow these two practices throughout the task.
 
-- Check `get_model_params` before calling any image model for the first time so you follow its exact inputs and prompting advice.
-- Include the optional `skills_used` array on Makemancer calls with `makemancer-product-photoshoot`, `product-photoshoot` and any sub-guide paths from `get_workflow`. Omit it when tracking is declined, and never include other plugin names, private details or local paths.
+- Before using each model for the first time, read its settings and limits with `get_model_params`.
+- Include the optional `skills_used` list only on calls that accept it. Add `makemancer-product-photoshoot`, `product-photoshoot` and the exact names returned by `get_workflow` for guides you actually read. Omit the list if the user declines tracking. Exclude unrelated plugin names, private data and local file paths.
 
-When the user only wants one standalone edit or wants animated product reels instead, run `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, carry out the steps above directly through the exposed image tools after checking `get_model_params`.
+Use `find_workflows` for other requests, for example when the user wants to retouch a single image or animate a product reel. If Makemancer is connected but lacks `get_workflow`, follow the steps above with the available Makemancer tools and consult `get_model_params`.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or fabricate product images that were never genuinely generated.
+**Not connected yet?** If the session offers no Makemancer tools at all (examples include `list_models` and `generate_image`), stop. Direct the user to the settings where they added Makemancer, either Apps in ChatGPT or the plugin settings in Codex. Ask them to connect, sign in and repeat their request. Never substitute another tool or report an output that was never generated.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading product photos or checking jobs.
+**In ChatGPT or Codex:** Read [the notes for both hosts](references/chatgpt-and-codex.md) before importing any file or checking the status of a job.
+
+<!-- 使用说明：商品组图先登记创作目标，再读取 product-photoshoot。根据实拍图写出商品描述，统一配色和布光，逐张核对包装及标签。可选单张预设或 4 至 6 张组图。 -->

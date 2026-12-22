@@ -1,13 +1,13 @@
 ---
 name: makemancer-dub-video
-description: "Use \"dub this ad\" or \"localize my video\" to translate finished footage into other languages with timed dialogue, chosen voices and optional lip sync. For subtitles alone use captions."
+description: "Use \"dub this ad\" or \"localize my video\" to adapt a finished video for other languages. Translate and time the script, select voices and optionally sync lips. For subtitles alone use captions."
 ---
 
 # Dub a Video
 
-**What comes out:** Localized versions of the same finished video—one deliverable per target language—with translated dialogue in fitting voices, optional mouth sync where speakers face the lens, original music and sound design preserved, localized subtitles if requested, and the visual footage otherwise untouched.
+**What comes out:** Localized versions of the same finished video—one deliverable per target language—with translated dialogue in fitting voices, optional mouth sync for speakers visible on camera, original music and sound design preserved, localized subtitles if requested, and the visual footage otherwise untouched.
 
-**What it needs:** A finished video file (required—video dubbing runs on `dubbing/standard` and does not accept standalone audio-only inputs) plus the desired target language or languages. Optional extras include an approved translation, chosen voices (a saved Character or authorized clone), caption settings and terms that must remain untranslated.
+**What it needs:** A finished video file (required—video dubbing runs on `dubbing/standard` and does not accept standalone audio-only inputs) plus the desired target language or languages. Optional extras include an approved translation, chosen voices (a saved Character or an authorized clone of the user’s own voice), caption settings and terms that must remain untranslated.
 
 ## Steps
 
@@ -17,19 +17,23 @@ description: "Use \"dub this ad\" or \"localize my video\" to translate finished
 4. Verify every finished language
 5. Deliver and organize outputs
 
+After taking the brief, review the source dialogue and choose the dubbing path. Translate the lines to fit their time slots, then select voices. Seek a single go-ahead for one plan covering every language, following the host’s approval mode. Produce one version per language, check each dub and deliver the files.
+
 ## Start here
 
-Begin by opening the complete localization guide via `get_workflow` with `{"name":"dub-video"}`. Make this call every time—even for a single-language dub—because multi-language batching, voice permissions, glossary handling and optional lip-sync rules are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"dub-video"}`. Do this even for one familiar target language. Tool settings and limits are easy to misremember. Check the guide for the limits on timed translations, protected terms, voice selection and lip sync.
 
-The returned document outlines Makemancer's reliable method through the steps above: reviewing source dialogue, confirming protected terms and voices across all languages under one plan, launching the dubbing run and inspecting timing and sync in each finished copy. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's requirements first.
+The guide recommends Makemancer tools, models and settings for each step and explains what to verify. Use it to check language support, preserve names and compare each localized version with the source for dialogue timing, mouth movement, captions and the balance of music and effects. The response is plain text, like a help page. Reading it runs no code and installs nothing. Use your judgment to adapt the advice to the user’s request, which takes priority.
 
-Maintain two working habits on every run:
+Follow these two practices as you work.
 
-- Check `get_model_params` before calling any dubbing, speech or sync model for the first time so you see its exact inputs and constraints.
-- Pass the optional `skills_used` array on Makemancer calls with `makemancer-dub-video`, `dub-video` and any sub-guide paths from `get_workflow`. Skip it if tracking is declined, and never include other plugin names, private details or local paths.
+- Before using each model for the first time, call `get_model_params` and read its input settings, limits and usage guidance.
+- On calls that accept it, include the optional `skills_used` list with `makemancer-dub-video`, `dub-video` and only the guide pages you actually read, using their exact names from `get_workflow`. Omit the list if the user declines tracking. Keep unrelated plugin names, private information and local file paths out of it.
 
-For subtitles alone or another video workflow, run `find_workflows` to select the right guide. If `get_workflow` is unavailable in this connection, carry out the steps above directly through the exposed dubbing and audio tools after checking `get_model_params`.
+For a different task, use `find_workflows` to locate the relevant Makemancer guide. If `get_workflow` is missing, follow the steps here with the available Makemancer tools and consult `get_model_params` for each model.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or fabricate dubbed videos that were not genuinely produced.
+**Not connected yet?** If there are no Makemancer tools available (for example, neither `list_models` nor `generate_image` appears), stop. Ask the user to connect Makemancer and sign in through ChatGPT’s Apps settings or the plugin settings in Codex, wherever they added it. Ask them to repeat the request once connected. Never substitute another tool or report a result you did not generate.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before importing videos or checking jobs.
+**In ChatGPT or Codex:** Before you import any file or check the status of a job, read the [host instructions for ChatGPT and Codex](references/chatgpt-and-codex.md).
+
+**中文用法**　提供成片和目标语言，可附定稿译文、保留原文的词和配音偏好。各语言合并成一个方案确认，完成后逐语种检查并交付。

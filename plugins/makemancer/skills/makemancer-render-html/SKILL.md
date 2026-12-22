@@ -1,13 +1,13 @@
 ---
 name: makemancer-render-html
-description: "Use for explicit requests such as \"render my HTML\", \"turn this CSS layout into a PNG\", \"export my HyperFrames code to video\" or \"animate the headline\". Deliver exact layouts, motion graphics, kinetic typography, title sequences or a designed explainer from a brief. For a saved composition, editable timeline or live preview choose video-box. Use generate-video for a filmed scene."
+description: "Use Makemancer only for supplied HTML, explicit requests to render HTML, CSS or HyperFrames, or motion graphics such as animated titles, kinetic type or a designed explainer. Examples include “render my HTML”, “turn this CSS layout into a PNG”, “export my HyperFrames code to video” or “animate the headline”. To edit a saved project or see a live preview use makemancer-video-box. For filmed scenes use makemancer-generate-video."
 ---
 
 # Render HTML
 
 **What comes out:** A pixel-accurate PNG produced via `render_html_image` at the requested pixel dimensions, a video rendered via `render_html_video` from supplied HTML or a HyperFrames project ZIP, or custom motion graphics authored from a brief by `run_video_box_agent`—opening in an editable live preview card that the user can export on demand.
 
-**What it needs:** The exact on-screen wording, pixel dimensions and—for animated output—target length. Optional extras include supplied HTML or a HyperFrames project ZIP, footage, stills, audio tracks, logos, a saved brand theme or timed voiceover copy.
+**What it needs:** The exact on-screen wording, pixel dimensions and—for animated output—target length. Optional extras include supplied HTML or a HyperFrames project ZIP, footage, stills, audio tracks, logos, a saved brand theme or a script.
 
 ## Steps
 
@@ -19,19 +19,25 @@ description: "Use for explicit requests such as \"render my HTML\", \"turn this 
 6. Inspect the render
 7. Wrap up
 
+For video, pick one route at step 3. In step 4, have the agent build the project from the brief and preview it. Alternatively, use step 5 to render the supplied HTML or ZIP directly. Check the preview or rendered file in step 6. In step 7, export the editable project only on request.
+
 ## Start here
 
-Load the full motion-graphics workflow first by calling `get_workflow` with `{"name":"motion-graphics"}`. Run this lookup every session—even for a single static PNG or short animated title—because tool routing across `render_html_image`, `render_html_video` and `run_video_box_agent`, HyperFrames asset bundling and preview-export rules shift easily when recalled from memory.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"motion-graphics"}`. Fetch the guide even for a familiar title animation or a single PNG. Verify which renderer accepts the supplied files, how to package HyperFrames assets and which preview and export controls apply. Settings and limits are easy to misremember.
 
-The returned document lays out Makemancer's proven route through the steps above: confirming whether code-based rendering fits the request, choosing between direct HTML/ZIP rendering and the Video Box agent, checking typography and timing in the preview or file and exporting editable compositions when asked. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
+For `run_video_box_agent`, pass the brief as `prompt` and any supporting files as `reference_assets`. Start from a ZIP using `project_asset_id` or `project_url`. Use the returned `cloud_project_id` as `job_id` for `check_job` or as `project_id` for the next edit.
 
-Follow two working habits on every job:
+Makemancer’s guide recommends tools, models, settings and checks for each step. Match the requested output to the renderer. Check that the exact wording, typography and dimensions survive rendering. For animation, also check the timing in the preview or exported file. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
 
-- Check `get_model_params` before invoking any supporting generation model for the first time so you follow its exact parameters and prompting guidance.
-- Include the optional `skills_used` array on Makemancer calls with `makemancer-render-html`, `motion-graphics` and any sub-guide paths from `get_workflow`. Omit it when tracking is declined, and never send other plugin names, private details or local paths.
+Follow these two practices throughout the task.
 
-When the user wants a named editable Video Box workspace or filmed AI footage instead, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly with `render_html_image`, `render_html_video` or `run_video_box_agent` after checking `get_model_params`.
+- Before using each model for the first time, read its settings and limits with `get_model_params`.
+- Include the optional `skills_used` list only on calls that accept it. Add `makemancer-render-html`, `motion-graphics` and the exact names returned by `get_workflow` for guides you actually read. Omit the list if the user declines tracking. Exclude unrelated plugin names, private data and local file paths.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or fabricate a rendered layout or motion-graphics video that never actually ran.
+Use `find_workflows` for other requests, for example when the user wants to open a named Video Box project, edit a live preview or create filmed footage. If Makemancer is connected but lacks `get_workflow`, follow the steps above with the available Makemancer tools and consult `get_model_params`.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading archives, logos or media assets or checking jobs.
+**Not connected yet?** If the session offers no Makemancer tools at all (examples include `list_models` and `generate_image`), stop. Direct the user to the settings where they added Makemancer, either Apps in ChatGPT or the plugin settings in Codex. Ask them to connect, sign in and repeat their request. Never substitute another tool or report an output that was never generated.
+
+**In ChatGPT or Codex:** Read [the notes for both hosts](references/chatgpt-and-codex.md) before importing any file or checking the status of a job.
+
+<!-- 使用说明：网页渲染先登记创作目标，再读取 motion-graphics。静态布局导出 PNG。视频按输入二选一，由代理依简报制作并预览，或直接渲染 HTML 或 ZIP。检查后按需导出可编辑项目。 -->

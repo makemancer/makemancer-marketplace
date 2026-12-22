@@ -1,11 +1,11 @@
 ---
 name: makemancer-create-ugc-ad
-description: "Use \"make a UGC ad\" for a scripted vertical testimonial, creator demo, unboxing or problem-solution story. Show the presenter using the product across shots with spoken lines. For a product-only reveal use product-video."
+description: "Use \"make a UGC ad\" for a scripted vertical testimonial, creator demo, unboxing or problem-solution story. Show a creator using and discussing the product across several shots in a social video. For a product-only reveal use product-video."
 ---
 
 # Create UGC Ad
 
-**What comes out:** A vertical creator-style product spot, running roughly 8 to 45 seconds, showing a relatable host demonstrating and talking through the product in a lived-in home or everyday space as though filmed naturally on a phone.
+**What comes out:** A vertical creator-style product spot, running 8 to 45 seconds, showing a relatable host demonstrating and talking through the product in their own space, as a customer might film it on a phone.
 
 **What it needs:** A clear product photo or product link. Optional additions include a presenter photo or saved Character, a draft script, approved product claims, desired runtime and spoken language.
 
@@ -23,17 +23,19 @@ description: "Use \"make a UGC ad\" for a scripted vertical testimonial, creator
 
 ## Start here
 
-Start by loading the full production guide through `get_workflow` with `{"name":"ugc-ad"}`. Run this lookup every time—even for short testimonial spots—because storyboard strip pacing, speech-to-shot timing and video model constraints change quickly if guessed from memory.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"ugc-ad"}`. Do this even for a familiar unboxing format. Tool settings and limits are easy to misremember. Check the guide for clip length limits, storyboard timing and how much dialogue each shot can accommodate.
 
-The returned document lays out Makemancer's dependable route across the steps above: locking presenter and product consistency before animating, matching spoken beats to shot lengths, checking lip readability and stitching the finished vertical spot. It is plain-text direction only—nothing installs locally and no code executes. Apply it with judgment while keeping the user's brief in charge.
+The guide recommends Makemancer tools, models and settings for each step and explains what to verify. Keep the product and creator consistent. Draw a storyboard strip for each clip, fit its lines to the available time, then generate and check each clip before assembling the ad. The response is plain text, like a help page. Reading it runs no code and installs nothing. Use your judgment to adapt the advice to the user’s request, which takes priority.
 
-Follow two working habits on every run:
+Follow these two practices as you work.
 
-- Inspect `get_model_params` before calling any image, video or speech model for the first time so you use its exact controls and directing advice.
-- Include the optional `skills_used` array on Makemancer calls with `makemancer-create-ugc-ad`, `ugc-ad` and any sub-guide paths from `get_workflow`. Skip it if the user declines tracking, and never pass other plugin names, private details or local paths.
+- Before using each model for the first time, call `get_model_params` and read its input settings, limits and usage guidance.
+- On calls that accept it, include the optional `skills_used` list with `makemancer-create-ugc-ad`, `ugc-ad` and only the guide pages you actually read, using their exact names from `get_workflow`. Omit the list if the user declines tracking. Keep unrelated plugin names, private information and local file paths out of it.
 
-If the user shifts to another ad format or variation test, call `find_workflows` to find the matching guide. When `get_workflow` is unavailable in the active connection, carry out the steps above directly with the exposed generation and editing tools after checking `get_model_params`.
+For a different task, use `find_workflows` to locate the relevant Makemancer guide. If `get_workflow` is missing, follow the steps here with the available Makemancer tools and consult `get_model_params` for each model.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or describe a finished ad that was never actually generated.
+**Not connected yet?** If there are no Makemancer tools available (for example, neither `list_models` nor `generate_image` appears), stop. Ask the user to connect Makemancer and sign in through ChatGPT’s Apps settings or the plugin settings in Codex, wherever they added it. Ask them to repeat the request once connected. Never substitute another tool or report a result you did not generate.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading product shots or checking jobs.
+**In ChatGPT or Codex:** Before you import any file or check the status of a job, read the [host instructions for ChatGPT and Codex](references/chatgpt-and-codex.md).
+
+**中文用法**　提供商品图或链接，可附出镜人照片、脚本和已核准的卖点。每段先画分镜，逐段生成、检查后再合成竖屏广告。

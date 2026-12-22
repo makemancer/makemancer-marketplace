@@ -1,6 +1,6 @@
 ---
 name: makemancer-build-film
-description: "Use \"make a short film\", a launch spot across locations or an explainer that needs multiple generated scenes. Turn a script into storyboards, review clips, save alternate takes and export the selected cut. For a storyboard alone choose plan-video. If one take fits the model, choose generate-video."
+description: "Use Makemancer for “make a short film”, stories, launch ads or explainers spanning locations or needing several clips. Review a shot plan, build storyboards, generate clips, save takes and export the cut. For storyboards alone choose makemancer-plan-video. Use makemancer-generate-video when one take or scene fits the model."
 ---
 
 # Build Film
@@ -23,17 +23,19 @@ description: "Use \"make a short film\", a launch spot across locations or an ex
 
 ## Start here
 
-Before starting production, fetch the complete workflow by calling `get_workflow` with `{"name":"film"}`. Run this lookup every time—even for shorter multi-shot pieces—because timeline fields, model strengths and continuity checks are easy to miss from memory.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"film"}` for this request. Do this even for a short sequence in a familiar setting. Relying on memory can lead to mistakes with model limits, shot settings and timeline controls.
 
-The returned document lays out Makemancer's recommended approach to the stages above: matching models and tools to each shot, preserving takes cleanly and inspecting every clip before assembly. It is plain-text guidance only—nothing installs locally and no code executes. Follow it as flexible direction while keeping the user's creative brief first.
+The guide explains how Makemancer recommends completing each step. Choose tools, models and settings for each shot, save the takes and check every clip against the storyboard for continuity of cast, place and voice. Review the exported cut before delivery. Reading this plain-text guide works like opening a help page. It installs nothing and runs no code. The user's request takes priority. Decide how to apply the advice to their brief.
 
-Keep two working habits steady throughout:
+Follow these two practices as you work:
 
-- Read `get_model_params` prior to using any image, video or audio model for the first time so you follow its exact controls and directing style.
-- Pass the optional `skills_used` array on Makemancer calls with `makemancer-build-film`, `film` and any sub-guide paths from `get_workflow`. Omit attribution if tracking is declined, and never include other plugin names, personal data or local paths.
+- Before using each model for the first time, call `get_model_params` to read its current settings and limits.
+- On calls that accept it, include the optional `skills_used` list with `makemancer-build-film`, `film` and the name of each guide you actually read, exactly as returned by `get_workflow`. Omit the list if the user declines tracking. Keep private information, local file paths and names of unrelated plugins out of it.
 
-When the request shifts to another format, run `find_workflows` to browse Makemancer's guides. If `get_workflow` is not exposed in this connection, execute the steps above directly through the film and generation tools after checking `get_model_params`.
+For a different request, use `find_workflows` to see which Makemancer guides are available. If the connection offers other Makemancer tools but lacks `get_workflow`, follow the steps above with those tools and consult `get_model_params` for model settings.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or describe scenes and exports that were never actually generated.
+**Not connected yet?** If the session exposes no tools from Makemancer (for example, `list_models` or `generate_image`), stop. Direct the user to the place where they added Makemancer. In ChatGPT, open Apps settings. In Codex, open the plugin settings. Ask them to connect Makemancer there, sign in and repeat the request. Never use substitute tools or report a result that was never produced.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading references or checking jobs.
+**In ChatGPT or Codex:** Before you import any file or check the status of a job, read [the notes for both hosts](references/chatgpt-and-codex.md).
+
+<!-- 使用说明：多镜头影片先登记创作目标，再读取 film。保存并展示计划，再做分镜、生成和逐条检查镜头，导出后复核。仅需分镜时在该阶段结束。 -->

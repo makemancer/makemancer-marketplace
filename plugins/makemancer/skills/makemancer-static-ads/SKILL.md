@@ -5,9 +5,9 @@ description: "Use \"design a still ad\" for Meta, Instagram or display. Draw on 
 
 # Static Image Ads
 
-**What comes out:** Crisp still-image ad creatives rendered at exact pixel dimensions with verbatim spelling across every headline, subhead and call to action: either a numbered campaign batch for one product (1080x1350 feed format by default) or existing finished creatives cleanly reformatted for additional placements—such as 1080x1920 Stories or 1200x628 display banners—while preserving original copy, product appearance and brand styling.
+**What comes out:** Deliver a numbered set of still ads for one product, sized to exact pixels (1080x1350 by default). Reproduce the spelling of each headline, supporting line and call to action exactly. For resizes, adapt finished ads from any source to placements such as 1080x1920 Stories or 1200x628 display banners, preserving the copy, product appearance and brand styling.
 
-**What it needs:** For fresh ad batches, the product (a clear photo or a product page link) and the desired creative count; for placement resizes, the finished creatives along with target dimensions or channels. Optional extras include customer reviews, research notes, promotional details, approved claims, a saved brand theme, localization languages, text-free background stills, locked copy and a vector or PNG logo.
+**What it needs:** For fresh ad batches, the product (a clear photo or a product page link) and the desired creative count. For placement resizes, supply the finished creatives along with target dimensions or channels. Optional extras include customer reviews, research notes, promotional details, approved claims, a saved brand theme, placement, target languages, text-free background stills, exact copy and a logo file.
 
 ## Steps
 
@@ -22,17 +22,19 @@ description: "Use \"design a still ad\" for Meta, Instagram or display. Draw on 
 
 ## Start here
 
-Load the full static-ad workflow first by calling `get_workflow` with `{"name":"static-ads"}`. Make this call every session—even for a single banner or quick resize—because placement aspect rules, verified-claim drafting, text-safe visual generation and pixel-accurate typesetting checks are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"static-ads"}`. Make this call for every request—even for a single banner or quick resize—because placement aspect rules, verified-claim drafting, text-safe visual generation and pixel-accurate typesetting checks are easy to misremember.
 
-The returned document outlines Makemancer's proven route through the steps above: choosing fresh batch creation versus placement adaptation, locking verified headlines and variants before spending credits, pairing clean background imagery with crisp typography and checking every placement for legibility and safe margins. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's campaign brief first.
+The guide recommends tools, models, settings and checks for each step. It covers choosing fresh batch creation versus placement adaptation, locking verified headlines and variants before spending credits, pairing clean background imagery with crisp typography and checking every placement for legibility and safe margins. Read it like a plain-text help page. It installs nothing and runs no code. Apply it thoughtfully while keeping the user's campaign brief first.
 
 Follow two working habits on every campaign:
 
 - Read `get_model_params` before invoking any image model for the first time so you follow its exact dimensions, controls and prompting guidance.
-- Include the optional `skills_used` array on Makemancer calls with `makemancer-static-ads`, `static-ads` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
+- Include the optional `skills_used` array on Makemancer calls that accept it, listing `makemancer-static-ads`, `static-ads` and only the pages you followed, using the exact names returned by `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
 
 When the user wants video hook tests, a product photoshoot or a YouTube thumbnail instead, call `find_workflows` to locate the matching guide. If `get_workflow` is unavailable in this connection, follow the steps above directly using the exposed image and HTML-rendering tools after checking `get_model_params`.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim ad creatives were exported when no tool actually ran.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in through Apps in ChatGPT or the plugin settings in Codex, then ask them to retry. Never fall back to unrelated tools or claim ad creatives were exported when no tool actually ran.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading product shots, logos or checking jobs.
+**In ChatGPT or Codex**, read [the host notes](references/chatgpt-and-codex.md) before importing files such as product shots or logos, or checking jobs.
+
+**中文用法**　提供商品照片或页面和广告张数，可附评价、优惠和已核准的卖点。整组方案一次确认，出图后逐张核对文案与尺寸。改尺寸时保留原文案、商品和品牌风格。

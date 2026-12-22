@@ -1,6 +1,6 @@
 ---
 name: makemancer-talking-head-effects
-description: "Use \"make my talking-head reel pop\" for timed keywords behind the speaker, kinetic text, freeze-frame name tags or number callouts on an existing clip. For subtitles alone use captions."
+description: "Use “make my talking-head reel pop” to edit a recorded clip. Time graphics to speech with keywords behind the speaker’s head, kinetic text, freeze-frame name tags and number callouts. For subtitles alone use captions."
 ---
 
 # Talking-Head Effects
@@ -14,24 +14,26 @@ description: "Use \"make my talking-head reel pop\" for timed keywords behind th
 1. Inspect the recorded performance
 2. Mark words and effect cues
 3. Approve timed placements
-4. Extract a matte for overlapping layers
+4. Make one cut-out for `text-behind` or `freeze-frame`
 5. Composite the graphics
 6. Review the accents
 7. Hand over the finished clip
 
 ## Start here
 
-Start by loading the complete effects guide via `get_workflow` with `{"name":"talking-head-effects"}`. Run this lookup every session—even for a brief callout pass—because transcript timing alignment, foreground matte extraction for behind-head text, hand and hair edge checks and Video Box compositing parameters are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"talking-head-effects"}`. Run this lookup for every request—even for a brief callout pass—because transcript timing alignment, foreground matte extraction for behind-head text, hand and hair edge checks and Video Box compositing parameters are easy to misremember.
 
-The returned document outlines Makemancer's proven route across the steps above: transcribing speech to lock exact cue timestamps, presenting the planned callout moments for sign-off, pulling a clean subject matte when graphics pass behind the presenter and inspecting every transition before delivery. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
+The guide recommends tools, models, settings and checks for each step. It covers transcribing speech to lock exact cue timestamps, presenting the planned callout moments for sign-off, pulling a clean subject matte when graphics pass behind the presenter and inspecting every transition before delivery. Read `talking-head-effects/guides/agent-brief.md` before sending the combined brief to `run_video_box_agent`. Read it like a plain-text help page. It installs nothing and runs no code. Apply it thoughtfully while keeping the user's brief first.
 
 Follow two working habits throughout:
 
 - Check `get_model_params` before invoking any segmentation or supporting media model for the first time so you follow its exact controls and prompting guidance.
-- Pass the optional `skills_used` array on Makemancer calls with `makemancer-talking-head-effects`, `talking-head-effects` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
+- Pass the optional `skills_used` array on Makemancer calls that accept it, listing `makemancer-talking-head-effects`, `talking-head-effects` and only the pages you followed, using the exact names returned by `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
 
 When the user wants plain subtitles, multi-layer promo titles across cuts or a brand-new AI presenter reel instead, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed transcription, background-removal and Video Box tools after checking `get_model_params`.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never substitute unrelated tools or claim an accented clip was rendered when no tool actually ran.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in through Apps in ChatGPT or the plugin settings in Codex, then ask them to retry. Never substitute unrelated tools or claim an accented clip was rendered when no tool actually ran.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading speaker clips or checking jobs.
+**In ChatGPT or Codex**, read [the host notes](references/chatgpt-and-codex.md) before importing files such as speaker clips or checking the status of a job.
+
+**中文用法**　提供单人口播原片，可指定关键词、数字和时间点。先确认特效位置，按需抠出人物，再交给视频代理合成，逐处检查遮挡和特效时机。

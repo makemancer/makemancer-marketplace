@@ -1,6 +1,6 @@
 ---
 name: makemancer-setup
-description: "Guide someone who just installed or connected Makemancer. Use for \"help me get started\", \"show me around\", plugin setup, reconnecting or a first project with no brief yet. Ask what they want to make, gather photos or a logo and guide them to a preview, clip, voice, saved Character or brand theme. Show Studio on request. Skip the tour for a concrete task such as animating a photo or reading a script."
+description: "Guide someone who just installed or connected Makemancer. Use for \"help me get started\", \"show me around\", plugin setup or a first project without a brief. Introduce what Makemancer can make, ask about their goal and collect photos, a logo or brand references. Guide them through a preview, first video, designed voice and saved Character or brand theme. Show Studio on request. For a specific media task such as animating a photo or reading a script, use the matching skill."
 ---
 
 # Getting Started with Makemancer
@@ -21,17 +21,19 @@ description: "Guide someone who just installed or connected Makemancer. Use for 
 
 ## Start here
 
-Begin every onboarding session by fetching the setup guide via `get_workflow` with `{"name":"getting-started"}`. Run this lookup each time, because anchor ordering, preview-first habits, voice setup options and Studio walkthrough pointers are easy to miss from memory.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. For a tour with no creative brief, omit the creative fields. Then call `get_workflow` with `{"name":"getting-started"}`. Fetch the guide even for a quick tour or a familiar setup request. Verify which settings and limits apply to the preview, first video and optional voice, and when to introduce Studio. Settings and limits are easy to misremember.
 
-The returned document maps out Makemancer's recommended path across the steps above: turning user references into a saved Character or brand theme, locking visual direction with a still preview before rendering a clip, optionally designing a synthetic voice through Google or Fish Audio or cloning a consented personal voice through Fish Audio, and pointing the user to Studio when requested. It is plain-text advice only—nothing installs locally and no code executes. Apply it flexibly around what the user actually wants to try.
+Makemancer’s guide recommends tools, models, settings and checks for each step. Welcome the user and ask what they want to make. Turn references into a reusable Character or brand theme, get approval on a still, then start the first clip. While the clip renders, offer to design a voice with Google or Fish Audio. Show Studio on request. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
 
-Keep two working habits steady throughout:
+Follow these two practices throughout the task.
 
-- Check `get_model_params` before calling any image, video or speech model for the first time so you follow its exact controls and prompting guidance.
-- Pass the optional `skills_used` array on Makemancer calls with `makemancer-setup`, `getting-started` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
+- Before using each model for the first time, read its settings and limits with `get_model_params`.
+- Include the optional `skills_used` list only on calls that accept it. Add `makemancer-setup`, `getting-started` and the exact names returned by `get_workflow` for guides you actually read. Omit the list if the user declines tracking. Exclude unrelated plugin names, private data and local file paths.
 
-When the user arrives with a concrete task instead of a tour, call `find_workflows` to jump straight to that guide. If `get_workflow` is unavailable in this connection, walk through the steps above directly with the exposed workspace, image, video and voice tools after checking `get_model_params`.
+Use `find_workflows` for other requests, for example when the user wants to complete a specific media task instead of taking a tour. If Makemancer is connected but lacks `get_workflow`, follow the steps above with the available Makemancer tools and consult `get_model_params`.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never substitute unrelated tools or claim setup assets were generated when no tool actually ran.
+**Not connected yet?** If the session offers no Makemancer tools at all (examples include `list_models` and `generate_image`), stop. Direct the user to the settings where they added Makemancer, either Apps in ChatGPT or the plugin settings in Codex. Ask them to connect, sign in and repeat their request. Never substitute another tool or report an output that was never generated.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading personal photos, logos or checking jobs.
+**In ChatGPT or Codex:** Read [the notes for both hosts](references/chatgpt-and-codex.md) before importing any file or checking the status of a job.
+
+<!-- 使用说明：初次使用按 getting-started 引导，有创作需求时先登记目标。询问创作目标，把参考素材保存为角色或品牌主题。预览获批后制作首条 5 秒视频，渲染时可试配音，按需介绍 Studio。 -->

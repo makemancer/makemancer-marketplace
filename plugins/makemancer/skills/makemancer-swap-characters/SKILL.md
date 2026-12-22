@@ -13,26 +13,28 @@ description: "Use \"put me in this video\", \"replace her with my grandma\" or \
 
 1. Route the request
 2. Import and preprocess the source video
-3. Gather references and quote
+3. Gather the replacement people
 4. Write mapping instructions
-5. Launch and revise the session
+5. Start the swap once
 6. Inspect the numbered previews
 7. Confirm and render
 8. Verify output, sound, and finishing
 
 ## Start here
 
-Start by loading the complete swap workflow via `get_workflow` with `{"name":"video-swap"}`. Run this lookup every session—even for a quick single-face swap—because consent checks, reference indexing between `swap_video_characters` and `swap_video_objects`, preview-frame verification and soundtrack preservation rules are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"video-swap"}`. Run this lookup for every request—even for a quick single-face swap—because consent checks, reference indexing between `swap_video_characters` and `swap_video_objects`, preview-frame verification and soundtrack preservation rules are easy to misremember.
 
-The returned document outlines Makemancer's proven route through the steps above: importing and checking source clips, mapping each person or object accurately in instructions, launching the preview session once, inspecting every numbered preview frame with the user before triggering the paid render and checking final sync and sound. It is plain-text advice only—nothing installs locally and no code executes. Apply it carefully while keeping the user's brief first.
+The guide recommends tools, models, settings and checks for each step. It covers importing and checking source clips, mapping each person or object accurately in instructions, launching the preview session once, inspecting each numbered preview, tracking the paid render and checking final sync and sound. In Review mode, let the user confirm on the card. In Auto mode, rendering can start after previews once consent, account access and credits are in place. If the card is no longer tracking progress, recover status through `check_job` with the session ID as `job_id`. Read the workflow like a plain-text help page. It installs nothing and runs no code. Apply it carefully while keeping the user's brief first.
 
 Follow two working habits throughout:
 
 - Read `get_model_params` before invoking any supporting image or video model for the first time so you follow its exact controls and prompting guidance.
-- Pass the optional `skills_used` array on Makemancer calls with `makemancer-swap-characters`, `video-swap` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
+- Pass the optional `skills_used` array on Makemancer calls that accept it, listing `makemancer-swap-characters`, `video-swap` and only the pages you followed, using the exact names returned by `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
 
 When the user wants to transfer a dance into a brand-new setting or generate fresh footage from scratch instead, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly using `swap_video_characters` or `swap_video_objects` after checking `get_model_params`.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim a swap preview or render succeeded when no tool actually ran.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in through Apps in ChatGPT or the plugin settings in Codex, then ask them to retry. Never fall back to unrelated tools or claim a swap preview or render succeeded when no tool actually ran.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading source clips, reference portraits or using the swap card.
+**In ChatGPT or Codex**, read [the host notes](references/chatgpt-and-codex.md) before importing files such as source clips or reference portraits, checking jobs or using the swap card.
+
+**中文用法**　提供原视频及替换人物或物品的参考图，注明哪些人要保持原样。每段可处理 4 至 30 秒。先生成免费预览图，再按账户模式渲染，最后复核动作、剪辑和原声。

@@ -6,18 +6,19 @@ ChatGPT, Codex and Claude share one Makemancer workspace. These notes cover host
 
 Choose the upload route by file location, and reuse the returned library ID or permanent URL in every later call (including logos and archives).
 
-- **ChatGPT** — For files pasted, attached or generated in chat, call `import_chatgpt_media` once per file with `media_file`. Ask to reattach if `download_url` or `file_id` is absent. Never call `get_upload_url` for ChatGPT attachments; that sandbox cannot reach the upload host.
-- **Local CLI** — When Codex or Claude Code reads local files and sends HTTP requests, call `get_upload_url` with byte size and MIME type, PUT the bytes with the exact returned headers, and call `confirm_upload` only after your PUT returns 2xx.
+- **ChatGPT** — For files pasted, attached or generated in chat, call `import_chatgpt_media` once per file with `media_file`. Ask for the file again if `media_file.download_url` or `media_file.file_id` is absent. Never call `get_upload_url` for ChatGPT attachments; that sandbox cannot reach the upload host.
+- **Local CLI** — When Codex or Claude Code reads local files and sends HTTP requests, call `get_upload_url` with the file kind in `type` and its MIME type in `content_type`. PUT the bytes with the exact returned headers. Only after a 2xx response, pass the issued `asset_id` to `confirm_upload`.
 - **Device picker** — Call `import_media` only when the user must pick device files, then wait for returned assets. Skip it for files in chat or on disk.
 - **Public HTTPS** — Pass direct links to the tool or save via `upload_asset`. Never pass local paths, private attachment links or expiring ChatGPT links to `upload_asset`. For social links, run `upload_asset` and follow its job; stop on failure.
 
-Only your own PUT needs `confirm_upload`; other routes register automatically. For voice samples, get consent first, use `voice_clone`, keep the private ID and never share samples or signed URLs.
+Only your own PUT needs `confirm_upload`; other routes register automatically. For voice samples, get consent first, set `purpose` to `voice_clone`, keep the private ID and never share samples or signed URLs.
 
 ## Tools and jobs
 
-- Call only Makemancer tools exposed here without hunting for missing ones. If `find_workflows` or `get_workflow` is absent, run tools directly after reading `get_model_params`.
+- Call only Makemancer tools exposed here without hunting for missing ones. Start new creative requests, phases and deliverables with `find_workflows`, then read the named guide with `get_workflow`. If either tool is absent, consult `get_model_params` before using the available tools.
+- Follow `usage.parameterPlacement` from `get_model_params` for each model. Put model options in `extras` only where the tool accepts it.
 - In ChatGPT, media cards track image and video jobs automatically. Call `check_job` only when a next step needs the URL, the user asks for status, or no card tracks the job.
-- Use `estimate_generation` when the user asks about credit cost, balance or a budget, or when quoting a multi-step plan.
+- Quote costs and multi-step plans with `estimate_generation`. For the current balance use `manage_account({ section: "overview" })`.
 
 ## Cards
 

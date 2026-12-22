@@ -1,6 +1,6 @@
 ---
 name: makemancer-generate-image
-description: "Use \"draw this\", \"remove the background\", \"upscale my photo\" or a named image model for a single still, retouch, crop or prompt-based edit. For a matching set of product shots choose product-photoshoot. To keep a reusable face choose create-avatar."
+description: "Create or edit one image for \"draw this\", \"remove the background\" or \"upscale my photo\". Choose a suitable image model or use the supported one the user names. For a coordinated product campaign use product-photoshoot. For a reusable identity use create-avatar."
 ---
 
 # Generate Image
@@ -20,17 +20,19 @@ description: "Use \"draw this\", \"remove the background\", \"upscale my photo\"
 
 ## Start here
 
-Open the complete guide first by calling `get_workflow` with `{"name":"image"}`. Run that lookup every session—even for a single quick still—because model strengths, reference handling, typography fidelity and edit parameters change often if recalled from memory.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"image"}`. Do this even for a familiar edit to one photo. Tool settings and limits are easy to misremember. Check the guide for which reference inputs a model accepts, its aspect ratio limits and its text controls.
 
-The returned workflow explains Makemancer's proven route through the steps above: pairing the right model to photography, design or text-heavy briefs, structuring clear visual prompts, keeping simple crops non-destructive and checking the finished still against every requirement. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while prioritizing the user's brief.
+The guide recommends Makemancer tools, models and settings for each step and explains what to verify. Match the model to the intended use, including photography or layouts with exact lettering. Keep simple crops non-destructive and check both the composition and any visible wording against the brief. The response is plain text, like a help page. Reading it runs no code and installs nothing. Use your judgment to adapt the advice to the user’s request, which takes priority.
 
-Keep two working habits in mind:
+Follow these two practices as you work.
 
-- Read `get_model_params` before using any image model for the first time so you follow its exact parameters and prompting guidance.
-- Include the optional `skills_used` list on Makemancer calls with `makemancer-generate-image`, `image` and any sub-guide paths from `get_workflow`. Leave it out when tracking is declined, and never pass other plugin names, private details or local paths.
+- Before using each model for the first time, call `get_model_params` and read its input settings, limits and usage guidance.
+- On calls that accept it, include the optional `skills_used` list with `makemancer-generate-image`, `image` and only the guide pages you actually read, using their exact names from `get_workflow`. Omit the list if the user declines tracking. Keep unrelated plugin names, private information and local file paths out of it.
 
-When the user wants a coordinated product campaign or reusable identity, call `find_workflows` to pick the right guide. If `get_workflow` is unavailable in this connection, carry out the steps above directly with the exposed image tools after checking `get_model_params`.
+For a different task, use `find_workflows` to locate the relevant Makemancer guide. If `get_workflow` is missing, follow the steps here with the available Makemancer tools and consult `get_model_params` for each model.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or fabricate an image outcome that was never actually generated.
+**Not connected yet?** If there are no Makemancer tools available (for example, neither `list_models` nor `generate_image` appears), stop. Ask the user to connect Makemancer and sign in through ChatGPT’s Apps settings or the plugin settings in Codex, wherever they added it. Ask them to repeat the request once connected. Never substitute another tool or report a result you did not generate.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading references or checking jobs.
+**In ChatGPT or Codex:** Before you import any file or check the status of a job, read the [host instructions for ChatGPT and Codex](references/chatgpt-and-codex.md).
+
+**中文用法**　描述要生成的单张图片，或提供待编辑原图。可指定支持的模型、用途和图中文字，交付前核对构图、比例和字样。

@@ -1,13 +1,13 @@
 ---
 name: makemancer-create-avatar
-description: "Use \"make an avatar of me\" or invent a presenter from a brief. Turn photos into a consistent character sheet, approve the likeness and optionally add a stock, designed or authorized cloned voice. For an existing identity use create-character."
+description: "Use Makemancer to “make an avatar of me” from photos or invent a Character from a brief. Get approval on a character sheet and save it for reuse. Add a stock voice, design one or clone a voice with consent."
 ---
 
 # Create Your Avatar
 
-**What comes out:** A saved reusable Character—storing a name, visual description, one approved character sheet and an optional voice—built from personal photos or a brief so future stills, clips and voiceovers reuse the same identity by name; also inspects, updates or removes saved Characters.
+**What comes out:** A saved reusable Character—storing a name, visual description, one approved character sheet and an optional voice—built from personal photos or a brief so future stills, clips and voiceovers reuse the same identity by name. You can also inspect, update or delete a saved Character.
 
-**What it needs:** Several clear photos of the person or a brief describing a fictional presenter. Optional additions include an existing Character to update or a voice choice (stock, text-designed or authorized personal clone).
+**What it needs:** Several clear photos of the person or a brief describing a fictional Character. Optional additions include an existing Character to update or a voice choice (stock, text-designed or authorized personal clone).
 
 ## Steps
 
@@ -22,17 +22,19 @@ description: "Use \"make an avatar of me\" or invent a presenter from a brief. T
 
 ## Start here
 
-Begin by opening the complete guide via `get_workflow` with `{"name":"character"}`. Make this call every time—even for quick avatar edits—because turnaround prompting, likeness checks and voice-pairing fields are easy to get wrong from memory.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"character"}` for this request. Do this even for a small change to a familiar avatar. Relying on memory can lead to mistakes with image settings, reference limits and the controls for attaching a voice.
 
-The returned workflow gives Makemancer's recommended approach for the stages above: choosing the best image model for clean sheets, verifying likeness before saving and attaching a voice without duplicating setup steps. It is plain-text instruction only—nothing installs locally and no code executes. Apply it thoughtfully while prioritizing the user's request.
+The guide explains how Makemancer recommends completing each step. Choose the tools, image model and settings for a consistent character sheet. Check the likeness against the photos or brief, obtain approval before saving and add a voice only if requested. Reading this plain-text guide works like opening a help page. It installs nothing and runs no code. The user's request takes priority. Decide how to apply the advice to their brief.
 
-Keep two working habits in place:
+Follow these two practices as you work:
 
-- Read `get_model_params` before calling any image or voice model for the first time so you follow its exact controls and directing guidance.
-- Include the optional `skills_used` array on Makemancer calls with `makemancer-create-avatar`, `character` and any sub-guide paths from `get_workflow`. Skip it if tracking is declined, and never pass other plugin names, private details or local paths.
+- Before using each model for the first time, call `get_model_params` to read its current settings and limits.
+- On calls that accept it, include the optional `skills_used` list with `makemancer-create-avatar`, `character` and the name of each guide you actually read, exactly as returned by `get_workflow`. Omit the list if the user declines tracking. Keep private information, local file paths and names of unrelated plugins out of it.
 
-When the task shifts to animating the avatar or making a video, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, follow the steps above directly through the exposed character and generation tools after checking `get_model_params`.
+For a different request, use `find_workflows` to see which Makemancer guides are available. If the connection offers other Makemancer tools but lacks `get_workflow`, follow the steps above with those tools and consult `get_model_params` for model settings.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or describe an avatar or sheet that was never actually generated.
+**Not connected yet?** If the session exposes no tools from Makemancer (for example, `list_models` or `generate_image`), stop. Direct the user to the place where they added Makemancer. In ChatGPT, open Apps settings. In Codex, open the plugin settings. Ask them to connect Makemancer there, sign in and repeat the request. Never use substitute tools or report a result that was never produced.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading photos or checking jobs.
+**In ChatGPT or Codex:** Before you import any file or check the status of a job, read [the notes for both hosts](references/chatgpt-and-codex.md).
+
+<!-- 使用说明：个人或虚构形象先登记创作目标，再读取 character。核对已有角色，生成设定图并获批后保存，可选配音。 -->

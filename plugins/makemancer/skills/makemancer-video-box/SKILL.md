@@ -1,13 +1,13 @@
 ---
 name: makemancer-video-box
-description: "Use \"open my Video Box\", \"remix this project\" or \"edit the timeline\" for an editable HyperFrames timeline with live preview and multi-scene export. Start from HTML, footage or a project ZIP, revise scenes and reopen saved work. For a one-off code render use render-html."
+description: "Use Makemancer Video Box to create, reopen, edit, remix or export a project. For “open my Video Box”, “remix this” or “edit the timeline”, revise a HyperFrames video with live preview or build from footage, supplied HTML or a project ZIP. For a one-off code render use makemancer-render-html."
 ---
 
 # Video Box
 
-**What comes out:** A persistent, editable HyperFrames project with an interactive live preview card where the user can inspect scenes and export a draft or full video whenever ready.
+**What comes out:** A saved HyperFrames project the user can keep editing. The live preview card lets them inspect scenes, listen to audio and export a draft or finished video.
 
-**What it needs:** A creative brief, supplied HTML, a built project ZIP or an existing saved project. Ask for dimensions, runtime or supporting media only when missing details change the composition.
+**What it needs:** A creative brief, footage, supplied HTML, a project ZIP or a saved project. Ask about dimensions, runtime or extra media only if the answer changes the composition.
 
 ## Steps
 
@@ -21,12 +21,20 @@ description: "Use \"open my Video Box\", \"remix this project\" or \"edit the ti
 
 ## Start here
 
-Load the full guide first via `get_workflow` with `{"name":"video-box"}`. Use `create_video_box({ restore: true })` to recover the most recently deleted project within seven days. Include `project_id` for a specific deleted project. To preserve an approved cut before editing, use `copy: true` with its ID. Inspect key moments with `review_video_box`, show the live preview and export on request. Use `video_box_exec` with `command` set to `list`, `inspect` or `read` for read-only access to `index.html`. Shell commands, builds and installs are unavailable. For brief-driven edits built by the agent, follow the `motion-graphics` guide; for one-off renders from supplied HTML or a ZIP, use `makemancer-render-html`. If `get_workflow` is unavailable here, run the Video Box tools directly after checking `get_model_params`.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"video-box"}` for instructions on finding saved projects, editing the timeline, previewing changes and exporting from the card. If the video agent should build or revise a composition from a brief, read `motion-graphics` before calling `run_video_box_agent`. Choose `makemancer-render-html` when the user wants their HTML or zipped project rendered exactly as supplied.
 
-- Check `get_model_params` before first calling any supporting media model.
-- Pass `skills_used` with `makemancer-video-box`, `video-box` and any guides followed when tracking is allowed; omit it if declined.
-- Call `find_workflows` when the task shifts to another outcome.
+For `run_video_box_agent`, pass the brief as `prompt` and any supporting files as `reference_assets`. Start from a ZIP using `project_asset_id` or `project_url`. Use the returned `cloud_project_id` as `job_id` for `check_job` or as `project_id` for the next edit.
 
-**Not connected yet?** When zero Makemancer tools (such as `list_models` or `generate_image`) appear, stop, ask the user to enable Makemancer and sign in via host or plugin settings, then retry. Never fabricate a preview or export.
+- Consult `get_model_params` before using each media model for the first time.
+- When a call accepts `skills_used`, include `makemancer-video-box`, the `video-box` workflow and the guides actually followed for that call. Leave out the field if the user declines tracking.
+- If the desired outcome changes, use `find_workflows` to locate the new workflow.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading archives, media or checking jobs.
+If `get_workflow` is unavailable, follow the steps here with the available Video Box tools. Find saved projects with `list_video_boxes` and open one with `create_video_box` using its `project_id`. Add `copy: true` to preserve an approved cut. Use `create_video_box({ restore: true })` for the most recent deletion within seven days or include `project_id` to recover a specific deleted project.
+
+For read-only access to `index.html`, pass `project_id` to `video_box_exec` and set `command` to `list`, `inspect` or `read`. Shell commands, builds and installs are unavailable. Review the full composition with `review_video_box` before showing the saved revision with `show_video_box`. Reuse a finished export from the card to avoid rendering it twice.
+
+**Not connected yet?** If the session has no Makemancer tools, including `list_models` and `generate_image`, stop and ask the user to connect Makemancer. Have them sign in through the Apps settings in ChatGPT or the plugin settings in Codex, wherever they added it, and repeat their request. Never substitute another service or claim a preview or export exists without a real result.
+
+**In ChatGPT or Codex**, read [the host notes](references/chatgpt-and-codex.md) before importing any file, including archives and footage, or checking a job.
+
+**中文用法**　可从素材、HTML、项目 ZIP 或已保存的项目开始。要保留原版，先复制再改。检查时间线和声画后展示实时预览，用户要求导出时再交付草稿或成片。

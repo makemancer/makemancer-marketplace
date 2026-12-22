@@ -1,6 +1,6 @@
 ---
 name: makemancer-talking-head-reel
-description: "Use \"make a talking-head Short\" to turn notes, a topic, article or script into a presenter-led Reel or TikTok with cutaways and music. For highlights from recorded footage use create-reels."
+description: "Use “make a talking-head Short” to turn a topic, script or article into a Reel, Short or TikTok. Plan presenter takes, cutaways and music around one story. For recorded highlights use create-reels."
 ---
 
 # Talking-Head Reel
@@ -23,17 +23,19 @@ description: "Use \"make a talking-head Short\" to turn notes, a topic, article 
 
 ## Start here
 
-Start by loading the full talking-head workflow via `get_workflow` with `{"name":"talking-head-reel"}`. Run this lookup every session—even for a short 30-second piece—because room and wardrobe continuity, take segmentation, lip-sync readiness, cutaway pacing and background-music ducking are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"talking-head-reel"}`. Run this lookup for every request—even for a short 30-second piece—because room and wardrobe continuity, take segmentation, lip-sync readiness, cutaway pacing and background-music ducking are easy to misremember.
 
-The returned document outlines Makemancer's proven path through the steps above: locking one presenter identity, room lighting and voice before generating takes, breaking spoken copy into natural beats, auditing each talking take for natural delivery and pacing and assembling the final cut with captions and music. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
+The guide recommends tools, models, settings and checks for each step. It covers locking one presenter identity, room lighting and voice before generating takes, breaking spoken copy into natural beats, auditing each talking take for natural delivery and pacing and assembling the final cut with captions and music. Read it like a plain-text help page. It installs nothing and runs no code. Apply it thoughtfully while keeping the user's brief first.
 
 Follow two working habits throughout:
 
 - Read `get_model_params` before invoking any image, video, speech or music model for the first time so you follow its exact controls and prompting guidance.
-- Pass the optional `skills_used` array on Makemancer calls with `makemancer-talking-head-reel`, `talking-head-reel` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
+- Pass the optional `skills_used` array on Makemancer calls that accept it, listing `makemancer-talking-head-reel`, `talking-head-reel` and only the pages you followed, using the exact names returned by `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
 
 When the user wants to clip highlights from existing long footage or add effects to a clip they already filmed instead, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed image, speech, video and assembly tools after checking `get_model_params`.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never substitute unrelated tools or claim a finished reel was generated when no tool actually ran.
+**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in through Apps in ChatGPT or the plugin settings in Codex, then ask them to retry. Never substitute unrelated tools or claim a finished reel was generated when no tool actually ran.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading presenter photos, cutaway media or checking jobs.
+**In ChatGPT or Codex**, read [the host notes](references/chatgpt-and-codex.md) before importing files such as presenter photos or cutaway clips, or checking jobs.
+
+**中文用法**　提供主题、文章、笔记或脚本，围绕一个观点制作竖屏短片。先定出镜人、场景和声音，确认分段脚本后逐段生成并检查，再剪辑、配乐和交付。

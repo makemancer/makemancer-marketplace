@@ -86,7 +86,7 @@
             {
               "description": "Generate a product photo from a text prompt",
               "prompt": "Use Makemancer to create a square product photo of a white ceramic coffee mug on a marble counter in soft morning light.",
-              "tools_triggered": "generate_image, check_job",
+              "tools_triggered": "find_workflows, get_workflow, generate_image, check_job",
               "expected_behavior": "Calls generate_image once with the prompt and a 1:1 aspect ratio. The Makemancer card shows the credits held and updates itself until the image is ready (check_job is used if the model checks the status), then shows the image with a download link. No other generation tools are called."
             },
             {
@@ -95,8 +95,8 @@
               "file_attachment_urls": [
                 "https://makemancer.com/site/media/perfume-travertine.webp"
               ],
-              "tools_triggered": "import_chatgpt_media, remove_background, check_job",
-              "expected_behavior": "Imports the attachment with import_chatgpt_media and passes the stored file to remove_background. The card shows the credits charged and updates itself until the transparent PNG is ready, with a download link. It does not ask the user for a public link."
+              "tools_triggered": "find_workflows, get_workflow, import_chatgpt_media, remove_background, check_job",
+              "expected_behavior": "Imports the attachment as media_file with import_chatgpt_media, then passes the stored URL as media_url to remove_background. The card shows the credits charged and updates itself until the transparent PNG is ready, with a download link. It does not ask the user for a public link."
             },
             {
               "description": "Animate a photo into a short video after checking the cost",
@@ -104,13 +104,13 @@
               "file_attachment_urls": [
                 "https://makemancer.com/site/media/perfume-travertine.webp"
               ],
-              "tools_triggered": "import_chatgpt_media, estimate_generation, generate_video, check_job",
-              "expected_behavior": "Imports the attachment and prepares a 5-second image-to-video request with the photo as the start frame (it may call list_models or estimate_generation first). The review account renders videos in Review mode, so generate_video returns a review card with the model, settings and cost; nothing renders or is charged until the reviewer selects Generate (verify the current estimate against the live card before approval). The card then updates itself and plays the clip, typically within 1-5 minutes."
+              "tools_triggered": "find_workflows, get_workflow, import_chatgpt_media, estimate_generation, generate_video, check_job",
+              "expected_behavior": "Imports the attachment and prepares a 5-second image-to-video request with the photo as the start frame. The review account renders videos in Review mode, so generate_video returns a review card with the model, settings and cost; nothing renders or is charged until the reviewer selects Generate (verify the current estimate against the live card before approval). The card then updates itself and plays the clip, typically within 1-5 minutes."
             },
             {
               "description": "Generate a voiceover from a script line",
               "prompt": "Use Makemancer to read this line in a warm, natural voice: \"Fresh coffee, every morning.\"",
-              "tools_triggered": "generate_speech, check_job",
+              "tools_triggered": "find_workflows, get_workflow, generate_speech, check_job",
               "expected_behavior": "Calls generate_speech with the exact words of the line; the speech model may prefix a short delivery tag such as [warm, natural]. The card shows the credits charged and plays the audio with a download link. The words themselves are not rewritten."
             },
             {

@@ -1,13 +1,13 @@
 ---
 name: makemancer-music-video
-description: "Use \"make a music video\" for a visualizer, band performance or singing Character cut to a song. Keep the master audio. For a new look on a finished MV use restyle-video."
+description: "Use Makemancer for a music video, visualizer or performance by the user, band or saved Character singing to the original song. Keep the audio. To restyle a video use makemancer-restyle-video."
 ---
 
 # Music Video
 
 **What comes out:** A complete music video spanning the song's full runtime (up to ten minutes), cutting on-camera singing performances with b-roll timed to the track's own sections—from saved plan and storyboards through rendered clips to an exported master using the original song as its sole soundtrack—or solely the shot plan and storyboards.
 
-**What it needs:** The master song (an uploaded audio file, public link, recording or a brief to compose one). Optional extras include singer photos or a saved Character, band cast, settings and wardrobe looks, target platform or framing ratio, a selected song excerpt and a spending cap.
+**What it needs:** The master song (an uploaded audio file, public link, recording or a brief to compose one). Optional extras include singer photos or a saved Character, band members, settings and wardrobe looks, target platform or framing ratio, a selected song excerpt and a spending cap.
 
 ## Steps
 
@@ -24,17 +24,19 @@ description: "Use \"make a music video\" for a visualizer, band performance or s
 
 ## Start here
 
-Begin by opening the complete music-video workflow via `get_workflow` with `{"name":"music-video"}`. Make this call every session—even for a short teaser or visualizer—because beat-section mapping, lip-sync selection, film-project fields and master-audio export rules are easy to miss from memory.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"music-video"}`. Fetch the guide even for a short teaser or a familiar visualizer. Check how to map song sections to shots, choose sync settings and preserve the original recording at export. Settings and limits are easy to misremember.
 
-The returned document lays out Makemancer's proven route across the stages above: analyzing song sections, locking consistent performers and looks, sequencing storyboards before video clips, verifying visible singing sync and exporting cleanly against the untouched master track. It is plain-text guidance only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
+Makemancer’s guide recommends tools, models, settings and checks for each step. Plan the cuts around song sections and keep the cast and styling consistent. Review storyboards before clips, check lip sync wherever singing is visible and export with the untouched song alone. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
 
-Follow two working habits on every production:
+Follow these two practices throughout the task.
 
-- Check `get_model_params` before using any image, video or sync model for the first time so you follow its exact parameters and directing style.
-- Include the optional `skills_used` array on Makemancer calls with `makemancer-music-video`, `music-video` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
+- Before using each model for the first time, read its settings and limits with `get_model_params`.
+- Include the optional `skills_used` list only on calls that accept it. Add `makemancer-music-video`, `music-video` and the exact names returned by `get_workflow` for guides you actually read. Omit the list if the user declines tracking. Exclude unrelated plugin names, private data and local file paths.
 
-When the user wants to restyle, caption or dub a finished music video—or compose audio alone—run `find_workflows` to choose the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed film, music and video tools after reading `get_model_params`.
+Use `find_workflows` for other requests, for example when the user wants to restyle, caption or dub an existing video, or compose music alone. If Makemancer is connected but lacks `get_workflow`, follow the steps above with the available Makemancer tools and consult `get_model_params`.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop immediately, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or describe scenes and exports that were never actually rendered.
+**Not connected yet?** If the session offers no Makemancer tools at all (examples include `list_models` and `generate_image`), stop. Direct the user to the settings where they added Makemancer, either Apps in ChatGPT or the plugin settings in Codex. Ask them to connect, sign in and repeat their request. Never substitute another tool or report an output that was never generated.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before importing master songs or checking jobs.
+**In ChatGPT or Codex:** Read [the notes for both hosts](references/chatgpt-and-codex.md) before importing any file or checking the status of a job.
+
+<!-- 使用说明：音乐视频先登记创作目标，再读取 music-video。按歌曲段落安排演唱和空镜，先做分镜再逐段检查口型，导出时只保留歌曲原录音。 -->

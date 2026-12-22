@@ -1,6 +1,6 @@
 ---
 name: makemancer-edit-media
-description: "Use \"cut out the pauses\", \"join these clips\" or \"clean up this recording\" to edit existing video or audio. Trim, reorder, resize, reframe, transcribe, subtitle, extract frames or sync lips to a new voice. Mix music and speech, overlay images or a logo watermark, add an intro or outro and keep the original footage. For automatic highlight selection use create-reels. For a new visual style use restyle-video."
+description: "Use \"cut out the pauses\", \"join these clips\" or \"clean up this recording\" to edit existing video or audio without regeneration. Clean up speech, trim, cut or reorder chosen moments, resize, reframe, transcribe, subtitle, extract frames or sync lips to a voice. Mix speech and music, combine images and clips, burn in a logo watermark or add an intro or outro. Use create-reels to pick highlights, generate-video for new footage and restyle-video for style changes."
 ---
 
 # Edit Existing Media
@@ -21,17 +21,19 @@ description: "Use \"cut out the pauses\", \"join these clips\" or \"clean up thi
 
 ## Start here
 
-Start by loading the full editing guide through `get_workflow` with `{"name":"edit-video"}`. Run this call every session—even for quick trims or audio swaps—because operation order, multi-range rendering and audio mixing options are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"edit-video"}`. Do this even for a quick trim or a routine audio swap. Tool settings and limits are easy to misremember. Check the guide for the limits on multiple ranges, the order of operations and audio mixing settings.
 
-The returned document maps Makemancer's proven route across the steps above: choosing only the needed editing tools, chaining cuts and audio passes in the right sequence, applying verified subtitles and checking duration and sound sync before delivery. It is plain-text guidance only—nothing installs locally and no code executes. Apply it thoughtfully while prioritizing the user's brief.
+The guide recommends Makemancer tools, models and settings for each step and explains what to verify. Select only the operations the edit needs. Order them so the chosen ranges render together in one pass, then add any captions and check the final duration, speech and sound sync. The response is plain text, like a help page. Reading it runs no code and installs nothing. Use your judgment to adapt the advice to the user’s request, which takes priority.
 
-Keep two working habits in place:
+Follow these two practices as you work.
 
-- Check `get_model_params` before using any model for the first time so you follow its exact controls and usage limits.
-- Pass the optional `skills_used` list on Makemancer calls with `makemancer-edit-media`, `edit-video` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never add other plugin names, private details or local paths.
+- Before using each model for the first time, call `get_model_params` and read its input settings, limits and usage guidance.
+- On calls that accept it, include the optional `skills_used` list with `makemancer-edit-media`, `edit-video` and only the guide pages you actually read, using their exact names from `get_workflow`. Omit the list if the user declines tracking. Keep unrelated plugin names, private information and local file paths out of it.
 
-When the user asks to pick highlights automatically or restyle footage, call `find_workflows` to select the right guide. If `get_workflow` is unavailable in this connection, carry out the steps above directly through the exposed editing tools after inspecting `get_model_params`.
+For a different task, use `find_workflows` to locate the relevant Makemancer guide. If `get_workflow` is missing, follow the steps here with the available Makemancer tools and consult `get_model_params` for each model.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or fabricate edited files that were not genuinely rendered.
+**Not connected yet?** If there are no Makemancer tools available (for example, neither `list_models` nor `generate_image` appears), stop. Ask the user to connect Makemancer and sign in through ChatGPT’s Apps settings or the plugin settings in Codex, wherever they added it. Ask them to repeat the request once connected. Never substitute another tool or report a result you did not generate.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before importing media or checking jobs.
+**In ChatGPT or Codex:** Before you import any file or check the status of a job, read the [host instructions for ChatGPT and Codex](references/chatgpt-and-codex.md).
+
+**中文用法**　提供原始音视频和修改要求，可标明多个时间段。按指定顺序一次渲染所选片段，再按需加字幕并检查声画同步，原文件保持不变。

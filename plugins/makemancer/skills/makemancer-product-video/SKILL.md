@@ -1,13 +1,13 @@
 ---
 name: makemancer-product-video
-description: "Use \"spin my product\" for a listing, ad or social reveal from a product photo. Orbit the camera, float the item or add light sweeps and liquid effects. For a creator-led demo use create-ugc-ad."
+description: "Use \"spin my product\" for a listing, ad or social reveal from a product photo. Orbit the camera, float the item or add light sweeps and liquid effects. For a creator-led demo use makemancer-create-ugc-ad."
 ---
 
 # Product Video
 
 **What comes out:** A crisp 5-to-8-second wordless product clip built from one real product photo, showcasing a single focused camera path or visual effect—such as a smooth spin, push-in, floating reveal, light sweep or liquid motion.
 
-**What it needs:** A clear photo of the actual product. Optional extras include preferred camera moves or effects, vertical or widescreen orientation and whether to include ambient sound.
+**What it needs:** A clear photo of the actual product. Optional extras include preferred camera moves or effects, vertical or widescreen orientation and whether to include sound.
 
 ## Steps
 
@@ -20,17 +20,19 @@ description: "Use \"spin my product\" for a listing, ad or social reveal from a 
 
 ## Start here
 
-Start by loading the complete product-video workflow via `get_workflow` with `{"name":"product-video"}`. Run this lookup every session—even for a single turntable spin—because start-frame staging, label preservation, camera-move presets and motion-model selection are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"product-video"}`. Fetch the guide even for a familiar turntable shot. Check the model’s duration limits, which camera settings suit the move and how to stage the opening frame without obscuring the label. Settings and limits are easy to misremember.
 
-The returned document outlines Makemancer's proven route across the steps above: locking exact product geometry and print details in a clean opening still, pairing the right video model to smooth reveals or liquid effects and auditing every clip for warping before delivery. It is plain-text advice only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
+Makemancer’s guide recommends tools, models, settings and checks for each step. Keep the product shape and label accurate in the opening still. Choose one move or effect, such as a push-in or liquid reveal, and inspect each clip for distortion. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
 
-Keep two working habits steady throughout:
+Follow these two practices throughout the task.
 
-- Read `get_model_params` before calling any image or video model for the first time so you follow its exact controls and prompting guidance.
-- Pass the optional `skills_used` array on Makemancer calls with `makemancer-product-video`, `product-video` and any sub-guide paths from `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
+- Before using each model for the first time, read its settings and limits with `get_model_params`.
+- Include the optional `skills_used` list only on calls that accept it. Add `makemancer-product-video`, `product-video` and the exact names returned by `get_workflow` for guides you actually read. Omit the list if the user declines tracking. Exclude unrelated plugin names, private data and local file paths.
 
-When the user wants a creator-led spoken demo, hook variations or a multi-shot spot instead, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed image and video tools after checking `get_model_params`.
+Use `find_workflows` for other requests, for example when the user wants to make a creator-led demo, several hooks or a multi-shot ad. If Makemancer is connected but lacks `get_workflow`, follow the steps above with the available Makemancer tools and consult `get_model_params`.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or claim a product clip was rendered when no tool actually ran.
+**Not connected yet?** If the session offers no Makemancer tools at all (examples include `list_models` and `generate_image`), stop. Direct the user to the settings where they added Makemancer, either Apps in ChatGPT or the plugin settings in Codex. Ask them to connect, sign in and repeat their request. Never substitute another tool or report an output that was never generated.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before uploading product photos or checking jobs.
+**In ChatGPT or Codex:** Read [the notes for both hosts](references/chatgpt-and-codex.md) before importing any file or checking the status of a job.
+
+<!-- 使用说明：商品视频先登记创作目标，再读取 product-video。根据实拍图确定外观和首帧，每条 5 至 8 秒的无台词短片只做一个运镜或特效，逐条检查变形。 -->

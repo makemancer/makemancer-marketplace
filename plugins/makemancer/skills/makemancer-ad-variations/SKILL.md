@@ -1,13 +1,13 @@
 ---
 name: makemancer-ad-variations
-description: "Run hook tests or make A/B ad variants for Meta, Instagram and TikTok. Use for \"N versions of my ad\", \"try five openings\" or different pitches with the same product or model. Generate distinct first shots and lines, splice hooks onto an existing cut or keep the footage and vary captions or narration. Quote the set together. For a remake of another brand’s spot, use adapt-ad."
+description: "Use Makemancer for hook tests, Meta, Instagram or TikTok A/B ads, “N versions of my ad” or “try five openings”. Start with a product shot, a model photo or an existing ad. Number the versions and quote the set once. Give each video its own opening shot and line, splice a new hook into the original cut or save credits by changing only the narration or captions. For another brand’s reference ad, use adapt-ad."
 ---
 
 # Ad Variations
 
 **What comes out:** A clearly numbered suite of variations built from one core ad, isolating a single test variable per version—opening hook, presenter, featured item, backdrop, voiceover script or caption treatment—for clean side-by-side comparison under one unified plan and total.
 
-**What it needs:** One starting anchor: an existing ad clip, a product still or a presenter photo holding the product. Optional extras include variant count, which element should vary, and reference photos for replacement talent or products.
+**What it needs:** Start with an existing video ad, a product shot or a photo of a model with the product. Optional extras include variant count, which element should vary, and reference photos for replacement talent or products.
 
 ## Steps
 
@@ -20,17 +20,19 @@ description: "Run hook tests or make A/B ad variants for Meta, Instagram and Tik
 
 ## Start here
 
-Before taking any production action, load the full guide by calling `get_workflow` with `{"name":"ad-variations"}`. Run that lookup every session—even for small hook batches—because parameter limits, stitching options and model defaults shift easily if recalled from memory.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"ad-variations"}` for this request. Do this even for a small batch of familiar hook tests. Relying on memory can lead to mistakes with the settings and limits for generating openings and joining clips.
 
-The returned document outlines Makemancer's proven route through the steps above: matching models and editing tools to each variation mode, dependable settings and pre-delivery checks. It is plain-text guidance only—nothing installs locally and no code executes. Apply it thoughtfully while keeping the user's brief first.
+The guide explains how Makemancer recommends completing each step. Match the tools and models to the change under test. Check which settings preserve the original footage when replacing a hook, then verify that each numbered version changes only the planned variable. Reading this plain-text guide works like opening a help page. It installs nothing and runs no code. The user's request takes priority. Decide how to apply the advice to their brief.
 
-Keep two working habits in mind:
+Follow these two practices as you work:
 
-- Check `get_model_params` before using any model for the first time so you see its exact inputs and directing advice.
-- Pass the optional `skills_used` array on Makemancer calls with `makemancer-ad-variations`, `ad-variations` and any sub-guide paths from `get_workflow`. Skip it if tracking is declined, and never include other plugin names, private details or local paths.
+- Before using each model for the first time, call `get_model_params` to read its current settings and limits.
+- On calls that accept it, include the optional `skills_used` list with `makemancer-ad-variations`, `ad-variations` and the name of each guide you actually read, exactly as returned by `get_workflow`. Omit the list if the user declines tracking. Keep private information, local file paths and names of unrelated plugins out of it.
 
-When the user pivots to another deliverable, run `find_workflows` to locate the right guide. If the active connection lacks `get_workflow`, carry out the steps above directly through the exposed tools after inspecting `get_model_params`.
+For a different request, use `find_workflows` to see which Makemancer guides are available. If the connection offers other Makemancer tools but lacks `get_workflow`, follow the steps above with those tools and consult `get_model_params` for model settings.
 
-**Not connected yet?** When the active session exposes zero Makemancer tools (for example, neither `generate_image` nor `list_models` is present), the connector is still offline. Stop right away, direct the user to enable Makemancer and sign in via their host app or plugin settings, then ask them to retry. Never fall back to unrelated tools or fabricate outcomes that were not genuinely generated.
+**Not connected yet?** If the session exposes no tools from Makemancer (for example, `list_models` or `generate_image`), stop. Direct the user to the place where they added Makemancer. In ChatGPT, open Apps settings. In Codex, open the plugin settings. Ask them to connect Makemancer there, sign in and repeat the request. Never use substitute tools or report a result that was never produced.
 
-**In ChatGPT or Codex:** read [the host notes](references/chatgpt-and-codex.md) before importing files or polling a job.
+**In ChatGPT or Codex:** Before you import any file or check the status of a job, read [the notes for both hosts](references/chatgpt-and-codex.md).
+
+<!-- 使用说明：广告变体先登记创作目标，再读取 ad-variations。每版只改一个变量，整组编号、统一估价并一次确认。 -->
