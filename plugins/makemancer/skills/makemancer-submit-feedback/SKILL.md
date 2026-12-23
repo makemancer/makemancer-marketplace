@@ -5,7 +5,7 @@ description: "Use “report a bug”, “send feedback” or “check replies”
 
 # Submit Feedback
 
-When a tool accepts `skills_used`, list just the skills and guides you used on that call. Include `makemancer-submit-feedback` and `feedback` as needed. Use `<skill-name>/<relative-guide-path>` for a guide, for example `makemancer-submit-feedback/references/chatgpt-and-codex.md` if you read it. Omit this field if the user opts out or the tool lacks it. Leave out private data, local paths and unrelated plugin names.
+When a tool accepts `skills_used`, list just the skills and guides you used on that call. Include `makemancer-submit-feedback` and `feedback` as needed. Use `<skill-name>/<relative-guide-path>` for a guide, for example `makemancer-submit-feedback/references/chatgpt-and-codex.md` if you read it. Omit this field if the user opts out or the tool lacks it. Never send private data, local paths or unrelated plugin names.
 
 **Not connected yet?** If no Makemancer tools appear, look for `list_models` and `generate_image`. If both are also missing, stop. Have the user connect and sign in under ChatGPT Apps or Codex plugin settings, then ask them to repeat the request. Never switch to a different service or claim you filed a report when you did not.
 
@@ -34,15 +34,15 @@ Offer to relay the user's own feedback or an issue you observed in any of these 
 - The user needs a missing feature, integration, file format or model.
 - The user has praise or other comments about the product.
 
-Keep helping the user with requested edits. If a clip plays but the user dislikes it, that alone does not mean a tool failed. Leave out refund requests. Keep the user’s own meaning in a report. For an issue you saw, check it, explain it and ask if you may send it. Respect a refusal at once.
+Keep helping the user with requested edits. Do not treat subjective dissatisfaction as a technical bug, and do not file refund requests through this channel. If a clip plays cleanly yet misses taste, that alone does not mean a tool failed. Keep the user’s wording. For observed issues, verify, explain and ask before sending; respect a refusal immediately.
 
 ## Charges, improvement and critical issues
 
 Acknowledge what the user found disappointing. Explain that a job that delivers a playable file still costs credits even if the user dislikes the result. Show how a clear report can help the team improve later work. It does not undo the charge or authorize you to try again at the user’s expense.
 
-Use `generation_quality` when a result misses the brief. A link alone does not prove a job worked. Check if the file plays and the job ran. Use `manage_account({ section: "activity" })` to see what was charged or given back. Do not guess from status alone.
+Use `generation_quality` when output misses the creative brief. Do not label failed, corrupted or unplayable files as successful runs merely because a URL exists. Verify playback and run state. Use `manage_account({ section: "activity" })` to confirm actual charges or refunds instead of guessing from status alone.
 
-For a locked account or stalled job, suggest the user email support@makemancer.com with the job ID and a short note. Leave out passwords, private recordings and payment data. Never promise a refund, a fix or a time for a reply. Send mail only at the user’s request.
+For locked accounts or stalled jobs, suggest emailing support@makemancer.com with the job ID and a brief note—omit passwords, private recordings and payment data. Never promise a refund, fix or reply time, and do not send email on the user’s behalf unless asked.
 
 ## Build the report
 

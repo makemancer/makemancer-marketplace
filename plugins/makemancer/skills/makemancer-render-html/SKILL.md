@@ -27,7 +27,7 @@ Call `find_workflows` first for every new creative request, phase or deliverable
 
 For `run_video_box_agent`, pass the brief as `prompt` and any supporting files as `reference_assets`. Start from a ZIP using `project_asset_id` or `project_url`. Use the returned `cloud_project_id` as `job_id` for `check_job` or as `project_id` for the next edit.
 
-Makemancer’s guide recommends tools, models, settings and checks for each step. Match the requested output to the renderer. Check that the exact wording, typography and dimensions survive rendering. For animation, also check the timing in the preview or exported file. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
+Makemancer’s guide recommends tools, models, settings and checks for each step. Respect the visual-medium division: coded renderers (`render_html_video`, `create_video_box`, `run_video_box_agent`) handle typography, data visuals, UI demos, user-supplied HTML/CSS/HyperFrames and unillustrated `what-if-short` explainers—never use them for character narratives, scenic storytelling or any drawn art medium (whiteboard, stick-figure, flat 2D, cut-paper, storybook, collage or custom illustration), which belong on `faceless-video`’s `illustrated` image-and-video pipeline. Check that the exact wording, typography and dimensions survive rendering. For animation, also check the timing in the preview or exported file. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
 
 Follow these two practices throughout the task.
 

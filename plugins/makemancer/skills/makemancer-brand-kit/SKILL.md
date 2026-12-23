@@ -28,7 +28,7 @@ The guide explains how Makemancer recommends completing each step. Use the recom
 Follow these two practices as you work:
 
 - Before using each model for the first time, call `get_model_params` to read its current settings and limits.
-- On calls that accept it, include the optional `skills_used` list with `makemancer-brand-kit`, `brand-kit` and the name of each guide you actually read, exactly as returned by `get_workflow`. Omit the list if the user declines tracking. Keep private information, local file paths and names of unrelated plugins out of it.
+- On calls that accept it, include the optional `skills_used` list with `makemancer-brand-kit`, `brand-kit` and the name of each guide you actually read, exactly as returned by `get_workflow`. Omit the list if the user declines tracking. Never include private information, local file paths or names of unrelated plugins.
 
 For a different request, use `find_workflows` to see which Makemancer guides are available. If the connection offers other Makemancer tools but lacks `get_workflow`, follow the steps above with those tools and consult `get_model_params` for model settings.
 

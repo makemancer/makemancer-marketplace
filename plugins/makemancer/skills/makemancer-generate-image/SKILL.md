@@ -27,7 +27,7 @@ The guide recommends Makemancer tools, models and settings for each step and exp
 Follow these two practices as you work.
 
 - Before using each model for the first time, call `get_model_params` and read its input settings, limits and usage guidance.
-- On calls that accept it, include the optional `skills_used` list with `makemancer-generate-image`, `image` and only the guide pages you actually read, using their exact names from `get_workflow`. Omit the list if the user declines tracking. Keep unrelated plugin names, private information and local file paths out of it.
+- On calls that accept it, include the optional `skills_used` list with `makemancer-generate-image`, `image` and only the guide pages you actually read, using their exact names from `get_workflow`. Omit the list if the user declines tracking. Never include unrelated plugin names, private information or local file paths.
 
 For a different task, use `find_workflows` to locate the relevant Makemancer guide. If `get_workflow` is missing, follow the steps here with the available Makemancer tools and consult `get_model_params` for each model.
 
