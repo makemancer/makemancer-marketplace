@@ -6,9 +6,9 @@ ChatGPT, Codex and Claude share one Makemancer workspace. These notes cover host
 
 Choose the upload route by file location, and reuse the returned library ID or permanent URL in every later call (including logos and archives).
 
-- **ChatGPT** — For files pasted, attached or generated in chat, call `import_chatgpt_media` once per file with `media_file`. Ask for the file again if `media_file.download_url` or `media_file.file_id` is absent. Never call `get_upload_url` for ChatGPT attachments; that sandbox cannot reach the upload host.
-- **Local CLI** — When Codex or Claude Code reads local files and sends HTTP requests, call `get_upload_url` with the file kind in `type` and its MIME type in `content_type`. PUT the bytes with the exact returned headers. Only after a 2xx response, pass the issued `asset_id` to `confirm_upload`.
-- **Device picker** — Call `import_media` only when the user must pick device files, then wait for returned assets. Skip it for files in chat or on disk.
+- **ChatGPT** — For files pasted, attached or generated in this turn, call `import_chatgpt_media` with `media_file`. When native binding is missing (including ChatGPT Library, Project or /mnt/data/ files), call `import_media` to open the browser upload picker or ask the user to re-attach in chat. Never call `get_upload_url` in ChatGPT; its offline sandbox cannot reach upload hosts.
+- **Local CLI** — Only on Codex or Claude Code with outbound HTTP access, call `get_upload_url` (`type`, `content_type`), PUT bytes with exact headers, then call `confirm_upload` on 2xx.
+- **Device picker** — Call `import_media` for device picks or when ChatGPT native binding fails; skip it when `import_chatgpt_media` or local CLI PUT applies.
 - **Public HTTPS** — Pass direct links to the tool or save via `upload_asset`. Never pass local paths, private attachment links or expiring ChatGPT links to `upload_asset`. For social links, run `upload_asset` and follow its job; stop on failure.
 
 Only your own PUT needs `confirm_upload`; other routes register automatically. For voice samples, get consent first, set `purpose` to `voice_clone`, keep the private ID and never share samples or signed URLs.
