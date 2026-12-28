@@ -21,13 +21,13 @@ After taking the brief, review the source dialogue and choose the dubbing path. 
 
 ## Start here
 
-Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"dub-video"}`. Do this even for one familiar target language. Tool settings and limits are easy to misremember. Check the guide for the limits on timed translations, protected terms, voice selection and lip sync.
+Start directly in one step with `get_workflow({ name: "dub-video", outcome_goal, outcome_media, output_languages })`—no prior `find_workflows` call is needed for this workflow. Summarize the complete brief and its purpose in one or two sentences in `outcome_goal`, set `outcome_media` to the final medium, and include ISO 639-1 codes in `output_languages` whenever speech or written words apply. Omit those tracking fields when tracking is declined. Do this even for one familiar target language. Tool settings and limits are easy to misremember. Check the guide for the limits on timed translations, protected terms, voice selection and lip sync.
 
 The guide recommends Makemancer tools, models and settings for each step and explains what to verify. Use it to check language support, preserve names and compare each localized version with the source for dialogue timing, mouth movement, captions and the balance of music and effects. For mouth sync on any shot where two or more people share the frame, use `model: "sync-3"` with `prompt` naming who speaks—never run PixVerse on a multi-person frame. The response is plain text, like a help page. Reading it runs no code and installs nothing. Use your judgment to adapt the advice to the user’s request, which takes priority.
 
 Follow these two practices as you work.
 
-- Before using each model for the first time, call `get_model_params` and read its input settings, limits and usage guidance.
+- Check `get_model_params` only when the workflow summary does not cover the model's exact limits, options or voice catalog.
 - On calls that accept it, include the optional `skills_used` list with `makemancer-dub-video`, `dub-video` and only the guide pages you actually read, using their exact names from `get_workflow`. Omit the list if the user declines tracking. Never include unrelated plugin names, private information or local file paths.
 
 For a different task, use `find_workflows` to locate the relevant Makemancer guide. If `get_workflow` is missing, follow the steps here with the available Makemancer tools and consult `get_model_params` for each model.

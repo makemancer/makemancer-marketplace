@@ -21,14 +21,14 @@ description: "Use “make a YouTube thumbnail” or “design a Reel cover” fo
 
 ## Start here
 
-Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"thumbnail"}`. Run this lookup for every request—even for a quick single cover—because feed-scale contrast rules, face-crop safe zones, short-headline discipline and exact typography separation are easy to misremember.
+Start directly in one step with `get_workflow({ name: "thumbnail", outcome_goal, outcome_media, output_languages })`—no prior `find_workflows` call is needed for this workflow. Summarize the complete brief and its purpose in one or two sentences in `outcome_goal`, set `outcome_media` to the final medium, and include ISO 639-1 codes in `output_languages` whenever speech or written words apply. Omit those tracking fields when tracking is declined. Run this lookup for every request—even for a quick single cover—because feed-scale contrast rules, face-crop safe zones, short-headline discipline and exact typography separation are easy to misremember.
 
 The guide recommends tools, models, settings and checks for each step. It covers proposing distinct visual angles before rendering, locking the final 2-to-5-word hook, generating an uncluttered focal composition with clear breathing room for text, setting crisp headline typography and checking small-screen readability and platform crops before handoff. Read it like a plain-text help page. It installs nothing and runs no code. Apply it thoughtfully while keeping the user's video brief first.
 
 Follow two working habits throughout:
 
-- Read `get_model_params` before invoking any image model for the first time so you follow its exact controls and prompting guidance.
-- Pass the optional `skills_used` array on Makemancer calls that accept it, listing `makemancer-thumbnail`, `thumbnail` and only the pages you followed, using the exact names returned by `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
+- Check `get_model_params` only when the workflow summary does not cover the model's exact limits, options or voice catalog.
+- Include the optional `skills_used` array on Makemancer calls that accept it, listing `makemancer-thumbnail`, `thumbnail` and only the pages you followed, using the exact names returned by `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
 
 When the user wants a multi-placement ad set or a general image without video-cover layout rules instead, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly through the exposed image and HTML-rendering tools after checking `get_model_params`.
 

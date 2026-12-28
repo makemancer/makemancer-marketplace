@@ -13,7 +13,7 @@ Use one `submit_feedback` call per issue. It cannot edit or make media or grant 
 
 Offer to report a specific quality issue even on the first try. Say what you would send and ask first. A complaint, a draft review or a request to edit the result gives no permission to submit.
 
-For new creative work, call `find_workflows` (`outcome_goal`, `outcome_media`, `output_languages`) unless tracking is declined, then `get_workflow`. For feedback alone, call `get_workflow` with `{"name":"feedback"}`. Consent still applies.
+For feedback alone, call `get_workflow({ name: "feedback" })` directly (no creative fields needed; consent still applies). For known creative workflows, call `get_workflow({ name, outcome_goal, outcome_media, output_languages })` directly (omit tracking if declined); use `find_workflows` only for vague requests.
 
 ## Steps
 
@@ -57,7 +57,7 @@ Use these fields to match the report schema.
 - `message` — State the issue and impact.
 - `attemptedTask` — What the user tried to do.
 - `toolName` — The exact MCP tool name if known.
-- `relatedIds` — Up to 20 IDs. For `generation_quality`, include the Makemancer `job_id` or generated `asset_id` whenever available (never pass uploaded, social-imported, or external IDs).
+- `relatedIds` — Up to 20 IDs. For `generation_quality`, include the Makemancer `job_id` or generated `asset_id` whenever available (never include uploaded, social-imported, or external IDs).
 - `wants_response` — True only if asked.
 
 Check for a pending draft before filing a `bug`. Use `billing` for charge or balance errors. Report `generation_quality` only for outputs genuinely generated or rendered by Makemancer tools—never uploaded, social-imported, external, or host-sandbox files (use `missing_feature` or `confusing`).
@@ -70,8 +70,8 @@ Call `submit_feedback` once per approved issue. Give its category and `feedback_
 
 ## Manage existing threads
 
-- Use `list_my_feedback` with `unread_only: true` for new replies. Keep filters when passing `next_cursor` as `cursor`. Opening a `feedback_id` marks replies read.
-- For approved updates, pass `feedback_id` and `message` to `update_my_feedback`. Omit `request_response` to keep preferences. Ask before reopening a closed issue in a new thread.
-- On explicit request, confirm the thread and pass `feedback_id` and `confirm: true` to `delete_my_feedback`. This hides it and stops pending mail. Support keeps a record. Sent mail stays sent.
+- Use `list_my_feedback` (`unread_only: true` for new replies; keep filters with `next_cursor` as `cursor`). Opening a `feedback_id` marks replies read.
+- For approved updates, supply `feedback_id` and `message` to `update_my_feedback` (omit `request_response` to keep preferences; ask before reopening closed threads).
+- On explicit request, confirm and supply `feedback_id` and `confirm: true` to `delete_my_feedback` to hide it and stop pending mail (support retains a record).
 
 **In ChatGPT or Codex**, read [the host notes](references/chatgpt-and-codex.md) before you import files, check jobs or account activity, or open Studio.

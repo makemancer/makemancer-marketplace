@@ -20,13 +20,13 @@ description: "Use \"write a song\" for lyrics, vocals, a jingle, instrumental or
 
 ## Start here
 
-Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"music"}`. Do this even for a short background cue. Tool settings and limits are easy to misremember. Check the guide for track length limits, lyric settings and how each model handles reference material.
+Start directly in one step with `get_workflow({ name: "music", outcome_goal, outcome_media, output_languages })`—no prior `find_workflows` call is needed for this workflow. Summarize the complete brief and its purpose in one or two sentences in `outcome_goal`, set `outcome_media` to the final medium, and include ISO 639-1 codes in `output_languages` whenever speech or written words apply. Omit those tracking fields when tracking is declined. Do this even for a short background cue. Tool settings and limits are easy to misremember. Check the guide for track length limits, lyric settings and how each model handles reference material.
 
 The guide recommends Makemancer tools, models and settings for each step and explains what to verify. Choose a new composition or an edit, then check which features Lyria, Mureka, ElevenLabs Music and MiniMax Music support. Check the lyrics and timing, confirm consent before using a cloned singing voice with Mureka and listen for mix problems before handing over the track. The response is plain text, like a help page. Reading it runs no code and installs nothing. Use your judgment to adapt the advice to the user’s request, which takes priority.
 
 Follow these two practices as you work.
 
-- Before using each model for the first time, call `get_model_params` and read its input settings, limits and usage guidance.
+- Check `get_model_params` only when the workflow summary does not cover the model's exact limits, options or voice catalog.
 - On calls that accept it, include the optional `skills_used` list with `makemancer-generate-music`, `music` and only the guide pages you actually read, using their exact names from `get_workflow`. Omit the list if the user declines tracking. Never include unrelated plugin names, private information or local file paths.
 
 For a different task, use `find_workflows` to locate the relevant Makemancer guide. If `get_workflow` is missing, follow the steps here with the available Makemancer tools and consult `get_model_params` for each model.

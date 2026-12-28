@@ -21,7 +21,7 @@ description: "Use \"make this clip look like anime\", \"turn day into night\" or
 
 ## Start here
 
-Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"restyle-video"}`. Fetch the guide even for a short clip or a lighting preset you know well. Check the duration and reference image limits, which settings control the look and when to restore the original soundtrack. Settings and limits are easy to misremember.
+Start directly in one step with `get_workflow({ name: "restyle-video", outcome_goal, outcome_media, output_languages })`—no prior `find_workflows` call is needed for this workflow. Summarize the complete brief and its purpose in one or two sentences in `outcome_goal`, set `outcome_media` to the final medium, and include ISO 639-1 codes in `output_languages` whenever speech or written words apply. Omit those tracking fields when tracking is declined. Fetch the guide even for a short clip or a lighting preset you know well. Check the duration and reference image limits, which settings control the look and when to restore the original soundtrack. Settings and limits are easy to misremember.
 
 When editing portrait footage with image references, Gemini Omni Flash forces a 16:9 crop. To keep 9:16, suggest `video/seedance-2.5-flash` if it supports the clip. Confirm any model switch. Accept a landscape crop only on explicit request. Reserve 360p for drafts.
 
@@ -29,7 +29,7 @@ Makemancer’s guide recommends tools, models, settings and checks for each step
 
 Follow these two practices throughout the task.
 
-- Before using each model for the first time, read its settings and limits with `get_model_params`.
+- Check `get_model_params` only when the workflow summary does not cover the model's exact limits, options or voice catalog.
 - Include the optional `skills_used` list only on calls that accept it. Add `makemancer-restyle-video`, `restyle-video` and the exact names returned by `get_workflow` for guides you actually read. Omit the list if the user declines tracking. Exclude unrelated plugin names, private data and local file paths.
 
 Use `find_workflows` for other requests, for example when the user wants to create new visuals for a song, trim footage or dub speech. If Makemancer is connected but lacks `get_workflow`, follow the steps above with the available Makemancer tools and consult `get_model_params`.
@@ -38,4 +38,4 @@ Use `find_workflows` for other requests, for example when the user wants to crea
 
 **In ChatGPT or Codex:** Read [the notes for both hosts](references/chatgpt-and-codex.md) before importing any file or checking the status of a job.
 
-<!-- 使用说明：视频改风格或重新布光先登记创作目标，再读取 restyle-video。确认方案后编辑，恢复原声并对照原片检查动作、运镜、构图和时长。 -->
+<!-- 使用说明：视频改风格或重新布光一步直调 get_workflow 读取 restyle-video。确认方案后编辑，恢复原声并对照原片检查动作、运镜、构图和时长。 -->
