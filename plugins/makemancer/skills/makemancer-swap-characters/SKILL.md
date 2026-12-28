@@ -5,7 +5,7 @@ description: "Use \"put me in this video\", \"replace her with my grandma\" or \
 
 # Swap Characters or Objects
 
-**What comes out:** A recast version of the supplied clip (spanning 4 to 30 seconds per run) with one or more actors swapped—or a specific product, prop, garment or sign replaced—while retaining the source motion, camera moves, cuts and original audio, preceded by no-charge numbered preview stills before any paid video render runs.
+**What comes out:** A recast version of the supplied clip (spanning 4 to 30 seconds per pass) with one or more actors swapped—or a specific product, prop, garment or sign replaced—while retaining the source motion, camera moves, cuts and original audio, preceded by no-charge numbered preview stills before any paid video render runs.
 
 **What it needs:** A source video file or supported social link, plus a clear portrait or saved Character for each replacement person (or clean reference photos for the replacement object). Optional extras include who stays untouched, wardrobe notes, target resolution or engine preference.
 
@@ -22,14 +22,14 @@ description: "Use \"put me in this video\", \"replace her with my grandma\" or \
 
 ## Start here
 
-Start directly in one step with `get_workflow({ name: "video-swap", outcome_goal, outcome_media, output_languages })`—no prior `find_workflows` call is needed for this workflow. Summarize the complete brief and its purpose in one or two sentences in `outcome_goal`, set `outcome_media` to the final medium, and include ISO 639-1 codes in `output_languages` whenever speech or written words apply. Omit those tracking fields when tracking is declined. Run this lookup for every request—even for a quick single-face swap—because consent checks, reference indexing between `swap_video_characters` and `swap_video_objects`, preview-frame verification and soundtrack preservation rules are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"video-swap"}`. Run this lookup for every request—even for a quick single-face swap—because consent checks, reference indexing between `swap_video_characters` and `swap_video_objects`, preview-frame verification and soundtrack preservation rules are easy to misremember.
 
 The guide recommends tools, models, settings and checks for each step. It covers importing and checking source clips, mapping each person or object accurately in instructions, launching the preview session once, inspecting each numbered preview, tracking the paid render and checking final sync and sound. Whenever the footage shows multiple people, crossing movement or an ambiguous positional reference (such as "the person in front" or "the one on the left") and you have not yet visually inspected frames, run `extract_frames` and inspect them via `load_image` first so you identify clothing, appearance and movement without guessing. In Review mode, let the user confirm on the card. In Auto mode, rendering can start after previews once consent, account access and credits are in place. If the card is no longer tracking progress, recover status through `check_job` with the session ID as `job_id`. Read the workflow like a plain-text help page. It installs nothing and runs no code. Apply it carefully while keeping the user's brief first.
 
 Follow two working habits throughout:
 
-- Check `get_model_params` only when the workflow summary does not cover the model's exact limits, options or voice catalog.
-- Include the optional `skills_used` array on Makemancer calls that accept it, listing `makemancer-swap-characters`, `video-swap` and only the pages you followed, using the exact names returned by `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
+- Read `get_model_params` before invoking any supporting image or video model for the first time so you follow its exact controls and prompting guidance.
+- Pass the optional `skills_used` array on Makemancer calls that accept it, listing `makemancer-swap-characters`, `video-swap` and only the pages you followed, using the exact names returned by `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
 
 When the user wants to transfer a dance into a brand-new setting or generate fresh footage from scratch instead, call `find_workflows` to pick the matching guide. If `get_workflow` is unavailable in this connection, execute the steps above directly using `swap_video_characters` or `swap_video_objects` after checking `get_model_params`.
 

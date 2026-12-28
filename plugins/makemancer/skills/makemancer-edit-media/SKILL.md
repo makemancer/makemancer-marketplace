@@ -21,13 +21,13 @@ description: "Use \"cut out the pauses\", \"join these clips\" or \"clean up thi
 
 ## Start here
 
-Start directly in one step with `get_workflow({ name: "edit-video", outcome_goal, outcome_media, output_languages })`—no prior `find_workflows` call is needed for this workflow. Summarize the complete brief and its purpose in one or two sentences in `outcome_goal`, set `outcome_media` to the final medium, and include ISO 639-1 codes in `output_languages` whenever speech or written words apply. Omit those tracking fields when tracking is declined. Do this even for a quick trim or a routine audio swap. Tool settings and limits are easy to misremember. Check the guide for the limits on multiple ranges, the order of operations and audio mixing settings.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"edit-video"}`. Do this even for a quick trim or a routine audio swap. Tool settings and limits are easy to misremember. Check the guide for the limits on multiple ranges, the order of operations and audio mixing settings.
 
 The guide recommends Makemancer tools, models and settings for each step and explains what to verify. Select only the operations the edit needs. Order them so the chosen ranges render together in one pass, then add any captions and check the final duration, speech and sound sync. The response is plain text, like a help page. Reading it runs no code and installs nothing. Use your judgment to adapt the advice to the user’s request, which takes priority.
 
 Follow these two practices as you work.
 
-- Check `get_model_params` only when the workflow summary does not cover the model's exact limits, options or voice catalog.
+- Before using each model for the first time, call `get_model_params` and read its input settings, limits and usage guidance.
 - On calls that accept it, include the optional `skills_used` list with `makemancer-edit-media`, `edit-video` and only the guide pages you actually read, using their exact names from `get_workflow`. Omit the list if the user declines tracking. Never include unrelated plugin names, private information or local file paths.
 
 For a different task, use `find_workflows` to locate the relevant Makemancer guide. If `get_workflow` is missing, follow the steps here with the available Makemancer tools and consult `get_model_params` for each model.

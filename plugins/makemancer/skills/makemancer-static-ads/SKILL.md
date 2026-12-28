@@ -22,13 +22,13 @@ description: "Use \"design a still ad\" for Meta, Instagram or display. Draw on 
 
 ## Start here
 
-Start directly in one step with `get_workflow({ name: "static-ads", outcome_goal, outcome_media, output_languages })`—no prior `find_workflows` call is needed for this workflow. Summarize the complete brief and its purpose in one or two sentences in `outcome_goal`, set `outcome_media` to the final medium, and include ISO 639-1 codes in `output_languages` whenever speech or written words apply. Omit those tracking fields when tracking is declined. Make this call for every request—even for a single banner or quick resize—because placement aspect rules, verified-claim drafting, text-safe visual generation and pixel-accurate typesetting checks are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"static-ads"}`. Make this call for every request—even for a single banner or quick resize—because placement aspect rules, verified-claim drafting, text-safe visual generation and pixel-accurate typesetting checks are easy to misremember.
 
 The guide recommends tools, models, settings and checks for each step. It covers choosing fresh batch creation versus placement adaptation, locking verified headlines and variants before spending credits, pairing clean background imagery with crisp typography and checking every placement for legibility and safe margins. Read it like a plain-text help page. It installs nothing and runs no code. Apply it thoughtfully while keeping the user's campaign brief first.
 
 Follow two working habits on every campaign:
 
-- Check `get_model_params` only when the workflow summary does not cover the model's exact limits, options or voice catalog.
+- Read `get_model_params` before invoking any image model for the first time so you follow its exact dimensions, controls and prompting guidance.
 - Include the optional `skills_used` array on Makemancer calls that accept it, listing `makemancer-static-ads`, `static-ads` and only the pages you followed, using the exact names returned by `get_workflow`. Skip it when tracking is declined, and never send other plugin names, private details or local paths.
 
 When the user wants video hook tests, a product photoshoot or a YouTube thumbnail instead, call `find_workflows` to locate the matching guide. If `get_workflow` is unavailable in this connection, follow the steps above directly using the exposed image and HTML-rendering tools after checking `get_model_params`.

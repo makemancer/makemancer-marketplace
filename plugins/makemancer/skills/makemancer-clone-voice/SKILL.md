@@ -20,13 +20,13 @@ description: "Use \"clone my voice\" to record or privately upload a sample with
 
 ## Start here
 
-Start directly in one step with `get_workflow({ name: "voice-clone", outcome_goal, outcome_media, output_languages })`—no prior `find_workflows` call is needed for this workflow. Summarize the complete brief and its purpose in one or two sentences in `outcome_goal`, set `outcome_media` to the final medium, and include ISO 639-1 codes in `output_languages` whenever speech or written words apply. Omit those tracking fields when tracking is declined. Do this even for a short audition of an existing voice. Relying on memory can lead to mistakes with the consent requirements, private upload settings and sample limits.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"voice-clone"}` for this request. Do this even for a short audition of an existing voice. Relying on memory can lead to mistakes with the consent requirements, private upload settings and sample limits.
 
 The guide explains how Makemancer recommends completing each step. Check which tools, models and settings support private recording or upload, how to verify consent and how to audition the voice saved on a Character. Follow the separate singing workflow for Mureka vocals. Reading this plain-text guide works like opening a help page. It installs nothing and runs no code. The user's request takes priority. Decide how to apply the advice to their brief.
 
 Follow these two practices as you work:
 
-- Check `get_model_params` only when the workflow summary does not cover the model's exact limits, options or voice catalog.
+- Before using each model for the first time, call `get_model_params` to read its current settings and limits.
 - On calls that accept it, include the optional `skills_used` list with `makemancer-clone-voice`, `voice-clone` and the name of each guide you actually read, exactly as returned by `get_workflow`. Omit the list if the user declines tracking. Keep private information, local file paths and names of unrelated plugins out of it.
 
 For a different request, use `find_workflows` to see which Makemancer guides are available. If the connection offers other Makemancer tools but lacks `get_workflow`, follow the steps above with those tools and consult `get_model_params` for model settings.
@@ -35,4 +35,4 @@ For a different request, use `find_workflows` to see which Makemancer guides are
 
 **In ChatGPT or Codex:** Before you import any file or check the status of a job, read [the notes for both hosts](references/chatgpt-and-codex.md).
 
-<!-- 使用说明：语音克隆一步直调 get_workflow 读取 voice-clone，取得说话人明确授权后私密录音或上传，试听后复用。歌声另走 singing-voice。 -->
+<!-- 使用说明：语音克隆先登记创作目标，再读取 voice-clone，取得说话人明确授权后私密录音或上传，试听后复用。歌声另走 singing-voice。 -->

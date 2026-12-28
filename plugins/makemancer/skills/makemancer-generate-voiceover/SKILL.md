@@ -20,13 +20,13 @@ description: "Use Makemancer for speech, dialogue and narration such as “read 
 
 ## Start here
 
-Start directly in one step with `get_workflow({ name: "voiceover", outcome_goal, outcome_media, output_languages })`—no prior `find_workflows` call is needed for this workflow. Summarize the complete brief and its purpose in one or two sentences in `outcome_goal`, set `outcome_media` to the final medium, and include ISO 639-1 codes in `output_languages` whenever speech or written words apply. Omit those tracking fields when tracking is declined. Fetch the guide even for a single familiar line. Speech engines differ in their pacing controls, pronunciation options and speaker limits. Consult the current settings before preparing dialogue so you can cast each part with a compatible voice.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"voiceover"}`. Fetch the guide even for a single familiar line. Speech engines differ in their pacing controls, pronunciation options and speaker limits. Consult the current settings before preparing dialogue so you can cast each part with a compatible voice.
 
 Makemancer’s guide recommends tools, models, settings and checks for each step. Match the accent to a stock voice or audition a new one in Voice Studio. Check names, acronyms and pacing before handing over the take. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
 
 Follow these two practices throughout the task.
 
-- Check `get_model_params` only when the workflow summary does not cover the model's exact limits, options or voice catalog.
+- Before using each model for the first time, read its settings and limits with `get_model_params`.
 - Include the optional `skills_used` list only on calls that accept it. Add `makemancer-generate-voiceover`, `voiceover` and the exact names returned by `get_workflow` for guides you actually read. Omit the list if the user declines tracking. Exclude unrelated plugin names, private data and local file paths.
 
 Use `find_workflows` for other requests, for example when the user wants to clone a voice with the speaker’s consent or work with a different audio format. If Makemancer is connected but lacks `get_workflow`, follow the steps above with the available Makemancer tools and consult `get_model_params`.
@@ -35,4 +35,4 @@ Use `find_workflows` for other requests, for example when the user wants to clon
 
 **In ChatGPT or Codex:** Read [the notes for both hosts](references/chatgpt-and-codex.md) before importing a file, handling a Voice Studio card or checking job status.
 
-<!-- 使用说明：配音一步直调 get_workflow 读取 voiceover。选好声音再准备台词，生成后检查读音和节奏。经本人授权的录音克隆另走 voice-clone。 -->
+<!-- 使用说明：配音先登记创作目标，再读取 voiceover。选好声音再准备台词，生成后检查读音和节奏。经本人授权的录音克隆另走 voice-clone。 -->

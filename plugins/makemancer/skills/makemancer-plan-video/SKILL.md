@@ -23,13 +23,13 @@ description: "Use Makemancer for “storyboard this”, “write the script” o
 
 ## Start here
 
-Start directly in one step with `get_workflow({ name: "film", outcome_goal, outcome_media, output_languages })`—no prior `find_workflows` call is needed for this workflow. Summarize the complete brief and its purpose in one or two sentences in `outcome_goal`, set `outcome_media` to the final medium, and include ISO 639-1 codes in `output_languages` whenever speech or written words apply. Omit those tracking fields when tracking is declined. Fetch the guide even for a short storyboard in a familiar format. Verify which project fields and continuity references to save, how to lay out frames and where planning ends. Settings and limits are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"film"}`. Fetch the guide even for a short storyboard in a familiar format. Verify which project fields and continuity references to save, how to lay out frames and where planning ends. Settings and limits are easy to misremember.
 
 Makemancer’s guide recommends tools, models, settings and checks for each step. Write the scenes and dialogue, match Characters, locations and voices across shots, and save the plan. Show it to the user and prepare clean storyboard references. Steps 6 through 9 cover later production. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
 
 Follow these two practices throughout the task.
 
-- Check `get_model_params` only when the workflow summary does not cover the model's exact limits, options or voice catalog.
+- Before using each model for the first time, read its settings and limits with `get_model_params`.
 - Include the optional `skills_used` list only on calls that accept it. Add `makemancer-plan-video`, `film` and the exact names returned by `get_workflow` for guides you actually read. Omit the list if the user declines tracking. Exclude unrelated plugin names, private data and local file paths.
 
 Stop at the plan-only point in the film guide. Deliver the script, shot list and storyboard without generating any video clips.
@@ -40,4 +40,4 @@ Use `find_workflows` for other requests, for example when the user wants to make
 
 **In ChatGPT or Codex:** Read [the notes for both hosts](references/chatgpt-and-codex.md) before importing any file or checking the status of a job.
 
-<!-- 使用说明：视频策划一步直调 get_workflow 读取 film。保存并展示剧本和镜头清单，完成分镜后按指南停止，不生成视频片段或导出成片。 -->
+<!-- 使用说明：视频策划先登记创作目标，再读取 film。保存并展示剧本和镜头清单，完成分镜后按指南停止，不生成视频片段或导出成片。 -->

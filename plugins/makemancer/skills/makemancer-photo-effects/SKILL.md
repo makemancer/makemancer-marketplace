@@ -20,13 +20,13 @@ Compare the face in the opening frame with the portrait before animating it.
 
 ## Start here
 
-Start directly in one step with `get_workflow({ name: "photo-effects", outcome_goal, outcome_media, output_languages })`—no prior `find_workflows` call is needed for this workflow. Summarize the complete brief and its purpose in one or two sentences in `outcome_goal`, set `outcome_media` to the final medium, and include ISO 639-1 codes in `output_languages` whenever speech or written words apply. Omit those tracking fields when tracking is declined. Fetch the guide even for a single holiday filter you know well. Check the limits on clip length, the preset’s image and motion settings and the likeness of the face in the starting frame. Settings and limits are easy to misremember.
+Call `find_workflows` first for every new creative request, phase or deliverable, even when the workflow is already named. Describe the full brief and its purpose in `outcome_goal`, the finished medium in `outcome_media` and any spoken or written languages in `output_languages` (ISO 639-1). Omit these fields if tracking is declined. Then call `get_workflow` with `{"name":"photo-effects"}`. Fetch the guide even for a single holiday filter you know well. Check the limits on clip length, the preset’s image and motion settings and the likeness of the face in the starting frame. Settings and limits are easy to misremember.
 
 Makemancer’s guide recommends tools, models, settings and checks for each step. Check consent and portrait clarity, then compare the face in the opening frame with the photo. Animate the selected effect and check that the person remains recognizable throughout the clip. The guide is a plain-text help page. Reading it installs nothing and runs no code. Treat it as advice and decide how to apply it according to the user’s request, which takes priority.
 
 Follow these two practices throughout the task.
 
-- Check `get_model_params` only when the workflow summary does not cover the model's exact limits, options or voice catalog.
+- Before using each model for the first time, read its settings and limits with `get_model_params`.
 - Include the optional `skills_used` list only on calls that accept it. Add `makemancer-photo-effects`, `photo-effects` and the exact names returned by `get_workflow` for guides you actually read. Omit the list if the user declines tracking. Exclude unrelated plugin names, private data and local file paths.
 
 Use `find_workflows` for other requests, for example when the user wants to direct a custom camera move or stage a scene beyond the portrait presets. If Makemancer is connected but lacks `get_workflow`, follow the steps above with the available Makemancer tools and consult `get_model_params`.
@@ -35,4 +35,4 @@ Use `find_workflows` for other requests, for example when the user wants to dire
 
 **In ChatGPT or Codex:** Read [the notes for both hosts](references/chatgpt-and-codex.md) before importing any file or checking the status of a job.
 
-<!-- 使用说明：照片特效一步直调 get_workflow 读取 photo-effects。只用本人或已同意的成年人的清晰照片，首帧核对相貌后再生成 6 至 8 秒竖屏视频。 -->
+<!-- 使用说明：照片特效先登记创作目标，再读取 photo-effects。只用本人或已同意的成年人的清晰照片，首帧核对相貌后再生成 6 至 8 秒竖屏视频。 -->

@@ -4,21 +4,21 @@ ChatGPT, Codex and Claude share one Makemancer workspace. These notes cover host
 
 ## Attachments and imports
 
-Choose the upload route by file location, and reuse the returned library ID or permanent URL in later calls (including logos and archives).
+Choose the upload route by file location, and reuse the returned library ID or permanent URL in every later call (including logos and archives).
 
-- **ChatGPT** — For pasted, attached or turn-generated files, call `import_chatgpt_media` with `media_file`. When native binding is missing (ChatGPT Library, Project or `/mnt/data/`), call `import_media` or ask to re-attach. Never call `get_upload_url` in ChatGPT.
-- **Local CLI** — On Codex or Claude Code with outbound HTTP, call `get_upload_url` (`type`, `content_type`), PUT bytes with exact headers, then call `confirm_upload` on 2xx.
-- **Device picker** — Call `import_media` for device picks or when ChatGPT native binding fails; skip it when `import_chatgpt_media` or CLI PUT applies.
-- **Public HTTPS** — Send direct links or save via `upload_asset`. Never send local paths, private or expiring ChatGPT links to `upload_asset`. For social links, run `upload_asset` and follow its job.
+- **ChatGPT** — For files pasted, attached or generated in this turn, call `import_chatgpt_media` with `media_file`. When native binding is missing (including ChatGPT Library, Project or /mnt/data/ files), call `import_media` to open the browser upload picker or ask the user to re-attach in chat. Never call `get_upload_url` in ChatGPT; its offline sandbox cannot reach upload hosts.
+- **Local CLI** — Only on Codex or Claude Code with outbound HTTP access, call `get_upload_url` (`type`, `content_type`), PUT bytes with exact headers, then call `confirm_upload` on 2xx.
+- **Device picker** — Call `import_media` for device picks or when ChatGPT native binding fails; skip it when `import_chatgpt_media` or local CLI PUT applies.
+- **Public HTTPS** — Pass direct links to the tool or save via `upload_asset`. Never pass local paths, private attachment links or expiring ChatGPT links to `upload_asset`. For social links, run `upload_asset` and follow its job; stop on failure.
 
-Only your own PUT needs `confirm_upload`. For voice samples, get consent first, set `purpose` to `voice_clone`, keep the private ID and never share samples or signed URLs.
+Only your own PUT needs `confirm_upload`; other routes register automatically. For voice samples, get consent first, set `purpose` to `voice_clone`, keep the private ID and never share samples or signed URLs.
 
 ## Tools and jobs
 
-- Call only Makemancer tools exposed here without hunting for missing ones. For known or skill-named tasks, call `get_workflow({ name, outcome_goal, outcome_media, output_languages })` directly in one step (omit tracking fields if declined). Use `find_workflows` only for vague, cross-category or saved workflows.
-- Check `get_model_params` only when the workflow summary does not cover a model's exact limits, options or voice catalog, and follow `usage.parameterPlacement` (use `extras` only where accepted).
+- Call only Makemancer tools exposed here without hunting for missing ones. Start new creative requests, phases and deliverables with `find_workflows`, then read the named guide with `get_workflow`. If either tool is absent, consult `get_model_params` before using the available tools.
+- Follow `usage.parameterPlacement` from `get_model_params` for each model. Put model options in `extras` only where the tool accepts it.
 - In ChatGPT, media cards track image and video jobs automatically. Call `check_job` only when a next step needs the URL, the user asks for status, or no card tracks the job.
-- Skip routine `estimate_generation` on standard single steps (Review quotes live; Auto uses agreed defaults). Call `estimate_generation` only for explicit credit asks, multi-step plans, flagship runs or low-balance shortfalls. For balance use `manage_account({ section: "overview" })`.
+- Quote costs and multi-step plans with `estimate_generation`. For the current balance use `manage_account({ section: "overview" })`.
 
 ## Cards
 
@@ -30,7 +30,7 @@ Where cards appear, let the user act on the card instead of duplicating steps in
 
 ## Studio
 
-When `open_studio` is available, open it only on request to browse, pick or manage items—never mid-generation, never twice while open. Wait for their pick in chat. Omit Studio if `open_studio` is absent. Specify an exact `page` (omit for Home):
+When `open_studio` is available, open it only on request to browse, pick or manage items—never mid-generation, never twice while open. Wait for their pick in chat. Omit Studio if `open_studio` is absent. Pass an exact `page` (omit for Home):
 
 | Page | Destination |
 | --- | --- |
@@ -49,7 +49,7 @@ When `open_studio` is available, open it only on request to browse, pick or mana
 | `feedback` | Reports and replies |
 | `settings` | Account preferences |
 
-Include `id` for a Character, film, Video Box, budget slug or feedback report (opening a report marks replies read).
+Pass `id` for a Character, film, Video Box, budget slug or feedback report (opening a report marks replies read).
 
 ## Save results to the user's folder
 
